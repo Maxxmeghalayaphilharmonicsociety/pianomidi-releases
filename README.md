@@ -1,0 +1,28 @@
+# Classical MIDI library
+
+Free classical MIDI files for the Meghalaya Philharmonic Society Piano Player, and for anyone else who wants them.
+
+- 898 tracks in 103 albums: Bach, Vivaldi, Handel, Mozart, Haydn, Beethoven, Schubert, Chopin, Brahms, Tchaikovsky, Rachmaninoff and Debussy.
+- Folders go `library/<Composer>/<Genre>/<Album>/`. Each album has a `cover.jpg` and an `info.md` with notes about the work, the typesetter and a link to the source score.
+- Every file was rendered from a [Mutopia Project](https://www.mutopiaproject.org/) LilyPond score.
+- `manifest.csv` lists every file with its licence, typesetter and source. `index.json` is the same catalogue in the shape the Piano Player reads.
+
+## Downloading
+
+- **One piece:** open it in `library/` and press *Download raw file*.
+- **Everything:** *Code › Download ZIP*.
+- **From the Piano Player:** Library › Online library lets you browse, play on the box, and save pieces or whole albums to your phone or PC.
+
+## Licences
+
+Each file keeps the licence of the score it came from (see `manifest.csv` and each album's `info.md`):
+
+| Licence | Files |
+|---|---|
+| CC0 1.0 | 545 |
+| CC BY-SA 4.0 | 315 |
+| CC BY 4.0 | 22 |
+| CC BY-SA 3.0 | 14 |
+| Public domain | 2 |
+
+For CC BY and CC BY-SA files, credit the typesetter named in the manifest and the Mutopia Project. CC BY-SA files must stay under the same licence when you share changes. The album covers and notes are CC BY-SA 4.0, by the Meghalaya Philharmonic Society.
