@@ -1,0 +1,14 @@
+#EXTM3U
+#EXTENC:UTF-8
+#PLAYLIST:Four Duets
+#EXTART:Bach
+#EXTALB:Four Duets
+#EXTGENRE:Keyboard
+#EXTINF:-1,BWV 802 - Duetto I
+BWV 802 - Duetto I.mid
+#EXTINF:-1,BWV 803 - Duetto II
+BWV 803 - Duetto II.mid
+#EXTINF:-1,BWV 804 - Duetto III
+BWV 804 - Duetto III.mid
+#EXTINF:-1,BWV 805 - Duetto IV
+BWV 805 - Duetto IV.mid

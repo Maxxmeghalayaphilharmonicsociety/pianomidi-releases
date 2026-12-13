@@ -1,0 +1,14 @@
+#EXTM3U
+#EXTENC:UTF-8
+#PLAYLIST:Piano Pieces
+#EXTART:Beethoven
+#EXTALB:Piano Pieces
+#EXTGENRE:Piano
+#EXTINF:-1,Op. 129 - Rondo A Capriccio
+Op. 129 - Rondo A Capriccio.mid
+#EXTINF:-1,WoO 55 - Prelude 55
+WoO 55 - Prelude 55.mid
+#EXTINF:-1,WoO 59 - Für Elise
+WoO 59 - Für Elise.mid
+#EXTINF:-1,WoO 82 - Menuett 82
+WoO 82 - Menuett 82.mid

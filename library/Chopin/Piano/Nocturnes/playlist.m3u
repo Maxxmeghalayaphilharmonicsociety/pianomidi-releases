@@ -1,0 +1,16 @@
+#EXTM3U
+#EXTENC:UTF-8
+#PLAYLIST:Nocturnes
+#EXTART:Chopin
+#EXTALB:Nocturnes
+#EXTGENRE:Piano
+#EXTINF:-1,Op. 27 - Nocturne 8 in D♭ Major
+Op. 27 - Nocturne 8 in D♭ Major.mid
+#EXTINF:-1,Op. 72 No. 1 - Nocturne
+Op. 72 No. 1 - Nocturne.mid
+#EXTINF:-1,Op. 9 No. 1 - Nocturne
+Op. 9 No. 1 - Nocturne.mid
+#EXTINF:-1,Op. 9 No. 2 - Nocturne
+Op. 9 No. 2 - Nocturne.mid
+#EXTINF:-1,Op. 9 No. 3 - Nocturne - Left-aligned header
+Op. 9 No. 3 - Nocturne - Left-aligned header.mid

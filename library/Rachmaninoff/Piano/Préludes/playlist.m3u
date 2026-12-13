@@ -1,0 +1,26 @@
+#EXTM3U
+#EXTENC:UTF-8
+#PLAYLIST:Préludes
+#EXTART:Rachmaninoff
+#EXTALB:Préludes
+#EXTGENRE:Piano
+#EXTINF:-1,Op. 23 - Prelude I
+Op. 23 - Prelude I.mid
+#EXTINF:-1,Op. 23 - Prelude II
+Op. 23 - Prelude II.mid
+#EXTINF:-1,Op. 23 - Prelude III
+Op. 23 - Prelude III.mid
+#EXTINF:-1,Op. 23 - Prelude IV
+Op. 23 - Prelude IV.mid
+#EXTINF:-1,Op. 23 - Prelude IX
+Op. 23 - Prelude IX.mid
+#EXTINF:-1,Op. 23 - Prelude V
+Op. 23 - Prelude V.mid
+#EXTINF:-1,Op. 23 - Prelude VI
+Op. 23 - Prelude VI.mid
+#EXTINF:-1,Op. 23 - Prelude VIII - Left-aligned header
+Op. 23 - Prelude VIII - Left-aligned header.mid
+#EXTINF:-1,Op. 23 - Prelude X
+Op. 23 - Prelude X.mid
+#EXTINF:-1,Op. 3 No. 2 - Prelude in C# minor
+Op. 3 No. 2 - Prelude in C# minor.mid
