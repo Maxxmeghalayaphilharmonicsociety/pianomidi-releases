@@ -8,7 +8,7 @@
 
 ## Completeness
 
-A selection of 1 works. Only works with a checked open-licence score are included.
+A selection of 1 work. Only works with a checked open-licence score are included.
 
 ## About these MIDI files
 
