@@ -21,7 +21,7 @@ function state(live) {
   return d;
 }
 function send(kind, c, keep) {
-  const ev = finalizeEvent({ kind, created_at: Math.floor(Date.now() / 1000), tags: keep ? [['t', tag], ['d', tag]] : [['t', tag]], content: JSON.stringify(c) }, sk);
+  const ev = finalizeEvent({ kind, created_at: Math.floor(Date.now() / 1000), tags: keep ? [['t', tag], ['d', tag], ['t', 'mps-pianoroom']] : [['t', tag]], content: JSON.stringify(c) }, sk);
   const s = JSON.stringify(['EVENT', ev]); for (const w of socks) if (w.ok) { w.send(s); sent++ }
   document.getElementById('s').textContent = `room ${code}, mode ${mode}, ${sent} messages sent`;
 }

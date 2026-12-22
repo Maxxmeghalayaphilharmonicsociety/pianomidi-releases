@@ -16,7 +16,8 @@ const K_LIVE = 20078;       // passing messages (heartbeat, notes, presence, hea
 const CODE = 20;            // hex characters of the host's key in the room code
 const BUF = 350;            // ms of buffer for keyboard notes, to even out network jitter
 const RESYNC = .35;         // seconds a listener may drift from the host before it re-aligns
-const STALE = 9000;         // ms without word from the host before the room counts as quiet
+const STALE = 9000;
+const LIST_TAG = 'mps-pianoroom';   // every open room's kept state carries it, so listeners can find rooms         // ms without word from the host before the room counts as quiet
 const COLORS = ['#e9cf7a', '#f08a7e', '#7ec8f0', '#a6e08a', '#d9a0f0', '#f0b46e', '#6ee0c8', '#f07eb8'];
 const NAMES_A = ['Allegro', 'Dolce', 'Vivace', 'Largo', 'Presto', 'Cantabile', 'Grazioso', 'Maestoso', 'Andante', 'Scherzo'];
 const NAMES_B = ['Hornbill', 'Orchid', 'Cloud', 'Pine', 'Lark', 'River', 'Robin', 'Rain', 'Moss', 'Falls'];
@@ -100,7 +101,7 @@ function gotEvent(ev) {
     R.roster.set(from, { n: String(m.n || 'Listener').slice(0, 32), c: /^#[0-9a-f]{6}$/i.test(m.c) ? m.c : COLORS[0], seen: at });
     render();
   } else if (m.k === 'bye') { R.roster.delete(from); render() }
-  else if (m.k === 'heart') { if (typeof m.to === 'string') { R.hearts.set(m.to, (R.hearts.get(m.to) || 0) + 1); render(); floatHeart() } }
+  else if (m.k === 'heart') { if (typeof m.to === 'string' && (R.mode === 'host' ? R.jam : R.state && R.state.jam)) { R.hearts.set(m.to, (R.hearts.get(m.to) || 0) + 1); render(); floatHeart() } }
   else if (m.k === 'play') onPlay(from, m, at);
 }
 function announce() { if (R.mode) live({ k: 'who', n: R.name, c: R.color }) }
@@ -153,7 +154,7 @@ async function join(code) {
 async function leave(quiet) {
   for (const t of R.timers) clearInterval(t); R.timers = []; clearTimeout(R.sendT);
   if (R.mode && relaysUp()) {
-    if (R.mode === 'host') send(K_STATE, { v: 1, on: false, ts: Date.now(), name: R.roomName, host: R.name }, [['d', tag()]]);
+    if (R.mode === 'host') send(K_STATE, { v: 1, on: false, ts: Date.now(), name: R.roomName, host: R.name }, [['d', tag()], ['t', LIST_TAG]]);
     live({ k: 'bye' });
     await new Promise(r => setTimeout(r, 250));
   }
@@ -232,7 +233,7 @@ function nowState() {
 }
 function queueState() { clearTimeout(R.sendT); R.sendT = setTimeout(() => { heartbeat(); storeState() }, 60) }
 function heartbeat() { if (R.mode === 'host') live({ k: 'st', ...nowState() }) }
-function storeState() { if (R.mode === 'host') send(K_STATE, nowState(), [['d', tag()]]) }
+function storeState() { if (R.mode === 'host') send(K_STATE, nowState(), [['d', tag()], ['t', LIST_TAG]]) }
 
 /* ---------- keyboard notes, both ways ---------- */
 async function midiAccess() {
@@ -394,7 +395,7 @@ function render() {
    <div class="rt"><b>${esc(title)}</b><span class="meta">${host ? 'Your room' : 'Hosted by ' + esc((d && d.host) || '…')} · ${n} ${n === 1 ? 'listener' : 'listeners'}${hh ? ` · ${hh} ♥` : ''}</span></div>
    <div class="rnp">${nowCard()}</div>
    <div class="racts">${host ? `<button class="b pri" data-room="copy">Copy link</button>` :
-      `${R.follow ? '<button class="b" data-room="out">Tune out</button>' : '<button class="b pri" data-room="in">▶ Tune in</button>'}<button class="b" data-room="heart" aria-label="Send the host a heart" title="Send the host a heart">♥</button>`}
+      `${R.follow ? '<button class="b" data-room="out">Tune out</button>' : '<button class="b pri" data-room="in">▶ Tune in</button>'}${jam ? '<button class="b" data-room="heart" aria-label="Send the host a heart" title="Send the host a heart">♥</button>' : ''}`}
     <button class="b" data-room="open">${host ? 'Room settings' : 'Room'}</button></div>`);
   const me = [R.pk, { n: R.name, c: R.color }];
   const ppl = [me, ...[...R.roster.entries()].filter(([pk]) => pk !== R.pk)].sort(([pa], [pb]) => (pb === hp) - (pa === hp));
@@ -402,6 +403,46 @@ function render() {
   $('#kb').hidden = !(host ? (R.midiIn || R.jam) : d && (d.kb || d.jam));
   note(R.msg); drawKeys();
 }
+/* ---------- rooms open now ---------- */
+// Every open room keeps its latest state on the relays with the tag LIST_TAG. A short look at the relays
+// lists the rooms whose host spoke in the last two minutes; anyone can tune in to any of them.
+const LIST = { rooms: new Map(), busy: false, at: 0 };
+function browseRooms() {
+  if (LIST.busy) return; LIST.busy = true; LIST.rooms.clear(); LIST.at = Date.now();
+  const since = Math.floor(Date.now() / 1000) - 120;
+  let left = RELAYS.length;
+  const done = () => { if (--left <= 0) { LIST.busy = false; showList() } };
+  for (const url of RELAYS) {
+    let ws, fin = false; const end = () => { if (fin) return; fin = true; try { ws && ws.close() } catch (e) { } done() };
+    try { ws = new WebSocket(url) } catch (e) { end(); continue }
+    const t = setTimeout(end, 5000);
+    ws.onopen = () => ws.send(JSON.stringify(['REQ', 'dir', { kinds: [K_STATE], '#t': [LIST_TAG], since, limit: 200 }]));
+    ws.onmessage = e => {
+      let m; try { m = JSON.parse(e.data) } catch (x) { return }
+      if (m[0] === 'EOSE') { clearTimeout(t); end(); return }
+      if (m[0] !== 'EVENT' || !m[2]) return;
+      const ev = m[2];
+      if (ev.kind !== K_STATE || ev.created_at < since || !verifyEvent(ev)) return;
+      let d; try { d = JSON.parse(ev.content) } catch (x) { return }
+      const code = ev.pubkey.slice(0, CODE), old = LIST.rooms.get(code);
+      if (old && old.at >= ev.created_at) return;
+      LIST.rooms.set(code, { at: ev.created_at, d: d && typeof d === 'object' ? d : {} });
+      showList();
+    };
+    ws.onerror = () => { clearTimeout(t); end() };
+  }
+  showList();
+}
+function listHtml() {
+  const rooms = [...LIST.rooms.entries()].filter(([, r]) => r.d.on).sort((a, b) => b[1].at - a[1].at).slice(0, 30);
+  if (!rooms.length) return `<p class="small">${LIST.busy ? 'Looking for open rooms…' : 'No rooms are open right now.'}</p>`;
+  return rooms.map(([code, r]) => {
+    const d = r.d, what = d.tr && d.tr.t ? String(d.tr.t) : d.bx && d.bx.t ? String(d.bx.t) : d.kb ? 'Live from the host\'s keyboard' : 'Between pieces';
+    return `<div class="rrow"><div><b>${esc(String(d.name || (d.host ? d.host + "'s room" : 'Live room')).slice(0, 60))}</b><span class="small">${esc(String(d.host || '').slice(0, 40))}${d.box ? ' · Piano Player box' : ''}${d.jam ? ' · open to join in' : ''} · ${esc(what.slice(0, 80))}</span></div><button class="b" data-room="listen" data-code="${esc(code)}">Listen</button></div>`;
+  }).join('');
+}
+function showList() { const el = $('#rList'); if (el) el.innerHTML = listHtml() }
+
 let dlgOpen = false;
 function dialog(show) {
   const dl = $('#roomDlg'); if (!dl) return;
@@ -416,14 +457,17 @@ function dialog(show) {
    <label>Room name <input id="rTitle" maxlength="40" placeholder="${esc(R.name)}'s room" value="${esc(R.roomName)}"></label>
    <label>Your name <input id="rMe" maxlength="32" value="${esc(R.name)}"></label>
    <div class="row"><button class="b pri" data-room="start">Start my room</button></div>
-   <hr><label>Join a room <input id="rJoin" placeholder="Paste the room's link or code"></label>
+   <hr><h3>Rooms open now</h3><div id="rList" class="rlist">${listHtml()}</div>
+   <div class="row"><button class="b" data-room="browse">Look again</button></div>
+   <label>Join a room <input id="rJoin" placeholder="Paste the room's link or code"></label>
    <div class="row"><button class="b" data-room="join">Join</button></div>
-   <p class="small">Rooms pass signed messages through free public Nostr relays (nos.lol, Damus and Primal). Only the piece, its position and keyboard notes go through them, never sound, and anyone who has a room's link can listen. Pieces that may only play on the Piano Player box are never sent.</p>`;
+   <p class="small">Rooms pass signed messages through free public Nostr relays (nos.lol, Damus and Primal). Only the piece, its position and keyboard notes go through them, never sound, and every open room is listed here, so anyone can listen. Listeners can only play along or send hearts when the host allows it. Pieces that may only play on the Piano Player box are never sent.</p>`;
   else if (host) h = `<h2>Your room is open</h2>
    <label>Link for listeners <span class="row"><input id="rLink" readonly value="${esc(link())}"><button class="b pri" data-room="copy">Copy</button>${navigator.share ? '<button class="b" data-room="share">Share</button>' : ''}</span></label>
    <label class="ck"><input type="checkbox" id="rShare" ${R.share ? 'checked' : ''}> Share what I play on this page</label>
    <label>Play live from my MIDI keyboard ${inSel}</label>
-   <label class="ck"><input type="checkbox" id="rJam" ${R.jam ? 'checked' : ''}> Let listeners play along on their keyboards</label>
+   <label class="ck"><input type="checkbox" id="rJam" ${R.jam ? 'checked' : ''}> Let listeners join in: play along on their keyboards and send hearts</label>
+   <p class="small">Anyone can find your room under Rooms open now and listen. They can only join in when this is on.</p>
    <label>Room name <input id="rTitle" maxlength="40" placeholder="${esc(R.name)}'s room" value="${esc(R.roomName)}"></label>
    <label>Your name <input id="rMe" maxlength="32" value="${esc(R.name)}"></label>
    <p class="small">Notes take a moment to travel, usually well under half a second, so listeners hear you a little after you play. Playing along works best taking turns.</p>
@@ -432,10 +476,11 @@ function dialog(show) {
    <p>Pick where the music plays under Sound at the bottom of the page: this page's piano, or your own digital piano through a USB or Bluetooth MIDI connection (Chrome or Edge on a computer, or Chrome on Android).</p>
    <label>Your name <input id="rMe" maxlength="32" value="${esc(R.name)}"></label>
    <label>Play along on my MIDI keyboard ${inSel}</label>
-   ${jam ? '' : '<p class="small">The host has not opened the room for playing along.</p>'}
+   ${jam ? '' : '<p class="small">You can listen. The host has not opened the room for joining in, so playing along and hearts are off.</p>'}
    <div class="row"><button class="b danger" data-room="leave">Leave the room</button></div>`;
   dl.innerHTML = `<form method="dialog" class="rd">${h}<div class="row end"><button class="b" value="done">Done</button></div><div class="small err" id="roomMsg2">${esc(R.msg)}</div></form>`;
   if (!dl.open) dl.showModal();
+  if (!R.mode && !LIST.busy && Date.now() - LIST.at > 15000) browseRooms();
 }
 async function onDialogInput(e) {
   const t = e.target;
@@ -462,8 +507,10 @@ async function act(a, el) {
   else if (a === 'close' || a === 'leave') { $('#roomDlg').close(); dlgOpen = false; await leave() }
   else if (a === 'in') tuneIn();
   else if (a === 'out') tuneOut();
-  else if (a === 'heart') { const hp = hostPk(); if (hp) { live({ k: 'heart', to: hp }); R.hearts.set(hp, (R.hearts.get(hp) || 0) + 1); render(); floatHeart() } }
+  else if (a === 'heart') { const hp = hostPk(); if (hp && R.state && R.state.jam) { live({ k: 'heart', to: hp }); R.hearts.set(hp, (R.hearts.get(hp) || 0) + 1); render(); floatHeart() } }
   else if (a === 'open') dialog(true);
+  else if (a === 'browse') browseRooms();
+  else if (a === 'listen') { const c = el && el.dataset.code; if (c && /^[0-9a-f]{20}$/.test(c)) { $('#roomDlg').close(); dlgOpen = false; history.replaceState(null, '', '#room/' + c); await join(c) } }
   else if (a === 'album') { const i = +(el && el.dataset.ai); if (i >= 0 && A.showAlbum) { A.showAlbum(i); scrollTo({ top: 0, behavior: 'smooth' }) } }
 }
 function floatHeart() {
@@ -490,7 +537,7 @@ export function init(api) {
     else if (b.dataset.mute) { const c = b.dataset.mute; R.muted.has(c) ? R.muted.delete(c) : R.muted.add(c); render() }
   });
   const dl = $('#roomDlg');
-  dl.addEventListener('click', e => { const b = e.target.closest('button[data-room]'); if (b) { e.preventDefault(); act(b.dataset.room) } });
+  dl.addEventListener('click', e => { const b = e.target.closest('button[data-room]'); if (b) { e.preventDefault(); act(b.dataset.room, b) } });
   dl.addEventListener('change', onDialogInput);
   dl.addEventListener('close', () => { dlgOpen = false });
   addEventListener('resize', () => drawKeys());
