@@ -334,6 +334,8 @@ function nowPlaying() {
   if (d.tr) return `${d.tr.t} · ${d.tr.al}${d.pl ? '' : ' (paused)'}`;
   return d.kb ? 'Live from the host\'s keyboard' : 'Waiting for the host to play';
 }
+// Only touch the page when something changed, so a button is never swapped out under a click.
+function setHtml(sel, h) { const el = $(sel); if (el && el._h !== h) { el.innerHTML = h; el._h = h } }
 function render() {
   const bar = $('#roomBar'); if (!bar) return;
   bar.hidden = !R.mode;
@@ -342,15 +344,15 @@ function render() {
   const title = host ? (R.roomName || `${R.name}'s room`) : (d && d.name) || (d && d.host ? `${d.host}'s room` : 'Live room');
   const n = [...R.roster.keys()].filter(pk => pk !== hp).length + (host ? 0 : 1), hh = R.hearts.get(hp) || 0;
   const jam = host ? R.jam : d && d.jam;
-  $('#roomTop').innerHTML = `<span class="live${(host ? relaysUp() : fresh()) ? ' on' : ''}">LIVE</span>
+  setHtml('#roomTop', `<span class="live${(host ? relaysUp() : fresh()) ? ' on' : ''}">LIVE</span>
    <div class="rt"><b>${esc(title)}</b><span class="meta">${host ? 'Your room' : 'Hosted by ' + esc((d && d.host) || '…')} · ${n} ${n === 1 ? 'listener' : 'listeners'}${hh ? ` · ${hh} ♥` : ''}</span></div>
    <div class="rnp"><span class="meta">Now playing</span><b>${esc(nowPlaying())}</b></div>
    <div class="racts">${host ? `<button class="b pri" data-room="copy">Copy link</button>` :
       `${R.follow ? '<button class="b" data-room="out">Tune out</button>' : '<button class="b pri" data-room="in">▶ Tune in</button>'}<button class="b" data-room="heart" aria-label="Send the host a heart" title="Send the host a heart">♥</button>`}
-    <button class="b" data-room="open">${host ? 'Room settings' : 'Room'}</button></div>`;
+    <button class="b" data-room="open">${host ? 'Room settings' : 'Room'}</button></div>`);
   const me = [R.pk, { n: R.name, c: R.color }];
   const ppl = [me, ...[...R.roster.entries()].filter(([pk]) => pk !== R.pk)].sort(([pa], [pb]) => (pb === hp) - (pa === hp));
-  $('#roster').innerHTML = ppl.map(([pk, w]) => `<span class="who${R.muted.has(pk) ? ' muted' : ''}"><i style="background:${esc(w.c)}"></i>${esc(w.n)}${pk === R.pk ? ' (you)' : ''}${pk === hp ? ' <small>host</small>' : ''}${R.hearts.get(pk) ? ` <small>${R.hearts.get(pk)} ♥</small>` : ''}${pk !== R.pk && (pk === hp || jam) ? ` <button data-mute="${esc(pk)}" aria-label="${R.muted.has(pk) ? 'Unmute' : 'Mute'} ${esc(w.n)}">${R.muted.has(pk) ? 'Unmute' : 'Mute'}</button>` : ''}</span>`).join('');
+  setHtml('#roster', ppl.map(([pk, w]) => `<span class="who${R.muted.has(pk) ? ' muted' : ''}"><i style="background:${esc(w.c)}"></i>${esc(w.n)}${pk === R.pk ? ' (you)' : ''}${pk === hp ? ' <small>host</small>' : ''}${R.hearts.get(pk) ? ` <small>${R.hearts.get(pk)} ♥</small>` : ''}${pk !== R.pk && (pk === hp || jam) ? ` <button data-mute="${esc(pk)}" aria-label="${R.muted.has(pk) ? 'Unmute' : 'Mute'} ${esc(w.n)}">${R.muted.has(pk) ? 'Unmute' : 'Mute'}</button>` : ''}</span>`).join(''));
   $('#kb').hidden = !(host ? (R.midiIn || R.jam) : d && (d.kb || d.jam));
   note(R.msg); drawKeys();
 }
