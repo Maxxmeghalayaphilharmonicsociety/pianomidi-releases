@@ -7,4 +7,6 @@ The public web page for the Piano Player's online library. It is a static page (
 - Speed, key and volume controls; a piece or a whole album; download any open-licence file.
 - Pieces with the licence `Permission` play and download here too: the owner confirmed on Dec 22, 2026 that the permission covers public sharing (`SHARE_PERMISSION_FILES` in `app.js`).
 
+When you change `app.js`, raise the `?v=` number on its script tag in `index.html`, so browsers fetch the new copy.
+
 Hosting: GitHub Pages from this branch (Settings › Pages › Deploy from a branch › `site` / root).
