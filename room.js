@@ -372,7 +372,7 @@ function dialog(show) {
    <div class="row"><button class="b pri" data-room="start">Start my room</button></div>
    <hr><label>Join a room <input id="rJoin" placeholder="Paste the room's link or code"></label>
    <div class="row"><button class="b" data-room="join">Join</button></div>
-   <p class="small">Rooms pass signed messages through free public Nostr relays (nos.lol, Damus and Primal). Only the piece, its position and keyboard notes go through them, never sound, and anyone who has a room's link can listen. Pieces shared with permission for the Piano Player box are never sent.</p>`;
+   <p class="small">Rooms pass signed messages through free public Nostr relays (nos.lol, Damus and Primal). Only the piece, its position and keyboard notes go through them, never sound, and anyone who has a room's link can listen. Pieces that may only play on the Piano Player box are never sent.</p>`;
   else if (host) h = `<h2>Your room is open</h2>
    <label>Link for listeners <span class="row"><input id="rLink" readonly value="${esc(link())}"><button class="b pri" data-room="copy">Copy</button>${navigator.share ? '<button class="b" data-room="share">Share</button>' : ''}</span></label>
    <label class="ck"><input type="checkbox" id="rShare" ${R.share ? 'checked' : ''}> Share what I play on this page</label>

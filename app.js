@@ -429,7 +429,7 @@ addEventListener('hashchange', () => { if (I) route() });
   const pieces = I.albums.reduce((n, a) => n + a.tracks.length, 0);
   $('#sub').textContent = `${pieces} classical MIDI pieces in ${I.albums.length} albums, free to play and download. The same library the Piano Player box plays.`;
   route();
-  import('./room.js').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, songNow, setSpeed, audio, readySound, findMidi, markNow, showTime, GM, store })).catch(e => console.warn('Live room not available', e));
+  import('./room.js?v=5').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, songNow, setSpeed, audio, readySound, findMidi, markNow, showTime, GM, store })).catch(e => console.warn('Live room not available', e));
   await loadCredits();
   if (location.hash.startsWith('#a/')) route();
 })();

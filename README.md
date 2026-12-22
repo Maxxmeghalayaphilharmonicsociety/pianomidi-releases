@@ -15,7 +15,7 @@ Press **Live room** to open a room and share its link. Everyone who opens the li
 
 - No sound is sent. The room passes which piece is playing, its position, speed and pause state (every 2 seconds and on every change) and keyboard notes. Each listener's browser plays them itself.
 - Messages go through free public Nostr relays (nos.lol, Damus, Primal) over secure WebSockets on port 443, with no account. Room state is a replaceable event (kind 30078) so late joiners get it; heartbeats, notes, presence and hearts are ephemeral events (kind 20078) that relays pass on but do not keep. Anyone who has a room's link can listen.
-- Every message is signed. The room code is the first 20 hex characters of the host's public key (kept in the host's browser), and listeners only follow messages signed by that key. Listeners only play pieces that are in the library and have an open licence; `Permission` pieces are never sent.
+- Every message is signed. The room code is the first 20 hex characters of the host's public key (kept in the host's browser), and listeners only follow messages signed by that key. Listeners only play pieces that are in the library and have an open licence; pieces this page does not offer for public play (see `SHARE_PERMISSION_FILES`) are never sent.
 - Late joiners start at the right place; listeners re-align if they drift more than 0.35 s. Keyboard notes are played with a 0.35 s buffer to smooth out the network.
 
 Hosting: GitHub Pages from this branch (Settings › Pages › Deploy from a branch › `site` / root).
