@@ -110,6 +110,21 @@ function expire() {
   if (ch) render();
 }
 
+/* ---------- keep the screen awake while in a room ---------- */
+// Phones slow down or pause pages once the screen turns off. While you host or are tuned in,
+// the page asks the browser to keep the screen on, and asks again whenever you come back to it.
+let wake = null;
+const wantAwake = () => R.mode === 'host' || (R.mode === 'guest' && R.follow);
+async function keepAwake(on) {
+  try {
+    if (on && !wake && 'wakeLock' in navigator && document.visibilityState === 'visible') {
+      wake = await navigator.wakeLock.request('screen');
+      wake.addEventListener('release', () => { wake = null });
+    } else if (!on && wake) { const w = wake; wake = null; await w.release() }
+  } catch (e) { wake = null }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && wantAwake()) keepAwake(true) });
+
 /* ---------- start, join, leave ---------- */
 async function startHost(fresh) {
   await leave(true);
@@ -119,6 +134,7 @@ async function startHost(fresh) {
   openRelays();
   subscribe('live', { kinds: [K_LIVE], '#t': [tag()], since: Math.floor(Date.now() / 1000) - 5 });
   R.timers.push(setInterval(heartbeat, 2000), setInterval(announce, 10000), setInterval(expire, 5000), setInterval(storeState, 20000));
+  keepAwake(true);
   try { await A.audio() } catch (e) { }
   note('Opening your room…'); render(); dialog();
   setTimeout(() => { if (R.mode !== 'host') return; announce(); storeState(); note(relaysUp() ? 'Your room is open. Share the link, then play any piece, or your keyboard.' : 'The relays are slow to answer. The room keeps trying.'); render(); dialog() }, 1500);
@@ -141,7 +157,7 @@ async function leave(quiet) {
     live({ k: 'bye' });
     await new Promise(r => setTimeout(r, 250));
   }
-  closeRelays();
+  closeRelays(); keepAwake(false);
   if (R.follow) { R.follow = false; A.P.follow = false; A.pause() }
   pickInput('');
   Object.assign(R, { mode: '', code: '', hostPk: '', state: null, lastTs: 0, offs: [], po: {}, jam: false });
@@ -198,10 +214,11 @@ function watch() {
 }
 async function tuneIn() {
   R.follow = true; A.P.follow = true;
+  keepAwake(true);
   await liveReady();
   render(); if (R.state) apply();
 }
-function tuneOut(msg) { R.follow = false; A.P.follow = false; A.pause(); stopLive(); render(); if (msg) A.say(msg) }
+function tuneOut(msg) { R.follow = false; A.P.follow = false; keepAwake(false); A.pause(); stopLive(); render(); if (msg) A.say(msg) }
 
 /* ---------- host: tell the room what is playing ---------- */
 function nowState() {
