@@ -170,7 +170,7 @@ async function renderAlbum(i) {
   requestAnimationFrame(() => cvFix());
   markNow();
   if (a.info) {
-    try { const r = await fetch(url(dir + '/info.md')); if (r.ok && onAlbum(a)) $('#notes').innerHTML = md(await r.text()) } catch (e) { }
+    try { const r = await fetch(url(dir + '/info.md')); if (r.ok && onAlbum(a)) $('#notes').innerHTML = md((await r.text()).replace(/^\s*#\s+.*\n/, '')) } catch (e) { }
   }
 }
 function route() {
@@ -361,9 +361,10 @@ async function findMidi() {
   fillOutputs();
 }
 async function setOutput(v) {
-  const was = P.playing, pos = songNow(); pause(); P.pos = pos;
-  if (v === 'scan') { await findMidi(); $('#out').value = P.out; return }
+  // Looking for devices or picking a file does not stop what is playing.
+  if (v === 'scan') { $('#out').value = P.out; say('Looking for MIDI devices… allow MIDI access if the browser asks.'); await findMidi(); $('#out').value = P.out; return }
   if (v === 'sf2' && !P.sf2) { $('#out').value = P.out; $('#sfFile').click(); return }
+  const was = P.playing, pos = songNow(); pause(); P.pos = pos;
   P.midiOut = v.startsWith('midi:') ? P.midi.outputs.get(v.slice(5)) : null;
   if (P.midiOut && P.midiOut.open) try { await P.midiOut.open() } catch (e) { }
   P.out = v; $('#sfWrap').hidden = v !== 'sf2';
