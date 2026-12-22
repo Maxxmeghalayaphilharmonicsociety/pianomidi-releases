@@ -175,7 +175,7 @@ async function renderAlbum(i) {
 }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h.startsWith('a/')) { const i = I.albums.findIndex(a => a.path === h.slice(2)); if (i >= 0) { renderAlbum(i); scrollTo(0, 0); return } }
+  if (h.startsWith('a/')) { const i = I.albums.findIndex(a => a.path === h.slice(2)); if (i >= 0) { state.comp = I.albums[i].composer; chips(); renderAlbum(i); scrollTo(0, 0); return } }
   document.title = 'Online library · Meghalaya Philharmonic Society Piano Player';
   if (h.startsWith('c/')) state.comp = h.slice(2); else if (!h) state.comp = '';
   chips(); renderGrid();
