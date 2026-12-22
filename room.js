@@ -14,7 +14,8 @@ const RELAYS = ['wss://nos.lol', 'wss://relay.damus.io', 'wss://relay.primal.net
 const K_STATE = 30078;      // the room's latest state, kept by the relays for late joiners
 const K_LIVE = 20078;       // passing messages (heartbeat, notes, presence, hearts), not kept
 const CODE = 20;            // hex characters of the host's key in the room code
-const BUF = 350;            // ms of buffer for keyboard notes, to even out network jitter
+const BUF = 350;            // ms of buffer for keyboard notes when listeners play along (short, for playing together)
+const PERF = 1500;          // ms of buffer for the host's keyboard when nobody plays along (smooth, for a performance)
 const RESYNC = .35;         // seconds a listener may drift from the host before it re-aligns
 const STALE = 9000;
 const LIST_TAG = 'mps-pianoroom';   // every open room's kept state carries it, so listeners can find rooms         // ms without word from the host before the room counts as quiet
@@ -36,7 +37,7 @@ const R = {
   color: ls('ppRoomColor') || pick(COLORS), roomName: ls('ppRoomTitle') || '',
   state: null, lastTs: 0, offs: [], follow: false, loading: '', share: true, jam: false,
   roster: new Map(), muted: new Set(), hearts: new Map(),
-  midiIn: null, inId: '', buf: [], ft: null, po: {}, held: new Map(), sus: {}, lit: new Map(),
+  midiIn: null, inId: '', buf: [], ft: null, po: {}, held: new Map(), sus: {}, lit: new Map(), keyAt: 0, hostKeysAt: 0,
   timers: [], sendT: null, msg: '', raf: 0,
 };
 R.pk = getPublicKey(R.sk);
@@ -172,6 +173,7 @@ function onState(from, d, stored, at) {
   if (R.hostPk && from !== R.hostPk) return;          // one host per room
   R.hostPk = from; R.lastTs = d.ts;
   if (!stored) { R.offs.push(at - d.ts); if (R.offs.length > 15) R.offs.shift() }
+  if (R.state && R.state.kb && !d.kb) stopLive();     // the host stopped streaming their keyboard
   R.state = d;
   render();
   if (R.follow) apply();
@@ -211,6 +213,7 @@ async function apply() {
 function watch() {
   if (R.mode !== 'guest') return;
   if (R.follow && R.state && !fresh() && A.P.playing) A.pause();
+  if (R.state && !fresh() && R.held.size) stopLive();   // the host went quiet: let go of their notes
   render();
 }
 async function tuneIn() {
@@ -227,6 +230,7 @@ function nowState() {
   const ok = R.share && t && A.open(t) && P.song;   // pieces shared for the box only are never sent
   return {
     v: 1, on: true, ts: Date.now(), name: R.roomName, host: R.name, jam: R.jam, kb: !!R.midiIn,
+    lv: !!(R.midiIn && R.keyAt && Date.now() - R.keyAt < 15000), lb: R.jam ? BUF : PERF,
     tr: ok ? { p: a.path, f: t.f, t: t.t, al: a.album, co: A.comp(a.composer).full || a.composer } : null,
     pos: ok ? +A.songNow().toFixed(3) : 0, pl: !!(ok && P.playing), sp: P.speed,
   };
@@ -252,15 +256,19 @@ async function pickInput(id) {
     if (!(k === 0x90 || k === 0x80 || (k === 0xB0 && (n === 64 || n === 66 || n === 67)))) return;
     R.buf.push([Math.round(performance.timeOrigin + e.timeStamp), k, n, v]);
     if (k !== 0xB0) light(R.pk, n, k === 0x90 && v > 0);
-    if (!R.ft) R.ft = setTimeout(flush, 60);
+    if (R.mode === 'host' && !(R.keyAt && Date.now() - R.keyAt < 15000)) { R.keyAt = Date.now(); queueState() } else R.keyAt = Date.now();
+    if (!R.ft) R.ft = setTimeout(flush, batchMs());
   };
   if (R.mode === 'host') queueState();
 }
+// A performance (nobody plays along) goes out in fewer, larger messages: easier on the relays, and the
+// listeners' longer buffer hides the wait. Playing along needs the notes out quickly.
+const batchMs = () => (R.mode === 'host' && !R.jam) ? 250 : 60;
 function flush() {
   R.ft = null; if (!R.buf.length || !R.mode) { R.buf = []; return }
   const ev = R.buf.splice(0, 96), t0 = ev[0][0];
   if (R.mode === 'host' || (R.state && R.state.jam)) live({ k: 'play', f: Date.now(), t: t0, e: ev.map(([t, k, n, v]) => [t - t0, k, n, v]) });
-  if (R.buf.length) R.ft = setTimeout(flush, 30);
+  if (R.buf.length) R.ft = setTimeout(flush, batchMs() > 60 ? 100 : 30);
 }
 function onPlay(from, m, at) {
   if (R.muted.has(from)) return;
@@ -270,11 +278,14 @@ function onPlay(from, m, at) {
   const w = (R.po[from] ||= []); w.push(at - m.f); if (w.length > 20) w.shift();
   const off = Math.min(...w);
   const hear = R.mode === 'host' || R.follow;
+  // The host says how late to play their keys: longer for a performance, short when people play along.
+  const buf = isHost && R.state ? Math.min(5000, Math.max(300, +R.state.lb || (R.state.jam ? BUF : PERF))) : BUF;
+  if (isHost) R.hostKeysAt = Date.now();
   for (const x of m.e) {
     if (!Array.isArray(x) || x.length !== 4) continue;
     const [dt, k, n, v] = x.map(Number);
     if (!(k === 0x90 || k === 0x80 || k === 0xB0)) continue;
-    const delay = m.t + dt + off + BUF - Date.now();
+    const delay = m.t + dt + off + buf - Date.now();
     if (hear) playLive(from, k, clampN(n), clampN(v), delay);
     if (k !== 0xB0) setTimeout(() => light(from, n, k === 0x90 && v > 0), Math.max(0, delay));
   }
@@ -351,7 +362,8 @@ function nowPlaying() {
   if (!fresh()) return 'The host is away. The room plays again when they do';
   if (d.tr) return `${d.tr.t}${d.pl ? '' : ' (paused)'}`;
   if (d.bx && d.bx.t) return String(d.bx.t);
-  return d.kb ? 'Live from the host\'s keyboard' : 'Waiting for the host to play';
+  if (d.kb) return (d.lv || Date.now() - R.hostKeysAt < 10000) ? 'Playing live on the host\'s keyboard' : 'The host streams their keyboard. Waiting for them to play';
+  return 'Waiting for the host to play';
 }
 // What plays, as the listener sees it: the album's cover, the piece, album and composer, and its credit.
 // A tap on the cover opens the album page with its notes. Pieces from the box's own built-in library that
@@ -437,7 +449,7 @@ function listHtml() {
   const rooms = [...LIST.rooms.entries()].filter(([, r]) => r.d.on).sort((a, b) => b[1].at - a[1].at).slice(0, 30);
   if (!rooms.length) return `<p class="small">${LIST.busy ? 'Looking for open rooms…' : 'No rooms are open right now.'}</p>`;
   return rooms.map(([code, r]) => {
-    const d = r.d, what = d.tr && d.tr.t ? String(d.tr.t) : d.bx && d.bx.t ? String(d.bx.t) : d.kb ? 'Live from the host\'s keyboard' : 'Between pieces';
+    const d = r.d, what = d.tr && d.tr.t ? String(d.tr.t) : d.bx && d.bx.t ? String(d.bx.t) : d.kb ? (d.lv ? 'Playing live now' : 'Live from the host\'s keyboard') : 'Between pieces';
     return `<div class="rrow"><div><b>${esc(String(d.name || (d.host ? d.host + "'s room" : 'Live room')).slice(0, 60))}</b><span class="small">${esc(String(d.host || '').slice(0, 40))}${d.box ? ' · Piano Player box' : ''}${d.jam ? ' · open to join in' : ''} · ${esc(what.slice(0, 80))}</span></div><button class="b" data-room="listen" data-code="${esc(code)}">Listen</button></div>`;
   }).join('');
 }
@@ -470,7 +482,7 @@ function dialog(show) {
    <p class="small">Anyone can find your room under Rooms open now and listen. They can only join in when this is on.</p>
    <label>Room name <input id="rTitle" maxlength="40" placeholder="${esc(R.name)}'s room" value="${esc(R.roomName)}"></label>
    <label>Your name <input id="rMe" maxlength="32" value="${esc(R.name)}"></label>
-   <p class="small">Notes take a moment to travel, usually well under half a second, so listeners hear you a little after you play. Playing along works best taking turns.</p>
+   <p class="small">Listeners hear your keyboard about 1.5 seconds after you play, so the sound stays smooth for a performance. With joining in on, it is about a third of a second, and playing along works best taking turns.</p>
    <div class="row"><button class="b danger" data-room="close">Close the room</button><button class="b" data-room="newcode" title="Your next room gets a new link, and the old link stops working">New room link</button></div>`;
   else h = `<h2>${esc((d && d.name) || 'Live room')}</h2>
    <p>Pick where the music plays under Sound at the bottom of the page: this page's piano, or your own digital piano through a USB or Bluetooth MIDI connection (Chrome or Edge on a computer, or Chrome on Android).</p>
