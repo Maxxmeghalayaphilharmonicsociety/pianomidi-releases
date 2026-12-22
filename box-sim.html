@@ -27,6 +27,6 @@ function send(kind, c, keep) {
 }
 setInterval(() => send(20078, state(true), false), 3000);
 setInterval(() => send(30078, state(false), true), 20000);
-document.getElementById('guest').src = 'index.html#room/' + code;
+document.getElementById('guest').src = new URLSearchParams(location.search).has('list') ? 'index.html' : 'index.html#room/' + code;
 </script>
 </body></html>
