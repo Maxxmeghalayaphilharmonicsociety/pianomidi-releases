@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live room test: host and listener side by side</title>
+<style>body{margin:0;display:grid;grid-template-columns:1fr 1fr;height:100vh;font:14px system-ui;background:#150b0d;color:#f3e8d2}
+section{display:flex;flex-direction:column;border-right:2px solid #d4af37}h1{font-size:14px;margin:0;padding:6px 10px;background:#2d191d}iframe{flex:1;border:0;width:100%}</style></head>
+<body>
+<section><h1>Host: Live room › Start my room, then play a piece</h1><iframe id="host" allow="midi"></iframe></section>
+<section><h1>Listener: Tune in</h1><iframe id="guest" allow="midi"></iframe></section>
+<script>
+// room-test.html?room=CODE&album=PATH opens the listener straight into the room and the host on an album.
+// Add &quiet to hide the album grid and notes, which keeps the frames short.
+const q = new URLSearchParams(location.search);
+host.src = 'index.html' + (q.get('album') ? '#a/' + encodeURIComponent(q.get('album')) : '');
+guest.src = 'index.html' + (q.get('room') ? '#room/' + q.get('room') : '');
+if (q.has('quiet')) for (const f of [host, guest]) f.addEventListener('load', () => {
+  const s = f.contentDocument.createElement('style');
+  s.textContent = '.grid,.notes,footer,.tracks li:nth-child(n+3),#chips{display:none!important}';
+  f.contentDocument.head.append(s);
+});
+</script>
+</body></html>
