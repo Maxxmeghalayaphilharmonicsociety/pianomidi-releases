@@ -8,7 +8,7 @@ const BASE = `https://raw.githubusercontent.com/${REPO}/library/`;
 // Pieces whose licence is "Permission" (shared by their maker for the box) are listed on
 // this page but not offered to play or download here. Set to true only if that permission
 // also covers sharing them with the public.
-const SHARE_PERMISSION_FILES = false;
+const SHARE_PERMISSION_FILES = true;
 const SMPLR = 'https://cdn.jsdelivr.net/npm/smplr@1.3.0/+esm';
 const SF2LIB = 'https://cdn.jsdelivr.net/npm/soundfont2@0.5.0/+esm';
 
@@ -119,7 +119,7 @@ async function loadCredits() {
 function creditLine(a) {
   const lic = [...new Set(a.tracks.map(t => t.lic))];
   const c = credits[a.path];
-  if (lic.length === 1 && lic[0] === 'Permission') return `Sequenced by ${c && c.by.size ? [...c.by].join(', ') : 'its maker'}, shared with permission for the Piano Player.`;
+  if (lic.length === 1 && lic[0] === 'Permission') return `Sequenced by ${c && c.by.size ? [...c.by].join(', ') : 'its maker'}, shared here with permission.`;
   const by = c && c.by.size ? `, typeset by ${[...c.by].join(', ')}` : '';
   const lics = lic.map(l => LICURL[l] ? `<a href="${LICURL[l]}" rel="noopener">${esc(LIC[l] || l)}</a>` : esc(LIC[l] || l)).join(', ');
   return `Scores from the Mutopia Project${esc(by)}. Licence: ${lics}.${c ? '' : ' The notes below name the typesetters.'}`

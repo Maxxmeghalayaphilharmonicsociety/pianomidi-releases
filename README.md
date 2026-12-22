@@ -5,6 +5,6 @@ The public web page for the Piano Player's online library. It is a static page (
 - Albums, covers (drawn the way the box draws them), notes, credits and licences.
 - Play in the browser (sampled grand piano, General MIDI instruments, or your own .sf2 SoundFont), or on a MIDI device through Web MIDI. Network MIDI (RTP-MIDI) works when the computer has joined the session (rtpMIDI on Windows, Audio MIDI Setup on a Mac), because it then appears as a MIDI device.
 - Speed, key and volume controls; a piece or a whole album; download any open-licence file.
-- Pieces with the licence `Permission` are listed but not offered to play or download here (`SHARE_PERMISSION_FILES` in `app.js`).
+- Pieces with the licence `Permission` play and download here too: the owner confirmed on Dec 22, 2026 that the permission covers public sharing (`SHARE_PERMISSION_FILES` in `app.js`).
 
 Hosting: GitHub Pages from this branch (Settings › Pages › Deploy from a branch › `site` / root).
