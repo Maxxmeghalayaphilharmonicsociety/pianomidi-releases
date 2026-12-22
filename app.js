@@ -191,6 +191,8 @@ const P = {
   pos0: 0, wall0: 0, speed: 1, key: 0, vol: .8, ni: 0, ri: 0, timer: null, loadId: 0,
   out: 'piano', ctx: null, gain: null, smplr: null, piano: null, gm: new Map(), sf2: null, midi: null, midiOut: null,
 };
+// The live room (room.js) listens to the player through these hooks.
+const hooks = { change() { }, manual() { }, ended() { } };
 const store = () => { try { return 'caches' in window ? new P.smplr.CacheStorage() : undefined } catch (e) { return undefined } };
 const say = t => { $('#status').textContent = t || '' };
 
@@ -277,7 +279,7 @@ function tick() {
     }
   }
   showTime(cur);
-  if (cur > s.dur + .8) { next(true); return }
+  if (cur > s.dur + .8) { if (P.follow) { P.playing = false; P.pos = s.dur; setPP(); hooks.ended(); return } next(true); return }
   P.timer = setTimeout(tick, 60);
 }
 function startAt(pos) {
@@ -291,7 +293,7 @@ function startAt(pos) {
     while (P.ri < s.raw.length && s.raw[P.ri].t < pos) { const e = s.raw[P.ri++]; if (e.pc || e.cc) last.set(e.d[0] + ':' + (e.pc ? 'p' : e.d[1]), e.d) }
     for (const d of last.values()) P.midiOut.send(d);
   }
-  P.playing = true; setPP(); tick();
+  P.playing = true; setPP(); tick(); hooks.change('start');
 }
 async function playItem(qi, pos = 0) {
   const it = P.queue[qi]; if (!it) return stop();
@@ -305,16 +307,16 @@ async function playItem(qi, pos = 0) {
     const song = prepare(new Midi(await r.arrayBuffer())); if (id !== P.loadId) return;
     P.song = song; $('#tDur').textContent = fmt(song.dur / P.speed);
     if (!(await readySound()) || id !== P.loadId) return;
-    say(''); startAt(pos); media(a, t);
+    say(''); startAt(typeof pos === 'function' ? pos() : pos); media(a, t);
   } catch (e) { if (id === P.loadId) say('Could not play this piece: ' + e.message) }
 }
-function pause() { if (!P.playing) return; P.pos = songNow(); P.playing = false; clearTimeout(P.timer); silence(); setPP() }
+function pause() { if (!P.playing) return; P.pos = songNow(); P.playing = false; clearTimeout(P.timer); silence(); setPP(); hooks.change('pause') }
 async function resume() {
   if (!P.song) { if (P.queue.length) playItem(Math.max(0, P.qi)); return }
   if (!P.out.startsWith('midi:')) await audio();
   if (!(await readySound())) return; startAt(P.pos)
 }
-function stop() { P.loadId++; P.playing = false; P.pos = 0; clearTimeout(P.timer); silence(); setPP(); showTime(0) }
+function stop() { P.loadId++; P.playing = false; P.pos = 0; clearTimeout(P.timer); silence(); setPP(); showTime(0); hooks.change('stop') }
 function next(auto) { if (P.qi + 1 < P.queue.length) playItem(P.qi + 1); else if (auto) { stop(); P.song = null; markNow() } }
 function prev() { if (songNow() > 3 || P.qi <= 0) { if (P.song) P.playing ? startAt(0) : (P.pos = 0, showTime(0)) } else playItem(P.qi - 1) }
 function playAlbum(i, k, shuffle) {
@@ -394,25 +396,26 @@ document.addEventListener('click', e => {
   else if (t.dataset.c !== undefined && t.classList.contains('chip')) { state.comp = t.dataset.c; go(t.dataset.c ? '#c/' + encodeURIComponent(t.dataset.c) : '#'); }
   else if (t.dataset.c !== undefined) go('#c/' + encodeURIComponent(t.dataset.c));
   else if (t.dataset.home !== undefined) { state.comp = ''; go('#') }
-  else if (t.dataset.playall) playAlbum(+t.dataset.playall, 0);
-  else if (t.dataset.shuffle) playAlbum(+t.dataset.shuffle, 0, true);
-  else if (t.dataset.play) { const [i, k] = t.dataset.play.split(':').map(Number); playAlbum(i, k) }
+  else if (t.dataset.playall) { hooks.manual(); playAlbum(+t.dataset.playall, 0) }
+  else if (t.dataset.shuffle) { hooks.manual(); playAlbum(+t.dataset.shuffle, 0, true) }
+  else if (t.dataset.play) { hooks.manual(); const [i, k] = t.dataset.play.split(':').map(Number); playAlbum(i, k) }
 });
 $('#q').addEventListener('input', e => { state.q = e.target.value; if (location.hash.startsWith('#a/')) { history.replaceState(null, '', state.comp ? '#c/' + encodeURIComponent(state.comp) : '#'); chips() } renderGrid() });
-$('#pp').onclick = () => P.playing ? pause() : resume();
-$('#next').onclick = () => next();
-$('#prev').onclick = prev;
+$('#pp').onclick = () => { if (hooks.manual('pp')) return; P.playing ? pause() : resume() };
+$('#next').onclick = () => { hooks.manual(); next() };
+$('#prev').onclick = () => { hooks.manual(); prev() };
 $('#optBtn').onclick = () => $('#player').classList.toggle('open');
 $('#out').onchange = e => setOutput(e.target.value);
 $('#sfFile').onchange = e => { const f = e.target.files[0]; if (f) loadSf2(f); e.target.value = '' };
 $('#sfInst').onchange = async e => { if (!P.sf2) return; const was = P.playing, pos = songNow(); pause(); P.pos = pos; say('Loading ' + e.target.value + '…'); await P.sf2.loadInstrument(e.target.value); say(''); if (was) resume() };
-$('#speed').oninput = e => { const v = +e.target.value / 100; if (P.playing) { P.pos0 = songNow(); P.wall0 = P.out.startsWith('midi:') ? performance.now() / 1000 : P.ctx.currentTime } P.speed = v; $('#speedV').textContent = e.target.value + '%' };
+function setSpeed(v) { if (P.playing) { P.pos0 = songNow(); P.wall0 = P.out.startsWith('midi:') ? performance.now() / 1000 : P.ctx.currentTime } P.speed = v; $('#speed').value = Math.round(v * 100); $('#speedV').textContent = Math.round(v * 100) + '%' }
+$('#speed').oninput = e => { if (hooks.manual('speed')) { $('#speed').value = Math.round(P.speed * 100); return } setSpeed(+e.target.value / 100); hooks.change('speed') };
 $('#key').innerHTML = Array.from({ length: 13 }, (_, i) => i - 6).map(k => `<option value="${k}"${k ? '' : ' selected'}>${k > 0 ? '+' + k : k || 'Original'}</option>`).join('');
 $('#key').onchange = e => { P.key = +e.target.value; if (P.playing) startAt(songNow()) };
 $('#vol').oninput = e => { P.vol = +e.target.value / 100; if (P.gain) P.gain.gain.value = P.vol };
-const seekTo = x => { if (!P.song) return; const r = $('#seek').getBoundingClientRect(); const p = Math.min(1, Math.max(0, (x - r.left) / r.width)) * P.song.dur; if (P.playing) startAt(p); else { P.pos = p; showTime(p) } };
+const seekTo = x => { if (!P.song || hooks.manual('seek')) return; const r = $('#seek').getBoundingClientRect(); const p = Math.min(1, Math.max(0, (x - r.left) / r.width)) * P.song.dur; if (P.playing) startAt(p); else { P.pos = p; showTime(p); hooks.change('seek') } };
 $('#seek').addEventListener('pointerdown', e => seekTo(e.clientX));
-$('#seek').addEventListener('keydown', e => { if (!P.song) return; const d = e.key === 'ArrowRight' ? 5 : e.key === 'ArrowLeft' ? -5 : 0; if (!d) return; e.preventDefault(); const p = Math.max(0, Math.min(P.song.dur, songNow() + d)); if (P.playing) startAt(p); else { P.pos = p; showTime(p) } });
+$('#seek').addEventListener('keydown', e => { if (!P.song) return; const d = e.key === 'ArrowRight' ? 5 : e.key === 'ArrowLeft' ? -5 : 0; if (!d) return; e.preventDefault(); if (hooks.manual('seek')) return; const p = Math.max(0, Math.min(P.song.dur, songNow() + d)); if (P.playing) startAt(p); else { P.pos = p; showTime(p) } });
 addEventListener('hashchange', () => { if (I) route() });
 
 /* ---------- start ---------- */
@@ -426,6 +429,7 @@ addEventListener('hashchange', () => { if (I) route() });
   const pieces = I.albums.reduce((n, a) => n + a.tracks.length, 0);
   $('#sub').textContent = `${pieces} classical MIDI pieces in ${I.albums.length} albums, free to play and download. The same library the Piano Player box plays.`;
   route();
+  import('./room.js').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, songNow, setSpeed, audio, readySound, findMidi, markNow, showTime, GM, store })).catch(e => console.warn('Live room not available', e));
   await loadCredits();
   if (location.hash.startsWith('#a/')) route();
 })();
