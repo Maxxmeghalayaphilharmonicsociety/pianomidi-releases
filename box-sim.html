@@ -4,7 +4,7 @@
 <style>body{margin:0;display:flex;flex-direction:column;height:100vh;font:14px system-ui;background:#150b0d;color:#f3e8d2}
 h1{font-size:14px;margin:0;padding:6px 10px;background:#2d191d}iframe{flex:1;border:0;width:100%}</style></head>
 <body>
-<h1 id="h">Pretend box: <span id="s">starting…</span></h1><iframe id="guest" allow="midi"></iframe>
+<h1 id="h">Pretend box: <span id="s">starting…</span><span id="lag"></span></h1><iframe id="guest" allow="midi"></iframe>
 <script type="module">
 // box-sim.html?mode=online|box|keys (keys: live playing from the piano, as 2.3.47 sends it) sends room messages the way the box firmware (live_room.cpp) writes them,
 // and opens the library page as a listener in that room. Test page only.
@@ -40,7 +40,8 @@ if (mode === 'keys') {
     for (const key of [...seen]) if (!R.lit.has(key)) seen.delete(key);
     window.lags = lags;
     document.getElementById('h').dataset.lag = lags.length ? Math.round(lags.reduce((a, b) => a + b, 0) / lags.length) : '';
-    document.getElementById('h').title = 'heard ' + lags.length + ' notes, average ' + document.getElementById('h').dataset.lag + ' ms after played';
+    const lagTxt = lags.length ? ` · heard ${lags.length} notes, ${document.getElementById('h').dataset.lag} ms on average after played (min ${Math.min(...lags)}, max ${Math.max(...lags)})` : '';
+    document.getElementById('lag').textContent = lagTxt;
   }, 20);
 }
 setInterval(() => send(30078, state(false), true), 20000);
