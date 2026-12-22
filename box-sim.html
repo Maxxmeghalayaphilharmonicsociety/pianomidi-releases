@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live room test: a pretend Piano Player box hosting</title>
+<style>body{margin:0;display:flex;flex-direction:column;height:100vh;font:14px system-ui;background:#150b0d;color:#f3e8d2}
+h1{font-size:14px;margin:0;padding:6px 10px;background:#2d191d}iframe{flex:1;border:0;width:100%}</style></head>
+<body>
+<h1 id="h">Pretend box: <span id="s">starting…</span></h1><iframe id="guest" allow="midi"></iframe>
+<script type="module">
+// box-sim.html?mode=online|box sends room messages the way the box firmware (live_room.cpp) writes them,
+// and opens the library page as a listener in that room. Test page only.
+import { generateSecretKey, getPublicKey, finalizeEvent } from 'https://cdn.jsdelivr.net/npm/nostr-tools@2.26.1/lib/esm/pure.js/+esm';
+const mode = new URLSearchParams(location.search).get('mode') || 'online';
+const sk = generateSecretKey(), pk = getPublicKey(sk), code = pk.slice(0, 20), tag = 'mps-pianoroom-' + code, t0 = Date.now();
+const socks = ['wss://nos.lol', 'wss://relay.damus.io', 'wss://relay.primal.net'].map(u => { const w = new WebSocket(u); w.onopen = () => { w.ok = 1; send(30078, state(false), true) }; return w });
+let sent = 0;
+function state(live) {
+  const on = mode === 'online', d = { ...(live ? { k: 'st' } : {}), v: 1, on: true, box: true, ts: Date.now(), name: 'Living room box', host: 'Piano Player', jam: false, kb: false,
+    tr: on ? { p: 'Bach/Keyboard/Little Preludes', f: 'BWV 924 - Little Prelude in C major.mid', t: 'BWV 924 - Little Prelude in C major', al: 'Little Preludes', co: '' } : null,
+    pos: on ? +((Date.now() - t0) / 1000 + 5).toFixed(3) : 0, pl: on, sp: 1 };
+  if (!on) d.bx = { t: 'BWV 846 - Prelude and Fugue No. 1 in C major - 1 Prelude', fo: 'Bach', cr: 'Jeff Covey', ms: 140000 };
+  return d;
+}
+function send(kind, c, keep) {
+  const ev = finalizeEvent({ kind, created_at: Math.floor(Date.now() / 1000), tags: keep ? [['t', tag], ['d', tag]] : [['t', tag]], content: JSON.stringify(c) }, sk);
+  const s = JSON.stringify(['EVENT', ev]); for (const w of socks) if (w.ok) { w.send(s); sent++ }
+  document.getElementById('s').textContent = `room ${code}, mode ${mode}, ${sent} messages sent`;
+}
+setInterval(() => send(20078, state(true), false), 3000);
+setInterval(() => send(30078, state(false), true), 20000);
+document.getElementById('guest').src = 'index.html#room/' + code;
+</script>
+</body></html>

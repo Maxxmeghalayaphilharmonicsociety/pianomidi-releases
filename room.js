@@ -348,8 +348,35 @@ function nowPlaying() {
   if (!d) return relaysUp() ? 'Waiting for the host…' : 'Connecting…';
   if (!d.on) return 'The host has closed the room';
   if (!fresh()) return 'The host is away. The room plays again when they do';
-  if (d.tr) return `${d.tr.t} · ${d.tr.al}${d.pl ? '' : ' (paused)'}`;
+  if (d.tr) return `${d.tr.t}${d.pl ? '' : ' (paused)'}`;
+  if (d.bx && d.bx.t) return String(d.bx.t);
   return d.kb ? 'Live from the host\'s keyboard' : 'Waiting for the host to play';
+}
+// What plays, as the listener sees it: the album's cover, the piece, album and composer, and its credit.
+// A tap on the cover opens the album page with its notes. Pieces from the box's own built-in library that
+// are not online show their name, folder and credit, with a drawn cover.
+function nowCard() {
+  const host = R.mode === 'host', d = R.state, P = A.P;
+  let a = null, ai = -1, t = null, bx = null;
+  if (host) { const it = R.share && P.song && P.queue[P.qi]; if (it) { ai = it.a; a = A.I.albums[ai]; t = a && a.tracks[it.k] } }
+  else if (d && d.on && fresh()) {
+    const tk = trackOf(d); if (tk) { ai = tk.ai; a = A.I.albums[ai]; t = tk.t } else if (d.bx) bx = d.bx;
+  }
+  const line = `<b>${esc(nowPlaying())}</b>`;
+  if (a && t) {
+    const c = A.comp(a.composer);
+    let cover = ''; try { cover = A.coverImg(a) } catch (e) { }
+    let cr = ''; try { cr = A.creditLine(a) } catch (e) { }
+    return `<button class="rcv" data-room="album" data-ai="${ai}" aria-label="Open the album ${esc(a.album)}" title="Album notes and credits">${cover}</button>
+     <div><span class="meta">Now playing${d && d.box ? ' on the Piano Player box' : ''}</span>${line}<span class="rsub">${esc(a.album)} · ${esc(c.full || a.composer)}</span>${cr ? `<span class="rcr">${cr}</span>` : ''}</div>`;
+  }
+  if (bx) {
+    const fo = String(bx.fo || ''), composer = fo.split('/')[0] || 'Piano Player';
+    let cover = ''; try { cover = A.albumCover({ composer, album: fo.split('/').pop() || fo, genre: 'Built-in', tracks: [] }) } catch (e) { }
+    return `<span class="rcv" aria-hidden="true">${cover}</span><div><span class="meta">Now playing on the Piano Player box</span>${line}
+     <span class="rsub">${esc(fo)}${bx.cr ? ' · ' + esc(bx.cr) : ''}</span><span class="rcr">From the box's built-in library, so it plays on the box only and the room can't follow it.</span></div>`;
+  }
+  return `<div><span class="meta">Now playing</span>${line}</div>`;
 }
 // Only touch the page when something changed, so a button is never swapped out under a click.
 function setHtml(sel, h) { const el = $(sel); if (el && el._h !== h) { el.innerHTML = h; el._h = h } }
@@ -363,7 +390,7 @@ function render() {
   const jam = host ? R.jam : d && d.jam;
   setHtml('#roomTop', `<span class="live${(host ? relaysUp() : fresh()) ? ' on' : ''}">LIVE</span>
    <div class="rt"><b>${esc(title)}</b><span class="meta">${host ? 'Your room' : 'Hosted by ' + esc((d && d.host) || '…')} · ${n} ${n === 1 ? 'listener' : 'listeners'}${hh ? ` · ${hh} ♥` : ''}</span></div>
-   <div class="rnp"><span class="meta">Now playing</span><b>${esc(nowPlaying())}</b></div>
+   <div class="rnp">${nowCard()}</div>
    <div class="racts">${host ? `<button class="b pri" data-room="copy">Copy link</button>` :
       `${R.follow ? '<button class="b" data-room="out">Tune out</button>' : '<button class="b pri" data-room="in">▶ Tune in</button>'}<button class="b" data-room="heart" aria-label="Send the host a heart" title="Send the host a heart">♥</button>`}
     <button class="b" data-room="open">${host ? 'Room settings' : 'Room'}</button></div>`);
@@ -424,7 +451,7 @@ function parseJoin(v) {
   const m = new RegExp(`#room/([0-9a-f]{${CODE}})(?![0-9a-f])`).exec(v) || new RegExp(`^([0-9a-f]{${CODE}})$`).exec(v);
   return m ? m[1] : null;
 }
-async function act(a) {
+async function act(a, el) {
   if (a === 'start') { R.roomName = (($('#rTitle') || {}).value || '').trim() || R.roomName; R.name = (($('#rMe') || {}).value || '').trim() || R.name; ls('ppRoomMe', R.name); ls('ppRoomTitle', R.roomName); await startHost(false) }
   else if (a === 'newcode') { if (confirm('Make a new room link? The old link stops working.')) await startHost(true) }
   else if (a === 'join') { const c = parseJoin(($('#rJoin') || {}).value); if (!c) { note('That does not look like a room link.'); dialog(); return } $('#roomDlg').close(); dlgOpen = false; history.replaceState(null, '', '#room/' + c); await join(c) }
@@ -435,6 +462,7 @@ async function act(a) {
   else if (a === 'out') tuneOut();
   else if (a === 'heart') { const hp = hostPk(); if (hp) { live({ k: 'heart', to: hp }); R.hearts.set(hp, (R.hearts.get(hp) || 0) + 1); render(); floatHeart() } }
   else if (a === 'open') dialog(true);
+  else if (a === 'album') { const i = +(el && el.dataset.ai); if (i >= 0 && A.showAlbum) { A.showAlbum(i); scrollTo({ top: 0, behavior: 'smooth' }) } }
 }
 function floatHeart() {
   const b = $('#roomBar'); if (!b) return;
@@ -456,7 +484,7 @@ export function init(api) {
   $('#roomBtn').onclick = () => dialog(true);
   $('#roomBar').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.room) act(b.dataset.room);
+    if (b.dataset.room) act(b.dataset.room, b);
     else if (b.dataset.mute) { const c = b.dataset.mute; R.muted.has(c) ? R.muted.delete(c) : R.muted.add(c); render() }
   });
   const dl = $('#roomDlg');
