@@ -5,14 +5,15 @@
 // digital piano. No sound is sent: only which piece is playing, where it is, and the notes
 // played on a keyboard. Each listener's browser plays them on the Sound they picked.
 //
-// The messages pass through a free public MQTT relay (no account). The host signs everything
-// it sends with a key kept in their browser; the room's code is made from that key, so
-// listeners can tell the host's messages from anyone else's.
-import { connect } from 'https://cdn.jsdelivr.net/npm/mqtt@5.18.1/dist/mqtt.esm.js';
+// Messages pass through free public Nostr relays over secure WebSockets (port 443, no
+// account). Every message is signed. The room's code is the start of the host's public key,
+// so listeners only follow the host's own messages.
+import { generateSecretKey, getPublicKey, finalizeEvent, verifyEvent } from 'https://cdn.jsdelivr.net/npm/nostr-tools@2.26.1/lib/esm/pure.js/+esm';
 
-const BROKERS = { h: 'wss://broker.hivemq.com:8884/mqtt', e: 'wss://broker.emqx.io:8084/mqtt' };
-const BROKER_NAME = { h: 'HiveMQ', e: 'EMQX' };
-const ROOT = 'mps-pianoroom/v1/';
+const RELAYS = ['wss://nos.lol', 'wss://relay.damus.io', 'wss://relay.primal.net'];
+const K_STATE = 30078;      // the room's latest state, kept by the relays for late joiners
+const K_LIVE = 20078;       // passing messages (heartbeat, notes, presence, hearts), not kept
+const CODE = 20;            // hex characters of the host's key in the room code
 const BUF = 350;            // ms of buffer for keyboard notes, to even out network jitter
 const RESYNC = .35;         // seconds a listener may drift from the host before it re-aligns
 const STALE = 9000;         // ms without word from the host before the room counts as quiet
@@ -20,163 +21,150 @@ const COLORS = ['#e9cf7a', '#f08a7e', '#7ec8f0', '#a6e08a', '#d9a0f0', '#f0b46e'
 const NAMES_A = ['Allegro', 'Dolce', 'Vivace', 'Largo', 'Presto', 'Cantabile', 'Grazioso', 'Maestoso', 'Andante', 'Scherzo'];
 const NAMES_B = ['Hornbill', 'Orchid', 'Cloud', 'Pine', 'Lark', 'River', 'Robin', 'Rain', 'Moss', 'Falls'];
 
-const ec = { name: 'ECDSA', namedCurve: 'P-256' }, sg = { name: 'ECDSA', hash: 'SHA-256' };
-const te = new TextEncoder(), td = new TextDecoder();
-const b64e = u => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-const b64d = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-const rnd = n => b64e(crypto.getRandomValues(new Uint8Array(n)));
+const hex = u => [...u].map(b => b.toString(16).padStart(2, '0')).join('');
+const unhex = s => Uint8Array.from(s.match(/../g), h => parseInt(h, 16));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
-const roomIdOf = async raw => b64e(new Uint8Array(await crypto.subtle.digest('SHA-256', raw))).slice(0, 16);
 const clampN = n => Math.min(127, Math.max(0, n | 0));
 
 let A;                      // the page: player, library and helpers (see app.js)
 const $ = s => document.querySelector(s);
 const R = {
-  mode: '', id: '', broker: 'h', c: null, cid: rnd(9), seq: 0,
+  mode: '', code: '', sk: generateSecretKey(), pk: '', hostPk: '',
   name: (ls('ppRoomMe') || `${pick(NAMES_A)} ${pick(NAMES_B)}`).slice(0, 32),
   color: ls('ppRoomColor') || pick(COLORS), roomName: ls('ppRoomTitle') || '',
-  priv: null, pubRaw: null, hostPub: null, pending: null,
-  state: null, lastTs: 0, offs: [], heard: 0,
-  follow: false, loading: '', share: true, jam: false,
+  state: null, lastTs: 0, offs: [], follow: false, loading: '', share: true, jam: false,
   roster: new Map(), muted: new Set(), hearts: new Map(),
   midiIn: null, inId: '', buf: [], ft: null, po: {}, held: new Map(), sus: {}, lit: new Map(),
-  hb: null, watch: null, sendT: null, msg: '',
+  timers: [], sendT: null, msg: '', raf: 0,
 };
+R.pk = getPublicKey(R.sk);
 ls('ppRoomColor', R.color);
-const T = s => ROOT + R.id + '/' + s;
-const link = () => location.origin + location.pathname + '#room/' + R.id + (R.broker === 'h' ? '' : '.' + R.broker);
-const hostCid = () => R.mode === 'host' ? R.cid : R.state && R.state.hc;
+const tag = () => 'mps-pianoroom-' + R.code;
+const link = () => location.origin + location.pathname + '#room/' + R.code;
+const hostPk = () => R.mode === 'host' ? R.pk : R.hostPk;
 const esc = s => A.esc(s);
 
-/* ---------- relay ---------- */
-function mq(broker) {
-  return new Promise((res, rej) => {
-    const c = connect(BROKERS[broker], {
-      clientId: 'pp_' + R.cid, clean: true, keepalive: 30, reconnectPeriod: 3000, connectTimeout: 8000,
-      will: { topic: T('who/' + R.cid), payload: '', retain: true, qos: 0 },
-    });
-    const to = setTimeout(() => { c.end(true); rej(Error('the relay did not answer')) }, 9000);
-    c.once('connect', () => { clearTimeout(to); res(c) });
-    c.once('error', e => { clearTimeout(to); c.end(true); rej(e) });
-  })
+/* ---------- relays: a small client for a few public Nostr relays ---------- */
+const NET = { socks: new Map(), subs: new Map(), seen: new Set() };
+function openRelays() {
+  for (const url of RELAYS) {
+    const r = { url, ok: false, ws: null, t: null };
+    const go = () => {
+      let ws; try { ws = new WebSocket(url) } catch (e) { return }
+      r.ws = ws;
+      ws.onopen = () => { r.ok = true; for (const [id, f] of NET.subs) ws.send(JSON.stringify(['REQ', id, ...f])); onNet() };
+      ws.onmessage = e => { let m; try { m = JSON.parse(e.data) } catch (x) { return } if (m[0] === 'EVENT' && m[2]) gotEvent(m[2]); else if (m[0] === 'OK' && m[2] === false) console.warn(url, m[3]) };
+      ws.onclose = () => { r.ok = false; onNet(); if (NET.socks.get(url) === r) r.t = setTimeout(go, 3000) };
+      ws.onerror = () => { };
+    };
+    NET.socks.set(url, r); go();
+  }
 }
-const pub = (sub, payload, retain) => R.c && R.c.connected && R.c.publish(T(sub), payload, { qos: 0, retain: !!retain });
-function wire() {
-  R.c.on('message', (topic, buf, pkt) => onMessage(topic.slice(T('').length), td.decode(buf), !!pkt.retain, Date.now()));
-  R.c.on('reconnect', () => note('Reconnecting to the room…'));
-  R.c.on('connect', () => { note(''); announce(); if (R.mode === 'host') { pub('key', b64e(R.pubRaw), true); sendState() } });
-  R.c.on('offline', () => note('The connection to the room dropped. Trying again…'));
+function closeRelays() {
+  const socks = [...NET.socks.values()];
+  NET.socks.clear(); NET.subs.clear(); NET.seen.clear();
+  for (const r of socks) { clearTimeout(r.t); try { r.ws && r.ws.close() } catch (e) { } }
 }
-function announce() { pub('who/' + R.cid, JSON.stringify({ n: R.name, c: R.color, r: R.mode }), true) }
-
-/* ---------- host key and signatures ---------- */
-async function hostKey(fresh) {
-  let saved = null; if (!fresh) try { saved = JSON.parse(ls('ppRoomKey') || 'null') } catch (e) { }
-  if (saved) return { priv: await crypto.subtle.importKey('jwk', saved.priv, ec, false, ['sign']), pubRaw: b64d(saved.pub) };
-  const kp = await crypto.subtle.generateKey(ec, true, ['sign', 'verify']);
-  const pubRaw = new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey));
-  ls('ppRoomKey', JSON.stringify({ priv: await crypto.subtle.exportKey('jwk', kp.privateKey), pub: b64e(pubRaw) }));
-  return { priv: kp.privateKey, pubRaw };
+const relaysUp = () => [...NET.socks.values()].filter(r => r.ok).length;
+function subscribe(id, ...filters) {
+  NET.subs.set(id, filters);
+  for (const r of NET.socks.values()) if (r.ok) r.ws.send(JSON.stringify(['REQ', id, ...filters]));
 }
-async function seal(obj) {
-  const d = JSON.stringify(obj);
-  return JSON.stringify({ d, s: b64e(new Uint8Array(await crypto.subtle.sign(sg, R.priv, te.encode(d)))) });
+function send(kind, content, tags = []) {
+  const ev = finalizeEvent({ kind, created_at: Math.floor(Date.now() / 1000), tags: [['t', tag()], ...tags], content: JSON.stringify(content) }, R.sk);
+  NET.seen.add(ev.id);
+  const s = JSON.stringify(['EVENT', ev]);
+  for (const r of NET.socks.values()) if (r.ok) try { r.ws.send(s) } catch (e) { }
 }
-async function unseal(txt) {
-  try {
-    const { d, s } = JSON.parse(txt);
-    if (!R.hostPub || typeof d !== 'string' || !(await crypto.subtle.verify(sg, R.hostPub, b64d(s), te.encode(d)))) return null;
-    return JSON.parse(d);
-  } catch (e) { return null }
+const live = m => send(K_LIVE, m);
+let netWas = -1;
+function onNet() {
+  const n = relaysUp();
+  if (n && netWas === 0) { announce(); if (R.mode === 'host') storeState() }
+  if (!n && R.mode && netWas > 0) note('Reconnecting to the room…'); else if (netWas === 0 && n && R.msg === 'Reconnecting to the room…') note('');
+  netWas = n; render();
+}
+function gotEvent(ev) {
+  const at = Date.now();
+  if (!ev || typeof ev.id !== 'string' || NET.seen.has(ev.id)) return;
+  NET.seen.add(ev.id); if (NET.seen.size > 5000) NET.seen = new Set([...NET.seen].slice(-2000));
+  if (!verifyEvent(ev)) return;
+  let m; try { m = JSON.parse(ev.content) } catch (e) { return }
+  if (!m || typeof m !== 'object') return;
+  if (ev.kind === K_STATE) { if (R.mode === 'guest' && ev.pubkey.startsWith(R.code)) onState(ev.pubkey, m, true, at); return }
+  if (ev.kind !== K_LIVE || ev.pubkey === R.pk) return;
+  const from = ev.pubkey;
+  if (m.k === 'st') { if (R.mode === 'guest' && from.startsWith(R.code)) onState(from, m, false, at) }
+  else if (m.k === 'who') {
+    R.roster.set(from, { n: String(m.n || 'Listener').slice(0, 32), c: /^#[0-9a-f]{6}$/i.test(m.c) ? m.c : COLORS[0], seen: at });
+    render();
+  } else if (m.k === 'bye') { R.roster.delete(from); render() }
+  else if (m.k === 'heart') { if (typeof m.to === 'string') { R.hearts.set(m.to, (R.hearts.get(m.to) || 0) + 1); render(); floatHeart() } }
+  else if (m.k === 'play') onPlay(from, m, at);
+}
+function announce() { if (R.mode) live({ k: 'who', n: R.name, c: R.color }) }
+function expire() {
+  const now = Date.now(); let ch = false;
+  for (const [pk, w] of R.roster) if (now - w.seen > 25000) { R.roster.delete(pk); ch = true }
+  if (ch) render();
 }
 
 /* ---------- start, join, leave ---------- */
 async function startHost(fresh) {
   await leave(true);
-  try {
-    note('Opening your room…');
-    const k = await hostKey(fresh); R.priv = k.priv; R.pubRaw = k.pubRaw; R.id = await roomIdOf(k.pubRaw); R.mode = 'host';
-    let err;
-    for (const b of ['h', 'e']) { try { R.broker = b; R.c = await mq(b); break } catch (e) { err = e } }
-    if (!R.c) throw err || Error('no relay answered');
-    wire(); pub('key', b64e(R.pubRaw), true);
-    R.c.subscribe([T('who/+'), T('heart'), T('play/+')]);
-    announce(); sendState();
-    R.hb = setInterval(sendState, 2000);
-    try { await A.audio() } catch (e) { }
-    note('Your room is open. Share the link, then play any piece, or your keyboard.');
-  } catch (e) { R.mode = ''; R.c = null; note('The room could not open: ' + (e.message || e) + '. Please try again in a moment.') }
-  render(); dialog();
+  let sk = !fresh && ls('ppRoomSk');
+  if (!sk || !/^[0-9a-f]{64}$/.test(sk)) { sk = hex(generateSecretKey()); ls('ppRoomSk', sk) }
+  R.sk = unhex(sk); R.pk = getPublicKey(R.sk); R.code = R.pk.slice(0, CODE); R.mode = 'host';
+  openRelays();
+  subscribe('live', { kinds: [K_LIVE], '#t': [tag()], since: Math.floor(Date.now() / 1000) - 5 });
+  R.timers.push(setInterval(heartbeat, 2000), setInterval(announce, 10000), setInterval(expire, 5000), setInterval(storeState, 20000));
+  try { await A.audio() } catch (e) { }
+  note('Opening your room…'); render(); dialog();
+  setTimeout(() => { if (R.mode !== 'host') return; announce(); storeState(); note(relaysUp() ? 'Your room is open. Share the link, then play any piece, or your keyboard.' : 'The relays are slow to answer. The room keeps trying.'); render(); dialog() }, 1500);
 }
-async function join(id, broker) {
-  if (R.mode === 'guest' && R.id === id) return;
+async function join(code) {
+  if (R.mode === 'guest' && R.code === code) return;
   await leave(true);
-  R.mode = 'guest'; R.id = id; R.broker = BROKERS[broker] ? broker : 'h';
-  render(); note('Joining the room…');
-  try {
-    R.c = await mq(R.broker); wire();
-    R.c.subscribe([T('key'), T('state'), T('who/+'), T('heart'), T('play/+')]);
-    announce();
-    R.watch = setInterval(watch, 2000);
-    note('');
-  } catch (e) { note('Could not reach the room: ' + (e.message || e) + '. Check the link, or try again in a moment.') }
-  render();
+  R.sk = generateSecretKey(); R.pk = getPublicKey(R.sk);
+  R.mode = 'guest'; R.code = code;
+  openRelays();
+  subscribe('room', { kinds: [K_STATE], '#d': [tag()] }, { kinds: [K_LIVE], '#t': [tag()], since: Math.floor(Date.now() / 1000) - 5 });
+  R.timers.push(setInterval(watch, 2000), setInterval(announce, 10000), setInterval(expire, 5000));
+  note('Joining the room…'); render();
+  setTimeout(() => { if (R.mode === 'guest') { announce(); if (R.msg === 'Joining the room…') note(relaysUp() ? '' : 'The relays are slow to answer. The room keeps trying.'); render() } }, 1500);
 }
 async function leave(quiet) {
-  clearInterval(R.hb); clearInterval(R.watch); clearTimeout(R.sendT);
-  if (R.c) {
-    try {
-      if (R.mode === 'host') pub('state', await seal({ v: 1, on: false, ts: Date.now(), seq: ++R.seq, hc: R.cid, name: R.roomName, host: R.name }), true);
-      pub('who/' + R.cid, '', true);
-    } catch (e) { }
-    const c = R.c; R.c = null; setTimeout(() => c.end(true), 300);
+  for (const t of R.timers) clearInterval(t); R.timers = []; clearTimeout(R.sendT);
+  if (R.mode && relaysUp()) {
+    if (R.mode === 'host') send(K_STATE, { v: 1, on: false, ts: Date.now(), name: R.roomName, host: R.name }, [['d', tag()]]);
+    live({ k: 'bye' });
+    await new Promise(r => setTimeout(r, 250));
   }
+  closeRelays();
   if (R.follow) { R.follow = false; A.P.follow = false; A.pause() }
   pickInput('');
-  Object.assign(R, { mode: '', id: '', hostPub: null, pending: null, state: null, lastTs: 0, offs: [], heard: 0, po: {}, jam: false });
-  R.roster.clear(); R.hearts.clear(); R.lit.clear(); stopLive();
+  Object.assign(R, { mode: '', code: '', hostPk: '', state: null, lastTs: 0, offs: [], po: {}, jam: false });
+  R.roster.clear(); R.hearts.clear(); R.lit.clear(); stopLive(); netWas = -1;
   if (!quiet) { note(''); if (location.hash.startsWith('#room/')) history.replaceState(null, '', location.pathname + location.search); render() }
 }
 
-/* ---------- messages ---------- */
-async function onMessage(sub, txt, retained, at) {
-  if (sub === 'key') {
-    if (R.mode !== 'guest' || !txt) return;
-    try {
-      const raw = b64d(txt);
-      if ((await roomIdOf(raw)) !== R.id) return;
-      R.hostPub = await crypto.subtle.importKey('raw', raw, ec, false, ['verify']);
-      if (R.pending) { const p = R.pending; R.pending = null; onState(p.txt, p.retained, p.at) }
-    } catch (e) { }
-  } else if (sub === 'state') {
-    if (R.mode !== 'guest' || !txt) return;
-    if (!R.hostPub) { R.pending = { txt, retained, at }; return }
-    onState(txt, retained, at);
-  } else if (sub.startsWith('who/')) {
-    const cid = sub.slice(4); if (!txt) { R.roster.delete(cid); render(); return }
-    try { const w = JSON.parse(txt); R.roster.set(cid, { n: String(w.n || 'Listener').slice(0, 32), c: /^#[0-9a-f]{6}$/i.test(w.c) ? w.c : COLORS[0], r: w.r === 'host' ? 'host' : 'guest' }) } catch (e) { }
-    render();
-  } else if (sub === 'heart') {
-    try { const h = JSON.parse(txt); if (typeof h.to === 'string') { R.hearts.set(h.to, (R.hearts.get(h.to) || 0) + 1); render(); floatHeart() } } catch (e) { }
-  } else if (sub.startsWith('play/')) onPlay(sub.slice(5), txt, at);
-}
-async function onState(txt, retained, at) {
-  const d = await unseal(txt); if (!d || typeof d.ts !== 'number' || d.ts < R.lastTs) return;
-  R.lastTs = d.ts;
-  if (!retained) { R.offs.push(at - d.ts); if (R.offs.length > 15) R.offs.shift(); R.heard = at }
+/* ---------- listener: follow the host ---------- */
+function onState(from, d, stored, at) {
+  if (typeof d.ts !== 'number' || d.ts < R.lastTs) return;
+  if (R.hostPk && from !== R.hostPk) return;          // one host per room
+  R.hostPk = from; R.lastTs = d.ts;
+  if (!stored) { R.offs.push(at - d.ts); if (R.offs.length > 15) R.offs.shift() }
   R.state = d;
   render();
   if (R.follow) apply();
 }
 // Host clock to local clock: the smallest (arrival - sent) seen recently, i.e. clock difference plus the quickest trip.
 const offset = () => R.offs.length ? Math.min(...R.offs) : 150;
-const fresh = () => R.state && R.state.on && (Date.now() - offset() - R.state.ts) < STALE;
+const fresh = () => !!(R.state && R.state.on && (Date.now() - offset() - R.state.ts) < STALE);
 function expected() { const d = R.state; return d.pl ? d.pos + (Date.now() - offset() - d.ts) / 1000 * d.sp : d.pos }
-
-/* ---------- listener: follow the host's playlist ---------- */
 function trackOf(d) {
-  if (!d || !d.tr) return null;
+  if (!d || !d.tr || typeof d.tr.p !== 'string') return null;
   const ai = A.I.albums.findIndex(a => a.path === d.tr.p); if (ai < 0) return null;
   const k = A.I.albums[ai].tracks.findIndex(t => t.f === d.tr.f); if (k < 0) return null;
   return { ai, k, t: A.I.albums[ai].tracks[k] };
@@ -185,8 +173,10 @@ async function apply() {
   const P = A.P, d = R.state;
   if (!fresh() || !d.tr) { if (P.playing) A.pause(); return }
   const tk = trackOf(d);
+  // Only pieces that are in the library and may be shared publicly are ever played.
   if (!tk || !A.open(tk.t)) { if (P.playing) A.pause(); A.say('The host is playing a piece that only plays on the Piano Player box.'); return }
-  if (Math.abs(P.speed - d.sp) > .001) A.setSpeed(d.sp);
+  const sp = Math.min(1.5, Math.max(.5, +d.sp || 1));
+  if (Math.abs(P.speed - sp) > .001) A.setSpeed(sp);
   const cur = P.queue[P.qi], key = tk.ai + ':' + tk.k;
   if (!(cur && cur.a === tk.ai && cur.k === tk.k && P.song)) {
     if (R.loading === key) return;
@@ -214,19 +204,18 @@ async function tuneIn() {
 function tuneOut(msg) { R.follow = false; A.P.follow = false; A.pause(); stopLive(); render(); if (msg) A.say(msg) }
 
 /* ---------- host: tell the room what is playing ---------- */
-function queueState() { clearTimeout(R.sendT); R.sendT = setTimeout(sendState, 60) }
-async function sendState() {
-  if (R.mode !== 'host' || !R.c) return;
+function nowState() {
   const P = A.P, it = P.queue[P.qi], a = it && A.I.albums[it.a], t = a && a.tracks[it.k];
-  const live = R.share && t && A.open(t) && P.song;   // pieces shared for the box only are never sent
-  const d = {
-    v: 1, on: true, ts: Date.now(), seq: ++R.seq, hc: R.cid, name: R.roomName, host: R.name, jam: R.jam, kb: !!R.midiIn,
-    tr: live ? { p: a.path, f: t.f, t: t.t, al: a.album, co: A.comp(a.composer).full || a.composer } : null,
-    pos: live ? +A.songNow().toFixed(3) : 0, pl: !!(live && P.playing), sp: P.speed,
+  const ok = R.share && t && A.open(t) && P.song;   // pieces shared for the box only are never sent
+  return {
+    v: 1, on: true, ts: Date.now(), name: R.roomName, host: R.name, jam: R.jam, kb: !!R.midiIn,
+    tr: ok ? { p: a.path, f: t.f, t: t.t, al: a.album, co: A.comp(a.composer).full || a.composer } : null,
+    pos: ok ? +A.songNow().toFixed(3) : 0, pl: !!(ok && P.playing), sp: P.speed,
   };
-  try { pub('state', await seal(d), true) } catch (e) { }
-  if (R.share && t && !A.open(t)) note('This piece is shared for the box only, so the room does not hear it.');
 }
+function queueState() { clearTimeout(R.sendT); R.sendT = setTimeout(() => { heartbeat(); storeState() }, 60) }
+function heartbeat() { if (R.mode === 'host') live({ k: 'st', ...nowState() }) }
+function storeState() { if (R.mode === 'host') send(K_STATE, nowState(), [['d', tag()]]) }
 
 /* ---------- keyboard notes, both ways ---------- */
 async function midiAccess() {
@@ -244,26 +233,23 @@ async function pickInput(id) {
     const [b0, n = 0, v = 0] = e.data, k = b0 & 0xF0;
     if (!(k === 0x90 || k === 0x80 || (k === 0xB0 && (n === 64 || n === 66 || n === 67)))) return;
     R.buf.push([Math.round(performance.timeOrigin + e.timeStamp), k, n, v]);
-    if (k !== 0xB0) light(R.cid, n, k === 0x90 && v > 0);
-    if (!R.ft) R.ft = setTimeout(flush, 40);
+    if (k !== 0xB0) light(R.pk, n, k === 0x90 && v > 0);
+    if (!R.ft) R.ft = setTimeout(flush, 60);
   };
   if (R.mode === 'host') queueState();
 }
-async function flush() {
-  R.ft = null; if (!R.buf.length || !R.c) { R.buf = []; return }
+function flush() {
+  R.ft = null; if (!R.buf.length || !R.mode) { R.buf = []; return }
   const ev = R.buf.splice(0, 96), t0 = ev[0][0];
-  const m = { f: Date.now(), t: t0, e: ev.map(([t, k, n, v]) => [t - t0, k, n, v]) };
-  if (R.mode === 'host') pub('play/' + R.cid, await seal(m));
-  else if (R.state && R.state.jam) pub('play/' + R.cid, JSON.stringify(m));
-  if (R.buf.length) R.ft = setTimeout(flush, 20);
+  if (R.mode === 'host' || (R.state && R.state.jam)) live({ k: 'play', f: Date.now(), t: t0, e: ev.map(([t, k, n, v]) => [t - t0, k, n, v]) });
+  if (R.buf.length) R.ft = setTimeout(flush, 30);
 }
-async function onPlay(cid, txt, at) {
-  if (cid === R.cid || R.muted.has(cid) || !txt) return;
-  let m = null;
-  if (cid === hostCid()) { if (R.mode === 'guest') m = await unseal(txt) }
-  else if (R.mode === 'host' ? R.jam : R.state && R.state.jam) { try { m = JSON.parse(txt) } catch (e) { } }
-  if (!m || !Array.isArray(m.e) || m.e.length > 96 || typeof m.t !== 'number' || typeof m.f !== 'number') return;
-  const w = (R.po[cid] ||= []); w.push(at - m.f); if (w.length > 20) w.shift();
+function onPlay(from, m, at) {
+  if (R.muted.has(from)) return;
+  const isHost = from === hostPk();
+  if (!isHost && !(R.mode === 'host' ? R.jam : R.state && R.state.jam)) return;
+  if (!Array.isArray(m.e) || m.e.length > 96 || typeof m.t !== 'number' || typeof m.f !== 'number') return;
+  const w = (R.po[from] ||= []); w.push(at - m.f); if (w.length > 20) w.shift();
   const off = Math.min(...w);
   const hear = R.mode === 'host' || R.follow;
   for (const x of m.e) {
@@ -271,8 +257,8 @@ async function onPlay(cid, txt, at) {
     const [dt, k, n, v] = x.map(Number);
     if (!(k === 0x90 || k === 0x80 || k === 0xB0)) continue;
     const delay = m.t + dt + off + BUF - Date.now();
-    if (hear) playLive(cid, k, clampN(n), clampN(v), delay);
-    if (k !== 0xB0) setTimeout(() => light(cid, n, k === 0x90 && v > 0), Math.max(0, delay));
+    if (hear) playLive(from, k, clampN(n), clampN(v), delay);
+    if (k !== 0xB0) setTimeout(() => light(from, n, k === 0x90 && v > 0), Math.max(0, delay));
   }
 }
 function curInst() {
@@ -291,7 +277,7 @@ async function liveReady() {
     if (i) await i.load;
   } catch (e) { }
 }
-function playLive(cid, k, n, v, delay) {
+function playLive(from, k, n, v, delay) {
   const P = A.P, on = k === 0x90 && v > 0, note = clampN(n + P.key);
   if (on && delay < -250) return;                          // far too late: skip the note
   const d = Math.max(0, delay);
@@ -301,7 +287,7 @@ function playLive(cid, k, n, v, delay) {
     return;
   }
   const inst = curInst(); if (!inst || !P.ctx) return;
-  const when = P.ctx.currentTime + d / 1000, id = cid + ':' + n, S = (R.sus[cid] ||= { down: false, held: new Set() });
+  const when = P.ctx.currentTime + d / 1000, id = from + ':' + n, S = (R.sus[from] ||= { down: false, held: new Set() });
   const end = key => { const f = R.held.get(key); if (f) { try { f(when) } catch (e) { } R.held.delete(key) } };
   if (k === 0xB0) {
     if (n !== 64) return;
@@ -315,22 +301,21 @@ function stopLive() { for (const f of R.held.values()) try { f() } catch (e) { }
 
 /* ---------- on-screen keyboard ---------- */
 const BLACK = new Set([1, 3, 6, 8, 10]);
-function light(cid, n, on) {
-  const m = R.lit; if (on) m.set(n, cid); else if (m.get(n) === cid) m.delete(n);
+function light(who, n, on) {
+  const m = R.lit; if (on) m.set(n, who); else if (m.get(n) === who) m.delete(n);
   if (!R.raf) R.raf = requestAnimationFrame(drawKeys);
 }
 function drawKeys() {
   R.raf = 0; const cv = $('#kb'); if (!cv || cv.hidden) return;
-  const w = cv.clientWidth, h = cv.clientHeight, dpr = devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight, dpr = devicePixelRatio || 1; if (!w) return;
   if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr) }
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
-  const css = getComputedStyle(document.documentElement), line = css.getPropertyValue('--line'), ink = '#f3e8d2';
   const whites = []; for (let n = 21; n <= 108; n++) if (!BLACK.has(n % 12)) whites.push(n);
   const kw = w / whites.length, pos = {};
   whites.forEach((n, i) => pos[n] = i * kw);
-  const col = n => { const c = R.lit.get(n); if (!c) return null; return c === R.cid ? R.color : (R.roster.get(c) || {}).c || COLORS[0] };
-  whites.forEach(n => { g.fillStyle = col(n) || ink; g.fillRect(pos[n] + .5, 0, kw - 1, h); g.strokeStyle = line; g.strokeRect(pos[n] + .5, 0, kw - 1, h) });
-  for (let n = 21; n <= 108; n++) if (BLACK.has(n % 12)) { const x = pos[n - 1] + kw * .65; g.fillStyle = col(n) || '#1a0d10'; g.fillRect(x, 0, kw * .7, h * .62) }
+  const col = n => { const c = R.lit.get(n); if (!c) return null; return c === R.pk ? R.color : (R.roster.get(c) || {}).c || COLORS[0] };
+  whites.forEach(n => { g.fillStyle = col(n) || '#f3e8d2'; g.fillRect(pos[n] + .5, 0, kw - 1, h) });
+  for (let n = 21; n <= 108; n++) if (BLACK.has(n % 12)) { g.fillStyle = col(n) || '#1a0d10'; g.fillRect(pos[n - 1] + kw * .65, 0, kw * .7, h * .62) }
 }
 
 /* ---------- the room bar and the room window ---------- */
@@ -339,11 +324,11 @@ function nowPlaying() {
   if (R.mode === 'host') {
     const P = A.P, it = P.queue[P.qi], a = it && A.I.albums[it.a], t = a && a.tracks[it.k];
     if (!R.share) return 'Not sharing the player right now';
-    if (t && P.song) return A.open(t) ? `${t.t} · ${a.album}${P.playing ? '' : ' (paused)'}` : `${t.t} is for the box only, so the room hears silence`;
+    if (t && P.song) return A.open(t) ? `${t.t} · ${a.album}${P.playing ? '' : ' (paused)'}` : `${t.t} plays on the box only, so the room hears nothing`;
     return R.midiIn ? 'Your keyboard' : 'Nothing yet: play a piece or your keyboard';
   }
   const d = R.state;
-  if (!d) return R.c ? 'Waiting for the host…' : '';
+  if (!d) return relaysUp() ? 'Waiting for the host…' : 'Connecting…';
   if (!d.on) return 'The host has closed the room';
   if (!fresh()) return 'The host is away. The room plays again when they do';
   if (d.tr) return `${d.tr.t} · ${d.tr.al}${d.pl ? '' : ' (paused)'}`;
@@ -353,24 +338,24 @@ function render() {
   const bar = $('#roomBar'); if (!bar) return;
   bar.hidden = !R.mode;
   if (!R.mode) return;
-  const host = R.mode === 'host', d = R.state;
+  const host = R.mode === 'host', d = R.state, hp = hostPk();
   const title = host ? (R.roomName || `${R.name}'s room`) : (d && d.name) || (d && d.host ? `${d.host}'s room` : 'Live room');
-  const others = [...R.roster.entries()].filter(([cid, w]) => w.r !== 'host' && cid !== hostCid());
-  const n = others.length, hh = R.hearts.get(hostCid()) || 0;
+  const n = [...R.roster.keys()].filter(pk => pk !== hp).length + (host ? 0 : 1), hh = R.hearts.get(hp) || 0;
   const jam = host ? R.jam : d && d.jam;
-  $('#roomTop').innerHTML = `<span class="live${(host || fresh()) ? ' on' : ''}">LIVE</span>
+  $('#roomTop').innerHTML = `<span class="live${(host ? relaysUp() : fresh()) ? ' on' : ''}">LIVE</span>
    <div class="rt"><b>${esc(title)}</b><span class="meta">${host ? 'Your room' : 'Hosted by ' + esc((d && d.host) || '…')} · ${n} ${n === 1 ? 'listener' : 'listeners'}${hh ? ` · ${hh} ♥` : ''}</span></div>
    <div class="rnp"><span class="meta">Now playing</span><b>${esc(nowPlaying())}</b></div>
    <div class="racts">${host ? `<button class="b pri" data-room="copy">Copy link</button>` :
-      `${R.follow ? '<button class="b" data-room="out">Tune out</button>' : `<button class="b pri" data-room="in"${R.c ? '' : ' disabled'}>▶ Tune in</button>`}<button class="b" data-room="heart" aria-label="Send the host a heart" title="Send the host a heart">♥</button>`}
+      `${R.follow ? '<button class="b" data-room="out">Tune out</button>' : '<button class="b pri" data-room="in">▶ Tune in</button>'}<button class="b" data-room="heart" aria-label="Send the host a heart" title="Send the host a heart">♥</button>`}
     <button class="b" data-room="open">${host ? 'Room settings' : 'Room'}</button></div>`;
-  const ppl = [...R.roster.entries()].sort(([, a], [, b]) => (b.r === 'host') - (a.r === 'host'));
-  $('#roster').innerHTML = ppl.map(([cid, w]) => `<span class="who${R.muted.has(cid) ? ' muted' : ''}"><i style="background:${esc(w.c)}"></i>${esc(w.n)}${cid === R.cid ? ' (you)' : ''}${w.r === 'host' ? ' <small>host</small>' : ''}${R.hearts.get(cid) ? ` <small>${R.hearts.get(cid)} ♥</small>` : ''}${cid !== R.cid && (w.r === 'host' || jam) ? ` <button data-mute="${esc(cid)}" aria-label="${R.muted.has(cid) ? 'Unmute' : 'Mute'} ${esc(w.n)}">${R.muted.has(cid) ? 'Unmute' : 'Mute'}</button>` : ''}</span>`).join('');
+  const me = [R.pk, { n: R.name, c: R.color }];
+  const ppl = [me, ...[...R.roster.entries()].filter(([pk]) => pk !== R.pk)].sort(([pa], [pb]) => (pb === hp) - (pa === hp));
+  $('#roster').innerHTML = ppl.map(([pk, w]) => `<span class="who${R.muted.has(pk) ? ' muted' : ''}"><i style="background:${esc(w.c)}"></i>${esc(w.n)}${pk === R.pk ? ' (you)' : ''}${pk === hp ? ' <small>host</small>' : ''}${R.hearts.get(pk) ? ` <small>${R.hearts.get(pk)} ♥</small>` : ''}${pk !== R.pk && (pk === hp || jam) ? ` <button data-mute="${esc(pk)}" aria-label="${R.muted.has(pk) ? 'Unmute' : 'Mute'} ${esc(w.n)}">${R.muted.has(pk) ? 'Unmute' : 'Mute'}</button>` : ''}</span>`).join('');
   $('#kb').hidden = !(host ? (R.midiIn || R.jam) : d && (d.kb || d.jam));
   note(R.msg); drawKeys();
 }
 let dlgOpen = false;
-async function dialog(show) {
+function dialog(show) {
   const dl = $('#roomDlg'); if (!dl) return;
   if (show) dlgOpen = true;
   if (!dlgOpen) return;
@@ -385,7 +370,7 @@ async function dialog(show) {
    <div class="row"><button class="b pri" data-room="start">Start my room</button></div>
    <hr><label>Join a room <input id="rJoin" placeholder="Paste the room's link or code"></label>
    <div class="row"><button class="b" data-room="join">Join</button></div>
-   <p class="small">Rooms pass messages through a free public relay (${BROKER_NAME.h}, or ${BROKER_NAME.e} if it is busy). Only the piece, its position and keyboard notes go through it, never sound, and anyone who has a room's link can listen. Pieces shared with permission for the Piano Player box are never sent.</p>`;
+   <p class="small">Rooms pass signed messages through free public Nostr relays (nos.lol, Damus and Primal). Only the piece, its position and keyboard notes go through them, never sound, and anyone who has a room's link can listen. Pieces shared with permission for the Piano Player box are never sent.</p>`;
   else if (host) h = `<h2>Your room is open</h2>
    <label>Link for listeners <span class="row"><input id="rLink" readonly value="${esc(link())}"><button class="b pri" data-room="copy">Copy</button>${navigator.share ? '<button class="b" data-room="share">Share</button>' : ''}</span></label>
    <label class="ck"><input type="checkbox" id="rShare" ${R.share ? 'checked' : ''}> Share what I play on this page</label>
@@ -393,7 +378,7 @@ async function dialog(show) {
    <label class="ck"><input type="checkbox" id="rJam" ${R.jam ? 'checked' : ''}> Let listeners play along on their keyboards</label>
    <label>Room name <input id="rTitle" maxlength="40" placeholder="${esc(R.name)}'s room" value="${esc(R.roomName)}"></label>
    <label>Your name <input id="rMe" maxlength="32" value="${esc(R.name)}"></label>
-   <p class="small">Notes take a moment to travel, usually well under half a second, so listeners hear you a little later than you play. Playing along works best taking turns.</p>
+   <p class="small">Notes take a moment to travel, usually well under half a second, so listeners hear you a little after you play. Playing along works best taking turns.</p>
    <div class="row"><button class="b danger" data-room="close">Close the room</button><button class="b" data-room="newcode" title="Your next room gets a new link, and the old link stops working">New room link</button></div>`;
   else h = `<h2>${esc((d && d.name) || 'Live room')}</h2>
    <p>Pick where the music plays under Sound at the bottom of the page: this page's piano, or your own digital piano through a USB or Bluetooth MIDI connection (Chrome or Edge on a computer, or Chrome on Android).</p>
@@ -416,23 +401,24 @@ async function onDialogInput(e) {
   }
 }
 function parseJoin(v) {
-  v = String(v || '').trim(); const m = /#room\/([A-Za-z0-9_-]{16})(?:\.([a-z]))?/.exec(v) || /^([A-Za-z0-9_-]{16})(?:\.([a-z]))?$/.exec(v);
-  return m ? { id: m[1], b: m[2] || 'h' } : null;
+  v = String(v || '').trim().toLowerCase();
+  const m = new RegExp(`#room/([0-9a-f]{${CODE}})(?![0-9a-f])`).exec(v) || new RegExp(`^([0-9a-f]{${CODE}})$`).exec(v);
+  return m ? m[1] : null;
 }
 async function act(a) {
-  if (a === 'start') { R.roomName = ($('#rTitle') || {}).value?.trim() || R.roomName; R.name = ($('#rMe') || {}).value?.trim() || R.name; ls('ppRoomMe', R.name); ls('ppRoomTitle', R.roomName); await startHost(false) }
+  if (a === 'start') { R.roomName = (($('#rTitle') || {}).value || '').trim() || R.roomName; R.name = (($('#rMe') || {}).value || '').trim() || R.name; ls('ppRoomMe', R.name); ls('ppRoomTitle', R.roomName); await startHost(false) }
   else if (a === 'newcode') { if (confirm('Make a new room link? The old link stops working.')) await startHost(true) }
-  else if (a === 'join') { const j = parseJoin(($('#rJoin') || {}).value); if (!j) { note('That does not look like a room link.'); dialog(); return } $('#roomDlg').close(); dlgOpen = false; history.replaceState(null, '', '#room/' + j.id + (j.b === 'h' ? '' : '.' + j.b)); await join(j.id, j.b) }
-  else if (a === 'copy') { try { await navigator.clipboard.writeText(link()); note('Link copied. Send it to anyone you would like in the room.') } catch (e) { note('Copy the link from Room settings.') } render(); dialog() }
+  else if (a === 'join') { const c = parseJoin(($('#rJoin') || {}).value); if (!c) { note('That does not look like a room link.'); dialog(); return } $('#roomDlg').close(); dlgOpen = false; history.replaceState(null, '', '#room/' + c); await join(c) }
+  else if (a === 'copy') { try { await navigator.clipboard.writeText(link()); note('Link copied. Send it to anyone you would like in the room.') } catch (e) { note('Copy the link from Room settings.') } render() }
   else if (a === 'share') { try { await navigator.share({ title: 'Live room', text: 'Listen with me on the Piano Player library', url: link() }) } catch (e) { } }
   else if (a === 'close' || a === 'leave') { $('#roomDlg').close(); dlgOpen = false; await leave() }
   else if (a === 'in') tuneIn();
   else if (a === 'out') tuneOut();
-  else if (a === 'heart') { pub('heart', JSON.stringify({ to: hostCid(), from: R.cid })) }
+  else if (a === 'heart') { const hp = hostPk(); if (hp) { live({ k: 'heart', to: hp }); R.hearts.set(hp, (R.hearts.get(hp) || 0) + 1); render(); floatHeart() } }
   else if (a === 'open') dialog(true);
 }
 function floatHeart() {
-  const b = document.querySelector('#roomBar'); if (!b) return;
+  const b = $('#roomBar'); if (!b) return;
   const s = document.createElement('span'); s.className = 'fheart'; s.textContent = '♥'; s.style.left = (40 + Math.random() * 50) + '%';
   b.appendChild(s); setTimeout(() => s.remove(), 1600);
 }
@@ -459,9 +445,9 @@ export function init(api) {
   dl.addEventListener('change', onDialogInput);
   dl.addEventListener('close', () => { dlgOpen = false });
   addEventListener('resize', () => drawKeys());
-  addEventListener('pagehide', () => { if (R.c) pub('who/' + R.cid, '', true) });
-  const fromHash = () => { const j = parseJoin(decodeURIComponent(location.hash)); if (j && !(R.mode === 'host' && R.id === j.id)) join(j.id, j.b) };
+  addEventListener('pagehide', () => { if (R.mode && relaysUp()) live({ k: 'bye' }) });
+  const fromHash = () => { const c = parseJoin(decodeURIComponent(location.hash)); if (c && !(R.mode === 'host' && R.code === c)) join(c) };
   addEventListener('hashchange', fromHash); fromHash();
-  // Keep the bar's "now playing" and listener count current.
   setInterval(() => { if (R.mode) render() }, 3000);
+  window.ppRoom = R;          // for testing in the browser console
 }
