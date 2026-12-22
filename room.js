@@ -355,6 +355,8 @@ function nowPlaying() {
 // What plays, as the listener sees it: the album's cover, the piece, album and composer, and its credit.
 // A tap on the cover opens the album page with its notes. Pieces from the box's own built-in library that
 // are not online show their name, folder and credit, with a drawn cover.
+const COVERS = new Map();   // drawn covers get new ids each time; one per album keeps the bar from redrawing
+function coverOf(key, make) { if (!COVERS.has(key)) { let h = ''; try { h = make() } catch (e) { } COVERS.set(key, h) } return COVERS.get(key) }
 function nowCard() {
   const host = R.mode === 'host', d = R.state, P = A.P;
   let a = null, ai = -1, t = null, bx = null;
@@ -365,14 +367,14 @@ function nowCard() {
   const line = `<b>${esc(nowPlaying())}</b>`;
   if (a && t) {
     const c = A.comp(a.composer);
-    let cover = ''; try { cover = A.coverImg(a) } catch (e) { }
+    const cover = coverOf('a:' + a.path, () => A.coverImg(a));
     let cr = ''; try { cr = A.creditLine(a) } catch (e) { }
     return `<button class="rcv" data-room="album" data-ai="${ai}" aria-label="Open the album ${esc(a.album)}" title="Album notes and credits">${cover}</button>
      <div><span class="meta">Now playing${d && d.box ? ' on the Piano Player box' : ''}</span>${line}<span class="rsub">${esc(a.album)} · ${esc(c.full || a.composer)}</span>${cr ? `<span class="rcr">${cr}</span>` : ''}</div>`;
   }
   if (bx) {
     const fo = String(bx.fo || ''), composer = fo.split('/')[0] || 'Piano Player';
-    let cover = ''; try { cover = A.albumCover({ composer, album: fo.split('/').pop() || fo, genre: 'Built-in', tracks: [] }) } catch (e) { }
+    const cover = coverOf('b:' + fo, () => A.albumCover({ composer, album: fo.split('/').pop() || fo, genre: 'Built-in', tracks: [] }));
     return `<span class="rcv" aria-hidden="true">${cover}</span><div><span class="meta">Now playing on the Piano Player box</span>${line}
      <span class="rsub">${esc(fo)}${bx.cr ? ' · ' + esc(bx.cr) : ''}</span><span class="rcr">From the box's built-in library, so it plays on the box only and the room can't follow it.</span></div>`;
   }
