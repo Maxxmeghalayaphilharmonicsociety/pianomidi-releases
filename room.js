@@ -133,6 +133,7 @@ async function startHost(fresh) {
   let sk = !fresh && ls('ppRoomSk');
   if (!sk || !/^[0-9a-f]{64}$/.test(sk)) { sk = hex(generateSecretKey()); ls('ppRoomSk', sk) }
   R.sk = unhex(sk); R.pk = getPublicKey(R.sk); R.code = R.pk.slice(0, CODE); R.mode = 'host';
+  ls('ppRoomHosting', '1');   // a reload opens the room again (see init)
   openRelays();
   subscribe('live', { kinds: [K_LIVE], '#t': [tag()], since: Math.floor(Date.now() / 1000) - 5 });
   R.timers.push(setInterval(heartbeat, 2000), setInterval(announce, 10000), setInterval(expire, 5000), setInterval(storeState, 20000));
@@ -150,9 +151,31 @@ async function join(code) {
   subscribe('room', { kinds: [K_STATE], '#d': [tag()] }, { kinds: [K_LIVE], '#t': [tag()], since: Math.floor(Date.now() / 1000) - 5 });
   R.timers.push(setInterval(watch, 2000), setInterval(announce, 10000), setInterval(expire, 5000));
   note('Joining the room…'); render();
+  if (ls('ppRoomTuned') === code) resumeTuneIn();
   setTimeout(() => { if (R.mode === 'guest') { announce(); if (R.msg === 'Joining the room…') note(relaysUp() ? '' : 'The relays are slow to answer. The room keeps trying.'); render() } }, 1500);
 }
+// After a reload the page tunes in again by itself. Browsers only let a page make sound after a tap or a key,
+// so a digital piano (Web MIDI) plays straight away, and the page's own sound starts at the first tap anywhere.
+async function resumeTuneIn() {
+  R.follow = true; A.P.follow = true; keepAwake(true);
+  const P = A.P;
+  if (!P.out.startsWith('midi:')) {
+    try { await A.audio() } catch (e) { }
+    if (!P.ctx || P.ctx.state !== 'running') {
+      note('Still tuned in. Tap anywhere on the page to hear the room again.');
+      const go = async () => {
+        removeEventListener('pointerdown', go, true); removeEventListener('keydown', go, true);
+        try { await A.audio(); if (P.ctx && P.ctx.state !== 'running') await P.ctx.resume() } catch (e) { }
+        if (R.msg.startsWith('Still tuned in')) note('');
+        await liveReady(); if (R.follow && R.state) apply(); render();
+      };
+      addEventListener('pointerdown', go, true); addEventListener('keydown', go, true);
+    }
+  }
+  await liveReady(); render(); if (R.state) apply();
+}
 async function leave(quiet) {
+  if (!quiet) { ls('ppRoomTuned', ''); ls('ppRoomHosting', '') }
   for (const t of R.timers) clearInterval(t); R.timers = []; clearTimeout(R.sendT);
   if (R.mode && relaysUp()) {
     if (R.mode === 'host') send(K_STATE, { v: 1, on: false, ts: Date.now(), name: R.roomName, host: R.name }, [['d', tag()], ['t', LIST_TAG]]);
@@ -175,6 +198,7 @@ function onState(from, d, stored, at) {
   if (!stored) { R.offs.push(at - d.ts); if (R.offs.length > 15) R.offs.shift() }
   if (R.state && R.state.kb && !d.kb) stopLive();     // the host stopped streaming their keyboard
   R.state = d;
+  if (A.hostSound) A.hostSound(+d.ky || 0, d.lk == null ? -1 : +d.lk);   // the host's key change and instrument lock
   render();
   if (R.follow) apply();
 }
@@ -217,19 +241,19 @@ function watch() {
   render();
 }
 async function tuneIn() {
-  R.follow = true; A.P.follow = true;
+  R.follow = true; A.P.follow = true; ls('ppRoomTuned', R.code);
   keepAwake(true);
   await liveReady();
   render(); if (R.state) apply();
 }
-function tuneOut(msg) { R.follow = false; A.P.follow = false; keepAwake(false); A.pause(); stopLive(); render(); if (msg) A.say(msg) }
+function tuneOut(msg) { ls('ppRoomTuned', ''); R.follow = false; A.P.follow = false; keepAwake(false); A.pause(); stopLive(); render(); if (msg) A.say(msg) }
 
 /* ---------- host: tell the room what is playing ---------- */
 function nowState() {
   const P = A.P, it = P.queue[P.qi], a = it && A.I.albums[it.a], t = a && a.tracks[it.k];
   const ok = R.share && t && A.open(t) && P.song;   // pieces shared for the box only are never sent
   return {
-    v: 1, on: true, ts: Date.now(), name: R.roomName, host: R.name, jam: R.jam, kb: !!R.midiIn,
+    v: 1, on: true, ts: Date.now(), name: R.roomName, host: R.name, jam: R.jam, kb: !!R.midiIn, ky: P.key | 0, lk: -1,
     lv: !!(R.midiIn && R.keyAt && Date.now() - R.keyAt < 15000), lb: R.jam ? BUF : PERF,
     tr: ok ? { p: a.path, f: t.f, t: t.t, al: a.album, co: A.comp(a.composer).full || a.composer } : null,
     pos: ok ? +A.songNow().toFixed(3) : 0, pl: !!(ok && P.playing), sp: P.speed,
@@ -292,7 +316,7 @@ function onPlay(from, m, at) {
 }
 function curInst() {
   const P = A.P;
-  const i = P.out === 'piano' ? P.piano : P.out === 'sf2' ? P.sf2 : P.gm.get(0);
+  const i = P.out === 'piano' ? P.piano : P.out === 'sf2' ? P.sf2 : P.gm.get(R.mode === 'guest' && P.follow && P.lock >= 0 && P.gm.has(P.lock) ? P.lock : 0);
   if (!i) liveReady(); return i;
 }
 async function liveReady() {
@@ -554,8 +578,16 @@ export function init(api) {
   dl.addEventListener('close', () => { dlgOpen = false });
   addEventListener('resize', () => drawKeys());
   addEventListener('pagehide', () => { if (R.mode && relaysUp()) live({ k: 'bye' }) });
-  const fromHash = () => { const c = parseJoin(decodeURIComponent(location.hash)); if (c && !(R.mode === 'host' && R.code === c)) join(c) };
-  addEventListener('hashchange', fromHash); fromHash();
+  const ownCode = () => { const sk = ls('ppRoomSk'); return sk && /^[0-9a-f]{64}$/.test(sk) ? getPublicKey(unhex(sk)).slice(0, CODE) : '' };
+  const fromHash = () => {
+    const c = parseJoin(decodeURIComponent(location.hash)); if (!c) return false;
+    if (R.mode === 'host' && R.code === c) return true;
+    if (!R.mode && c === ownCode() && ls('ppRoomHosting') === '1') { startHost(false); return true }   // your own room's link
+    join(c); return true;
+  };
+  addEventListener('hashchange', fromHash);
+  // A reload keeps you where you were: in the room you were tuned in to, or hosting your room.
+  if (!fromHash() && ls('ppRoomHosting') === '1') startHost(false);
   setInterval(() => { if (R.mode) render() }, 3000);
   window.ppRoom = R;          // for testing in the browser console
 }

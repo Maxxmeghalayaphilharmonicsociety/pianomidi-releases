@@ -9,14 +9,14 @@ h1{font-size:14px;margin:0;padding:6px 10px;background:#2d191d}iframe{flex:1;bor
 // box-sim.html?mode=online|box|keys (keys: live playing from the piano, as 2.3.47 sends it) sends room messages the way the box firmware (live_room.cpp) writes them,
 // and opens the library page as a listener in that room. Test page only.
 import { generateSecretKey, getPublicKey, finalizeEvent } from 'https://cdn.jsdelivr.net/npm/nostr-tools@2.26.1/lib/esm/pure.js/+esm';
-const mode = new URLSearchParams(location.search).get('mode') || 'online';
+const qs = new URLSearchParams(location.search), mode = qs.get('mode') || 'online', KY = +(qs.get('ky') || 0), LK = qs.has('lk') ? +qs.get('lk') : -1;
 const sk = generateSecretKey(), pk = getPublicKey(sk), code = pk.slice(0, 20), tag = 'mps-pianoroom-' + code, t0 = Date.now();
 const socks = ['wss://nos.lol', 'wss://relay.damus.io', 'wss://relay.primal.net'].map(u => { const w = new WebSocket(u); w.onopen = () => { w.ok = 1; send(30078, state(false), true) }; return w });
 let sent = 0;
 function state(live) {
   const on = mode === 'online', kb = mode === 'keys', d = { ...(live ? { k: 'st' } : {}), v: 1, on: true, box: true, ts: Date.now(), name: 'Living room box', host: 'Piano Player', jam: false, kb, lv: kb, lb: 1500,
     tr: on ? { p: 'Bach/Keyboard/Little Preludes', f: 'BWV 924 - Little Prelude in C major.mid', t: 'BWV 924 - Little Prelude in C major', al: 'Little Preludes', co: '' } : null,
-    pos: on ? +((Date.now() - t0) / 1000 + 5).toFixed(3) : 0, pl: on, sp: 1 };
+    pos: on ? +((Date.now() - t0) / 1000 + 5).toFixed(3) : 0, pl: on, sp: 1, ky: KY, lk: LK };
   if (!on && !kb) d.bx = { t: 'BWV 846 - Prelude and Fugue No. 1 in C major - 1 Prelude', fo: 'Bach', cr: 'Jeff Covey', ms: 140000 };
   return d;
 }
