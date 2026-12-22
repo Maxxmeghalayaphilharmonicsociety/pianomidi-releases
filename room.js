@@ -589,5 +589,5 @@ export function init(api) {
   // A reload keeps you where you were: in the room you were tuned in to, or hosting your room.
   if (!fromHash() && ls('ppRoomHosting') === '1') startHost(false);
   setInterval(() => { if (R.mode) render() }, 3000);
-  window.ppRoom = R;          // for testing in the browser console
+  window.ppRoom = R; window.ppPlayer = A.P;   // for testing in the browser console
 }
