@@ -101,6 +101,9 @@ function gotEvent(ev) {
   const from = ev.pubkey;
   if (m.k === 'st') { if (R.mode === 'guest' && from.startsWith(R.code)) onState(from, m, false, at) }
   else if (m.k === 'who') {
+    const was = R.roster.get(from);
+    // someone new, or someone who just started playing: say who we are now, so they needn't wait for our next hello
+    if ((!was || was.p !== (m.p === 1)) && Date.now() - (R.helloAt || 0) > 1500) { R.helloAt = Date.now(); setTimeout(announce, 300 + Math.random() * 700) }
     R.roster.set(from, { n: String(m.n || 'Listener').slice(0, 32), c: /^#[0-9a-f]{6}$/i.test(m.c) ? m.c : COLORS[0], seen: at, p: m.p === 1 });
     rtcTick();
     render();

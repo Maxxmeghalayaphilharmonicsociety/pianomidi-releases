@@ -3,11 +3,18 @@
 <div id="s">starting…</div>
 <iframe id="h" src="index.html?pptest=host"></iframe><iframe id="g"></iframe>
 <script>
+// Can this browser make a direct link at all? Two links inside this page, with no network between them.
+let loop = 'checking';
+(async () => { try { const a = new RTCPeerConnection(), b = new RTCPeerConnection(); let ca = 0;
+  a.onicecandidate = e => { if (e.candidate) { ca++; b.addIceCandidate(e.candidate) } }; b.onicecandidate = e => e.candidate && a.addIceCandidate(e.candidate);
+  const dc = a.createDataChannel('t'); dc.onopen = () => loop = 'open (' + ca + ' addresses)';
+  await a.setLocalDescription(await a.createOffer()); await b.setRemoteDescription(a.localDescription); await b.setLocalDescription(await b.createAnswer()); await a.setRemoteDescription(b.localDescription);
+  setTimeout(() => { if (loop === 'checking') loop = 'no link after 10 s (' + ca + ' addresses, ' + a.connectionState + ')' }, 10000) } catch (e) { loop = 'error ' + e } })();
 // Host page (play-along on, test keyboard) on the left; once its room is open, a guest (test keyboard) joins on the right.
 const H = document.getElementById('h'), G = document.getElementById('g'); let joined = false;
 setInterval(() => {
   let h = null, g = null; try { h = H.contentWindow.ppTest && H.contentWindow.ppTest() } catch (e) { } try { g = G.contentWindow.ppTest && G.contentWindow.ppTest() } catch (e) { }
   if (h && h.code && h.jam && !joined) { joined = true; G.src = 'index.html?pptest=guest#room/' + h.code }
-  document.getElementById('s').textContent = 'host: ' + JSON.stringify(h) + '\nguest: ' + JSON.stringify(g);
+  document.getElementById('s').textContent = 'loopback: ' + loop + '\nhost: ' + JSON.stringify(h) + '\nguest: ' + JSON.stringify(g);
 }, 1000);
 </script>
