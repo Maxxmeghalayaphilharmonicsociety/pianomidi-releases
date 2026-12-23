@@ -384,6 +384,8 @@ async function hostSound(ky, lk) {
 }
 const store = () => { try { return 'caches' in window ? new P.smplr.CacheStorage() : undefined } catch (e) { return undefined } };
 const say = t => { $('#status').textContent = t || '' };
+// Any tap or key on the page lets paused sound start (browsers allow sound only after one).
+for (const ev of ['pointerdown', 'keydown', 'touchend']) addEventListener(ev, () => { if (P.ctx && P.ctx.state !== 'running') P.ctx.resume().catch(() => { }) }, true);
 
 // One piece, ready to schedule: notes (for the in-browser sounds) and raw MIDI messages.
 function prepare(midi) {
@@ -411,7 +413,9 @@ function prepare(midi) {
 
 async function audio() {
   if (!P.ctx) { P.ctx = new AudioContext(); P.gain = P.ctx.createGain(); P.gain.connect(P.ctx.destination); P.gain.gain.value = P.vol }
-  if (P.ctx.state !== 'running') await P.ctx.resume();
+  // Before the first tap a browser keeps the sound paused, and resume() can wait for ever. Don't wait on it:
+  // the sounds still load, and the tap below starts them.
+  if (P.ctx.state !== 'running') await Promise.race([P.ctx.resume().catch(() => { }), new Promise(r => setTimeout(r, 400))]);
   if (!P.smplr) { say('Loading the sound engine…'); P.smplr = await import(SMPLR) }
   return P.ctx
 }
@@ -667,7 +671,7 @@ addEventListener('hashchange', () => { if (I) route() });
   const n = I.albums.reduce((s, a) => s + a.tracks.length, 0);
   $('#totals').textContent = `${n} MIDI pieces in ${I.albums.length} albums, ${I.composers.filter(c => I.albums.some(a => a.composer === c.name)).length} composers and collections`;
   drawTree(); route();
-  import('./room.js?v=12').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
+  import('./room.js?v=13').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
   await loadCredits();
   if (location.hash.startsWith('#a/')) route();
 })();
