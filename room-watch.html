@@ -12,10 +12,10 @@ for (const url of ['wss://nos.lol', 'wss://relay.damus.io', 'wss://relay.primal.
   ws.onmessage = m => {
     const d = JSON.parse(m.data); if (d[0] !== 'EVENT') return; const e = d[2]; if (seen.has(e.id)) return; seen.add(e.id);
     let c; try { c = JSON.parse(e.content) } catch { return }
-    const age = c.ts ? Date.now() - c.ts : '';
+    const age = Date.now() - (c.ts || c.f || Date.now());
     if (c.k === 'kb' || Array.isArray(c.e) || Array.isArray(c.n)) {
       const n = (c.e || c.n || []).length; keys += n;
-      log(`${host} keys ${n} f=${c.f ?? ''} age=${age}`);
+      log(`${host} keys ${n} age=${age}`);
     } else {
       const tr = c.tr ? c.tr.t : '-', bx = c.bx ? c.bx.t + (c.bx.st ? ' [st]' : '') : '-';
       log(`${host} ${e.kind === 30078 ? 'KEPT' : (c.k || '?')} tr=${tr} pl=${c.pl} pos=${c.pos} kb=${c.kb} lv=${c.lv} bx=${bx} on=${c.on} age=${age}`);
