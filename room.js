@@ -417,7 +417,8 @@ function onPlay(from, m, at, viaRtc) {
 }
 function curInst() {
   const P = A.P;
-  const i = P.out === 'piano' ? P.piano : P.out === 'sf2' ? P.sf2 : P.gm.get(R.mode === 'guest' && P.follow && P.lock >= 0 && P.gm.has(P.lock) ? P.lock : 0);
+  // a keyboard played live sounds as a piano: the host's instrument lock is for pieces
+  const i = P.out === 'piano' ? P.piano : P.out === 'sf2' ? P.sf2 : P.gm.get(0);
   if (!i) liveReady(); return i;
 }
 async function liveReady() {
@@ -432,7 +433,7 @@ async function liveReady() {
   } catch (e) { }
 }
 function playLive(from, k, n, v, delay) {
-  const P = A.P, on = k === 0x90 && v > 0, note = clampN(n + P.key);
+  const P = A.P, on = k === 0x90 && v > 0, note = clampN(n)   // keys sound as played: the host's key change is for pieces, not for their keyboard;
   if (on && delay < -1500) return;                         // far too late: skip the note (a late one still plays)
   const d = Math.max(0, delay);
   if (P.out.startsWith('midi:')) {

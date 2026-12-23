@@ -342,7 +342,7 @@ function drawRoll(cv, kc) {
     const now = performance.now() / 1000, xw = t => (t - now + back) / (back + ahead) * W;
     for (const b of lv.trail) {
       const x1 = xw(b.t1 == null ? now : b.t1); if (x1 < 0) continue;
-      const x0 = Math.max(0, xw(b.t0)), n = b.n + KEY(); if (n < lo || n > hi) continue;
+      const x0 = Math.max(0, xw(b.t0)), n = b.n; if (n < lo || n > hi) continue;
       g.globalAlpha = .9; g.fillStyle = b.c; g.fillRect(x0, H - (n - lo + 1) * rh, Math.max(2, x1 - x0), Math.max(2, rh - 1));
     }
     for (const [n, c] of lv.lit) lit.set(n + KEY(), c);
