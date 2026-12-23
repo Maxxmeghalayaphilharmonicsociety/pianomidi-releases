@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Relay test</title>
+<style>body{font:13px monospace;background:#111;color:#ddd;margin:8px}</style></head>
+<body><pre id="log"></pre>
+<script type="module">
+// Test page: sends the box's kinds of message to each relay the way the box does, and logs every answer.
+import { generateSecretKey, getPublicKey, finalizeEvent } from 'https://cdn.jsdelivr.net/npm/nostr-tools@2.26.1/lib/esm/pure.js/+esm';
+const log = t => { document.getElementById('log').textContent += t + '\n' };
+const auth = new URLSearchParams(location.search).has('auth');
+const sk = generateSecretKey(), pk = getPublicKey(sk), tag = 'mps-pianoroom-' + pk.slice(0, 20);
+for (const url of ['wss://nos.lol', 'wss://relay.damus.io', 'wss://relay.primal.net']) {
+  const ws = new WebSocket(url);
+  const ev = (kind, c, keep) => finalizeEvent({ kind, created_at: Math.floor(Date.now() / 1000), tags: keep ? [['t', tag], ['d', tag], ['t', 'mps-pianoroom']] : [['t', tag]], content: JSON.stringify(c) }, sk);
+  const sendAll = () => {
+    const a = ev(20078, { k: 'st', v: 1, on: true, box: true, ts: Date.now() }, false), b = ev(30078, { v: 1, on: true, box: true, ts: Date.now() }, true);
+    log(`${url} send live ${a.id.slice(0, 8)} kept ${b.id.slice(0, 8)}`);
+    ws.send(JSON.stringify(['EVENT', a])); ws.send(JSON.stringify(['EVENT', b]));
+  };
+  ws.onopen = () => { log(url + ' open'); if (!auth) sendAll() };
+  ws.onmessage = e => {
+    log(`${url} <- ${String(e.data).slice(0, 220)}`);
+    let m; try { m = JSON.parse(e.data) } catch (x) { return }
+    if (m[0] === 'AUTH' && auth) {
+      const a = finalizeEvent({ kind: 22242, created_at: Math.floor(Date.now() / 1000), tags: [['relay', url], ['challenge', m[1]]], content: '' }, sk);
+      log(`${url} send AUTH ${a.id.slice(0, 8)}`); ws.send(JSON.stringify(['AUTH', a])); setTimeout(sendAll, 500);
+    }
+  };
+  ws.onclose = e => log(`${url} closed ${e.code}`);
+}
+</script></body></html>
