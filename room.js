@@ -295,7 +295,10 @@ function trackOf(d) {
 }
 async function apply() {
   const P = A.P, d = R.state;
-  if (!fresh() || !d.tr) { if (P.playing) A.pause(); return }
+  // Live from the host's keyboard and no piece playing: put away any piece from before, so the player and the
+  // piano roll show the keys being played (a paused piece's roll hid them).
+  const live = d && d.kb && !d.pl;
+  if (!fresh() || !d.tr || live) { if (P.playing) A.pause(); if (live && P.song && R.follow) { A.stop(); P.song = null; A.markNow(); A.nowShow && A.nowShow() } return }
   const tk = trackOf(d);
   // Only pieces that are in the library and may be shared publicly are ever played.
   if (!tk || !A.open(tk.t)) { if (P.playing) A.pause(); A.say('The host is playing a piece that only plays on the Piano Player box.'); return }
