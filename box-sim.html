@@ -4,7 +4,7 @@
 <style>body{margin:0;display:flex;flex-direction:column;height:100vh;font:14px system-ui;background:#150b0d;color:#f3e8d2}
 h1{font-size:14px;margin:0;padding:6px 10px;background:#2d191d}iframe{flex:1;border:0;width:100%}</style></head>
 <body>
-<h1 id="h">Pretend box: <span id="s">starting…</span><span id="lag"></span> <button id="rl">Reload listener</button> <span id="ls"></span></h1><iframe id="guest" allow="midi"></iframe>
+<h1 id="h">Pretend box: <span id="s">starting…</span><span id="lag"></span> <button id="rl">Reload listener</button> <button id="tone">Test tone</button> <button id="note">Test piano note</button> <span id="ls"></span></h1><iframe id="guest" allow="midi"></iframe>
 <script type="module">
 // box-sim.html?mode=online|box|keys (keys: live playing from the piano, as 2.3.47 sends it) sends room messages the way the box firmware (live_room.cpp) writes them,
 // and opens the library page as a listener in that room. Test page only.
@@ -45,9 +45,11 @@ if (mode === 'keys') {
   }, 20);
 }
 setInterval(() => send(30078, state(false), true), 20000);
+document.getElementById('tone').onclick = () => { const P = document.getElementById('guest').contentWindow.ppPlayer, o = P.ctx.createOscillator(); o.connect(P.gain); o.start(); o.stop(P.ctx.currentTime + 1) };
+document.getElementById('note').onclick = () => { const P = document.getElementById('guest').contentWindow.ppPlayer; P.gm.get(0).start({ note: 60, velocity: 100, duration: 1 }) };
 document.getElementById('rl').onclick = () => document.getElementById('guest').contentWindow.location.reload();
-setInterval(() => { try { const w = document.getElementById('guest').contentWindow, P = w.ppPlayer, R = w.ppRoom; if (P && P.ctx && P.gain && !window.an) { window.an = P.ctx.createAnalyser(); P.gain.connect(window.an); window.peak = 0 } if (window.an) { const a = new Float32Array(2048); window.an.getFloatTimeDomainData(a); window.peak = Math.max(window.peak * .9, ...a.map(Math.abs)) }
-    document.getElementById('ls').textContent = P ? `listener: ${R.follow ? 'tuned in' : 'not tuned in'}, out ${P.out}, sound ${P.ctx ? P.ctx.state : 'none'}, gm0 ${P.gm.has(0)}, live ${JSON.stringify(R.dbg || {})}, level ${(window.peak || 0).toFixed(3)}` : '' } catch (e) { } }, 500);
+setInterval(() => { try { const w = document.getElementById('guest').contentWindow, P = w.ppPlayer, R = w.ppRoom; if (P && P.ctx && P.gain && !window.an) { window.an = P.ctx.createAnalyser(); P.gain.connect(window.an); window.peak = 0 } if (P && P.gm.get(0) && !window.gmw) { window.gmw = 'loading'; P.gm.get(0).load.then(() => window.gmw = 'loaded', e => window.gmw = 'error ' + e) } if (window.an) { const a = new Float32Array(2048); window.an.getFloatTimeDomainData(a); window.peak = Math.max(window.peak * .9, ...a.map(Math.abs)) }
+    document.getElementById('ls').textContent = P ? `listener: ${R.follow ? 'tuned in' : 'not tuned in'}, out ${P.out}, sound ${P.ctx ? P.ctx.state : 'none'}, gm0 ${P.gm.has(0)} ${window.gmw || ''}, status "${w.document.getElementById('status').textContent}", live ${JSON.stringify(R.dbg || {})}, level ${(window.peak || 0).toFixed(3)}` : '' } catch (e) { } }, 500);
 document.getElementById('guest').src = new URLSearchParams(location.search).has('list') ? 'index.html' : 'index.html#room/' + code;
 </script>
 </body></html>
