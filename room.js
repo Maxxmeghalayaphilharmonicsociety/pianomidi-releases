@@ -9,6 +9,7 @@
 // account). Every message is signed. The room's code is the start of the host's public key,
 // so listeners only follow the host's own messages.
 import { generateSecretKey, getPublicKey, finalizeEvent, verifyEvent } from 'https://cdn.jsdelivr.net/npm/nostr-tools@2.26.1/lib/esm/pure.js/+esm';
+import * as nip44 from 'https://cdn.jsdelivr.net/npm/nostr-tools@2.26.1/lib/esm/nip44.js/+esm';
 
 const RELAYS = ['wss://nos.lol', 'wss://relay.damus.io', 'wss://relay.primal.net'];
 const K_STATE = 30078;      // the room's latest state, kept by the relays for late joiners
@@ -38,7 +39,7 @@ const R = {
   state: null, lastTs: 0, offs: [], follow: false, loading: '', share: true, jam: false,
   roster: new Map(), muted: new Set(), hearts: new Map(),
   midiIn: null, inId: '', buf: [], ft: null, po: {}, held: new Map(), sus: {}, lit: new Map(), keyAt: 0, hostKeysAt: 0,
-  trail: [], lag: {},   // live keys for the full-screen piano roll; extra wait per player whose notes came late
+  trail: [], lag: {}, seenB: {}, got: {},   // live keys for the full-screen piano roll; extra wait per player whose notes came late
   timers: [], sendT: null, msg: '', raf: 0,
 };
 R.pk = getPublicKey(R.sk);
@@ -100,13 +101,90 @@ function gotEvent(ev) {
   const from = ev.pubkey;
   if (m.k === 'st') { if (R.mode === 'guest' && from.startsWith(R.code)) onState(from, m, false, at) }
   else if (m.k === 'who') {
-    R.roster.set(from, { n: String(m.n || 'Listener').slice(0, 32), c: /^#[0-9a-f]{6}$/i.test(m.c) ? m.c : COLORS[0], seen: at });
+    const was = R.roster.get(from);
+    // someone new, or someone who just started playing: say who we are now, so they needn't wait for our next hello
+    if ((!was || was.p !== (m.p === 1)) && Date.now() - (R.helloAt || 0) > 1500) { R.helloAt = Date.now(); setTimeout(announce, 300 + Math.random() * 700) }
+    R.roster.set(from, { n: String(m.n || 'Listener').slice(0, 32), c: /^#[0-9a-f]{6}$/i.test(m.c) ? m.c : COLORS[0], seen: at, p: m.p === 1 });
+    rtcTick();
     render();
   } else if (m.k === 'bye') { R.roster.delete(from); render() }
   else if (m.k === 'heart') { if (typeof m.to === 'string' && (R.mode === 'host' ? R.jam : R.state && R.state.jam)) { R.hearts.set(m.to, (R.hearts.get(m.to) || 0) + 1); render(); floatHeart() } }
-  else if (m.k === 'play') onPlay(from, m, at);
+  else if (m.k === 'play') onPlay(from, m, at, false);
+  else if (m.k === 'rtc') onRtc(from, m);
 }
-function announce() { if (R.mode) live({ k: 'who', n: R.name, c: R.color }) }
+function announce() { if (R.mode) live({ k: 'who', n: R.name, c: R.color, p: amPlayer() ? 1 : 0 }) }
+
+/* ---------- playing along: direct links between players (WebRTC) ---------- */
+// When the host lets people play along, everyone who plays (a MIDI keyboard picked) links straight to the other
+// players over WebRTC, so their notes take tens of milliseconds instead of a trip through the relays. Listeners and
+// the Piano Player box stay on the relays, which also carry every note as a fallback (a note that came direct is not
+// played twice). The relays introduce the players: offers, answers and network addresses go through them encrypted
+// to the one player they are for (NIP-44), so nobody else can read anyone's address. Public STUN servers help two
+// players find each other; some mobile networks don't allow a direct link, and then the relays carry the notes.
+const ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
+const RTC = { peers: new Map(), keys: new Map(), cool: new Map(), st: {} };
+const rst = k => { RTC.st[k] = (RTC.st[k] || 0) + 1 };
+const DIRECT_BUF = 120;     // ms of buffer for notes that came over a direct link
+const jamOn = () => R.mode === 'host' ? R.jam : !!(R.state && R.state.jam);
+// A player: the host while people may play along (to hear them quickly), or anyone playing a MIDI keyboard then.
+const amPlayer = () => !!R.mode && jamOn() && (R.mode === 'host' || !!R.midiIn);
+const canRtc = () => typeof RTCPeerConnection !== 'undefined';
+function ckey(pk) { let k = RTC.keys.get(pk); if (!k) { k = nip44.v2.utils.getConversationKey(R.sk, pk); RTC.keys.set(pk, k) } return k }
+function sig(pk, o) { rst('sig'); try { live({ k: 'rtc', to: pk, x: nip44.v2.encrypt(JSON.stringify(o), ckey(pk)) }) } catch (e) { } }
+function rtcDrop(pk, cool) {
+  const p = RTC.peers.get(pk); if (!p) return;
+  RTC.peers.delete(pk); try { p.dc && p.dc.close() } catch (e) { } try { p.pc.close() } catch (e) { }
+  rst(cool ? 'dropCool' : 'drop'); if (cool) RTC.cool.set(pk, Date.now() + 20000);
+  render();
+}
+function rtcClose() { for (const pk of [...RTC.peers.keys()]) rtcDrop(pk, false); RTC.keys.clear(); RTC.cool.clear() }
+function rtcPeer(pk) {
+  const pc = new RTCPeerConnection({ iceServers: ICE }), p = { pc, dc: null, open: false, cands: [], at: Date.now() };
+  pc.onicecandidate = e => { if (e.candidate) sig(pk, { c: e.candidate.toJSON() }) };
+  pc.onconnectionstatechange = () => { rst('st_' + pc.connectionState); if (['failed', 'closed'].includes(pc.connectionState)) rtcDrop(pk, true) };
+  pc.ondatachannel = e => rtcChannel(pk, p, e.channel);
+  RTC.peers.set(pk, p); return p;
+}
+function rtcChannel(pk, p, dc) {
+  p.dc = dc;
+  dc.onopen = () => { p.open = true; render() };
+  dc.onclose = () => { p.open = false; rtcDrop(pk, true) };
+  dc.onmessage = e => { let m; try { m = JSON.parse(e.data) } catch (x) { return } if (m && m.k === 'play') onPlay(pk, m, Date.now(), true) };
+}
+async function rtcCall(pk) {
+  rst('call');
+  const p = rtcPeer(pk);
+  rtcChannel(pk, p, p.pc.createDataChannel('midi', { ordered: true }));
+  try { await p.pc.setLocalDescription(await p.pc.createOffer()); sig(pk, { sdp: p.pc.localDescription }) } catch (e) { rtcDrop(pk, true) }
+}
+async function onRtc(from, m) {
+  if (m.to !== R.pk || typeof m.x !== 'string') return; rst('in'); if (!amPlayer() || !canRtc()) return rst('inNotPlayer');
+  const pl = R.roster.get(from); if (!pl || !pl.p) return rst('inUnknown');     // only players who said so in the room
+  let o; try { o = JSON.parse(nip44.v2.decrypt(m.x, ckey(from))) } catch (e) { return }
+  let p = RTC.peers.get(from);
+  try {
+    if (o.sdp && o.sdp.type === 'offer') {
+      if (p) rtcDrop(from, false);
+      p = rtcPeer(from);
+      await p.pc.setRemoteDescription(o.sdp);
+      for (const c of p.cands.splice(0)) await p.pc.addIceCandidate(c);
+      await p.pc.setLocalDescription(await p.pc.createAnswer()); sig(from, { sdp: p.pc.localDescription });
+    } else if (o.sdp && o.sdp.type === 'answer' && p) {
+      await p.pc.setRemoteDescription(o.sdp);
+      for (const c of p.cands.splice(0)) await p.pc.addIceCandidate(c);
+    } else if (o.c && p) {
+      if (p.pc.remoteDescription) await p.pc.addIceCandidate(o.c); else p.cands.push(o.c);
+    }
+  } catch (e) { rst('err') }
+}
+// Who to link with: every other player; the one with the smaller key calls.
+function rtcTick() {
+  if (!R.mode || !amPlayer() || !canRtc()) { if (RTC.peers.size) rtcClose(); return }
+  const now = Date.now(), want = new Set([...R.roster.entries()].filter(([pk, w]) => w.p && pk !== R.pk).map(([pk]) => pk));
+  for (const [pk, p] of [...RTC.peers]) if (!want.has(pk)) rtcDrop(pk, false); else if (!p.open && now - p.at > 15000) rtcDrop(pk, true);   // no link in 15 s: try again later
+  for (const pk of want) if (!RTC.peers.has(pk) && R.pk < pk && !((RTC.cool.get(pk) || 0) > now)) rtcCall(pk);
+}
+const direct = pk => { const p = RTC.peers.get(pk); return !!(p && p.open) };
 function expire() {
   const now = Date.now(); let ch = false;
   for (const [pk, w] of R.roster) if (now - w.seen > 25000) { R.roster.delete(pk); ch = true }
@@ -183,10 +261,10 @@ async function leave(quiet) {
     live({ k: 'bye' });
     await new Promise(r => setTimeout(r, 250));
   }
-  closeRelays(); keepAwake(false);
+  rtcClose(); closeRelays(); keepAwake(false);
   if (R.follow) { R.follow = false; A.P.follow = false; A.pause() }
   pickInput('');
-  Object.assign(R, { mode: '', code: '', hostPk: '', state: null, lastTs: 0, offs: [], po: {}, jam: false });
+  Object.assign(R, { mode: '', code: '', hostPk: '', state: null, lastTs: 0, offs: [], po: {}, jam: false, lag: {}, seenB: {} });
   R.roster.clear(); R.hearts.clear(); R.lit.clear(); stopLive(); netWas = -1;
   if (!quiet) { note(''); if (location.hash.startsWith('#room/')) history.replaceState(null, '', location.pathname + location.search); render() }
 }
@@ -198,7 +276,9 @@ function onState(from, d, stored, at) {
   R.hostPk = from; R.lastTs = d.ts;
   if (!stored) { R.offs.push(at - d.ts); if (R.offs.length > 15) R.offs.shift() }
   if (R.state && R.state.kb && !d.kb) stopLive();     // the host stopped streaming their keyboard
+  const jamWas = !!(R.state && R.state.jam);
   R.state = d;
+  if (jamWas !== !!d.jam) { announce(); rtcTick() }   // play-along switched on or off by the host
   if (A.hostSound) A.hostSound(+d.ky || 0, d.lk == null ? -1 : +d.lk);   // the host's key change and instrument lock
   render();
   if (R.follow) apply();
@@ -274,7 +354,7 @@ async function midiAccess() {
 async function pickInput(id) {
   if (R.midiIn) R.midiIn.onmidimessage = null;
   R.midiIn = null; R.inId = '';
-  if (!id) { if (R.mode === 'host') queueState(); return }
+  if (!id) { if (R.mode === 'host') queueState(); announce(); rtcTick(); return }
   const acc = await midiAccess(); const inp = acc && acc.inputs.get(id); if (!inp) return;
   R.midiIn = inp; R.inId = id;
   inp.onmidimessage = e => {
@@ -286,32 +366,42 @@ async function pickInput(id) {
     if (!R.ft) R.ft = setTimeout(flush, batchMs());
   };
   if (R.mode === 'host') queueState();
+  announce(); rtcTick();
 }
 // A performance (nobody plays along) goes out in fewer, larger messages: easier on the relays, and the
 // listeners' longer buffer hides the wait. Playing along needs the notes out quickly.
-const batchMs = () => (R.mode === 'host' && !R.jam) ? 250 : 60;
+const batchMs = () => (R.mode === 'host' && !R.jam) ? 250 : [...RTC.peers.values()].some(p => p.open) ? 20 : 60;
 function flush() {
   R.ft = null; if (!R.buf.length || !R.mode) { R.buf = []; return }
   const ev = R.buf.splice(0, 96), t0 = ev[0][0];
-  if (R.mode === 'host' || (R.state && R.state.jam)) live({ k: 'play', f: Date.now(), t: t0, e: ev.map(([t, k, n, v]) => [t - t0, k, n, v]) });
+  if (R.mode === 'host' || (R.state && R.state.jam)) {
+    const m = { k: 'play', i: Math.random().toString(36).slice(2, 10), f: Date.now(), t: t0, e: ev.map(([t, k, n, v]) => [t - t0, k, n, v]) }, s = JSON.stringify(m);
+    for (const p of RTC.peers.values()) if (p.open) try { p.dc.send(s) } catch (e) { }
+    live(m);   // listeners, and players without a direct link
+  }
   if (R.buf.length) R.ft = setTimeout(flush, batchMs() > 60 ? 100 : 30);
 }
-function onPlay(from, m, at) {
+function onPlay(from, m, at, viaRtc) {
   if (R.muted.has(from)) return;
+  if (typeof m.i === 'string') {   // the same notes can come direct and through the relays: play them once
+    const s = (R.seenB[from] ||= new Set()); if (s.has(m.i)) return; s.add(m.i); if (s.size > 300) s.delete(s.values().next().value);
+  }
   const isHost = from === hostPk();
   if (!isHost && !(R.mode === 'host' ? R.jam : R.state && R.state.jam)) return;
   if (!Array.isArray(m.e) || m.e.length > 96 || typeof m.t !== 'number' || typeof m.f !== 'number') return;
-  const w = (R.po[from] ||= []); w.push(at - m.f); if (w.length > 20) w.shift();
+  const pkey = viaRtc ? from + ':d' : from;
+  const w = (R.po[pkey] ||= []); w.push(at - m.f); if (w.length > 20) w.shift();
   const off = Math.min(...w);
   const hear = R.mode === 'host' || R.follow;
   // The host says how late to play their keys: longer for a performance, short when people play along.
-  const base = isHost && R.state ? Math.min(5000, Math.max(300, +R.state.lb || (R.state.jam ? BUF : PERF))) : BUF;
+  const base = viaRtc ? DIRECT_BUF : isHost && R.state ? Math.min(5000, Math.max(300, +R.state.lb || (R.state.jam ? BUF : PERF))) : BUF;
   // Notes that arrive after they were due mean the network is slower than the buffer: wait longer for this
   // player from now on (up to 2.5 s more), and ease back slowly while they arrive in time.
-  const first = m.e.length && Array.isArray(m.e[0]) ? m.t + (+m.e[0][0] || 0) + off + base + (R.lag[from] || 0) - Date.now() : 0;
-  if (first < 0) R.lag[from] = Math.min(2500, (R.lag[from] || 0) - first + 150);
-  else if (R.lag[from] && first > 400) R.lag[from] = Math.max(0, R.lag[from] - 20);
-  const buf = base + (R.lag[from] || 0);
+  R.got[viaRtc ? 'direct' : 'relay'] = (R.got[viaRtc ? 'direct' : 'relay'] || 0) + 1;
+  const first = m.e.length && Array.isArray(m.e[0]) ? m.t + (+m.e[0][0] || 0) + off + base + (R.lag[pkey] || 0) - Date.now() : 0;
+  if (first < 0) R.lag[pkey] = Math.min(viaRtc ? 400 : 2500, (R.lag[pkey] || 0) - first + (viaRtc ? 30 : 150));
+  else if (R.lag[pkey] && first > (viaRtc ? 100 : 400)) R.lag[pkey] = Math.max(0, R.lag[pkey] - (viaRtc ? 5 : 20));
+  const buf = base + (R.lag[pkey] || 0);
   if (isHost) R.hostKeysAt = Date.now();
   for (const x of m.e) {
     if (!Array.isArray(x) || x.length !== 4) continue;
@@ -499,7 +589,7 @@ function render() {
     <button class="b" data-room="open">${host ? 'Room settings' : 'Room'}</button></div>`);
   const me = [R.pk, { n: R.name, c: R.color }];
   const ppl = [me, ...[...R.roster.entries()].filter(([pk]) => pk !== R.pk)].sort(([pa], [pb]) => (pb === hp) - (pa === hp));
-  setHtml('#roster', ppl.map(([pk, w]) => `<span class="who${R.muted.has(pk) ? ' muted' : ''}"><i style="background:${esc(w.c)}"></i>${esc(w.n)}${pk === R.pk ? ' (you)' : ''}${pk === hp ? ' <small>host</small>' : ''}${R.hearts.get(pk) ? ` <small>${R.hearts.get(pk)} ♥</small>` : ''}${pk !== R.pk && (pk === hp || jam) ? ` <button data-mute="${esc(pk)}" aria-label="${R.muted.has(pk) ? 'Unmute' : 'Mute'} ${esc(w.n)}">${R.muted.has(pk) ? 'Unmute' : 'Mute'}</button>` : ''}</span>`).join(''));
+  setHtml('#roster', ppl.map(([pk, w]) => `<span class="who${R.muted.has(pk) ? ' muted' : ''}"><i style="background:${esc(w.c)}"></i>${esc(w.n)}${pk === R.pk ? ' (you)' : ''}${pk === hp ? ' <small>host</small>' : ''}${direct(pk) ? ' <small>⇄ direct</small>' : ''}${R.hearts.get(pk) ? ` <small>${R.hearts.get(pk)} ♥</small>` : ''}${pk !== R.pk && (pk === hp || jam) ? ` <button data-mute="${esc(pk)}" aria-label="${R.muted.has(pk) ? 'Unmute' : 'Mute'} ${esc(w.n)}">${R.muted.has(pk) ? 'Unmute' : 'Mute'}</button>` : ''}</span>`).join(''));
   $('#kb').hidden = true;   // live keys show on the full screen's piano roll, under the cover
   note(R.msg); drawKeys();
 }
@@ -546,7 +636,7 @@ function showList() { const el = $('#rList'); if (el) el.innerHTML = listHtml() 
 function rosterHtml() {
   const hp = hostPk(), me = [R.pk, { n: R.name, c: R.color }];
   const ppl = [me, ...[...R.roster.entries()].filter(([pk]) => pk !== R.pk)].sort(([pa], [pb]) => (pb === hp) - (pa === hp));
-  return ppl.map(([pk, w]) => `<span class="who"><i style="background:${esc(w.c)}"></i>${esc(w.n)}${pk === R.pk ? ' (you)' : ''}${pk === hp ? ' <small>host</small>' : ''}</span>`).join(' ');
+  return ppl.map(([pk, w]) => `<span class="who"><i style="background:${esc(w.c)}"></i>${esc(w.n)}${pk === R.pk ? ' (you)' : ''}${pk === hp ? ' <small>host</small>' : ''}${w.p ? ' <small>plays</small>' : ''}${direct(pk) ? ' <small title="Linked directly: their notes arrive in tens of milliseconds">⇄ direct</small>' : ''}</span>`).join(' ');
 }
 let dlgOpen = false;
 function dialog(show) {
@@ -582,7 +672,8 @@ function dialog(show) {
    <p>Pick where the music plays under Sound at the bottom of the page: this page's piano, or your own digital piano through a USB or Bluetooth MIDI connection (Chrome or Edge on a computer, or Chrome on Android).</p>
    <label>Your name <input id="rMe" maxlength="32" value="${esc(R.name)}"></label>
    <label>Play along on my MIDI keyboard ${inSel}</label>
-   ${jam ? '' : '<p class="small">You can listen. The host has not opened the room for joining in, so playing along and hearts are off.</p>'}
+   <p class="small">${window.ppInApp ? 'The Piano Player app keeps playing with the screen off. Leave it running (don\'t swipe it away) while you listen or play along.' : 'Keep this page open while you listen or play along. Phones pause pages that are hidden, so the Piano Player app is best on a phone: it keeps playing with the screen off.'}</p>
+   ${jam ? `<p class="small">Playing along links you directly to the other players${canRtc() ? '' : ' (not in this browser, so your notes go through the relays)'}, so your notes reach them in tens of milliseconds. They can see your internet address, as on any call.</p>` : '<p class="small">You can listen. The host has not opened the room for joining in, so playing along and hearts are off.</p>'}
    <h3>In the room</h3><div class="rlist">${rosterHtml()}</div>
    <div class="row">${R.follow ? '<button class="b" data-room="out">Tune out</button>' : '<button class="b pri" data-room="in">▶ Join</button>'}<button class="b danger" data-room="leave">Leave the room</button></div>`;
   dl.innerHTML = `<form method="dialog" class="rd">${h}<div class="row end"><button class="b" value="done">Done</button></div><div class="small err" id="roomMsg2">${esc(R.msg)}</div></form>`;
@@ -594,7 +685,7 @@ async function onDialogInput(e) {
   if (t.id === 'rMe') { R.name = t.value.trim().slice(0, 32) || R.name; ls('ppRoomMe', R.name); announce(); if (R.mode === 'host') queueState(); render() }
   else if (t.id === 'rTitle') { R.roomName = t.value.trim().slice(0, 40); ls('ppRoomTitle', R.roomName); if (R.mode === 'host') queueState(); render() }
   else if (t.id === 'rShare') { R.share = t.checked; queueState(); render() }
-  else if (t.id === 'rJam') { R.jam = t.checked; queueState(); render() }
+  else if (t.id === 'rJam') { R.jam = t.checked; queueState(); announce(); rtcTick(); render() }
   else if (t.id === 'rIn') {
     if (t.value === 'scan') { await midiAccess(); dialog(); return }
     await pickInput(t.value); render();
@@ -626,6 +717,20 @@ function floatHeart() {
   b.appendChild(s); setTimeout(() => s.remove(), 1600);
 }
 
+/* ---------- test hooks (?pptest=host or guest, for the test pages only) ---------- */
+// A pretend MIDI keyboard that plays a note every 400 ms, and a host or listener that starts by itself, so two
+// pages can test playing along without real keyboards. Nothing here runs without ?pptest in the address.
+function testHooks() {
+  const t = new URLSearchParams(location.search).get('pptest'); if (!t) return;
+  ls('ppRoomHosting', ''); ls('ppRoomTuned', '');
+  const inp = { id: 'test', name: 'Test keyboard', type: 'input', state: 'connected', onmidimessage: null };
+  let n = 0; setInterval(() => { if (!inp.onmidimessage) return; const k = 60 + (n++ % 12); const ts = performance.now(); inp.onmidimessage({ data: [0x90, k, 80], timeStamp: ts }); setTimeout(() => inp.onmidimessage && inp.onmidimessage({ data: [0x80, k, 0], timeStamp: performance.now() }), 250) }, 400);
+  A.P.midi = { inputs: new Map([['test', inp]]), outputs: new Map(), onstatechange: null };
+  window.ppTest = () => ({ mode: R.mode, code: R.code, jam: jamOn(), player: amPlayer(), peers: [...RTC.peers.values()].map(p => p.open ? 'open' : p.pc.connectionState), got: R.got, rtc: RTC.st, roster: [...R.roster.values()].map(w => w.p ? 'P' : 'L').join('') });
+  if (t === 'host') setTimeout(() => { startHost(true); const go = () => { if (R.mode === 'host' && R.code) { R.jam = true; queueState(); announce(); pickInput('test') } else setTimeout(go, 500) }; setTimeout(go, 800) }, 1500);
+  if (t === 'guest') setTimeout(() => { const go = () => { if (R.mode === 'guest' && R.state) { tuneIn(false); pickInput('test') } else setTimeout(go, 1000) }; go() }, 1500);
+}
+
 /* ---------- start ---------- */
 export function init(api) {
   A = api;
@@ -653,16 +758,19 @@ export function init(api) {
   dl.addEventListener('close', () => { dlgOpen = false });
   addEventListener('resize', () => drawKeys());
   addEventListener('pagehide', () => { if (R.mode && relaysUp()) live({ k: 'bye' }) });
+  testHooks();
   const ownCode = () => { const sk = ls('ppRoomSk'); return sk && /^[0-9a-f]{64}$/.test(sk) ? getPublicKey(unhex(sk)).slice(0, CODE) : '' };
   const fromHash = () => {
     const c = parseJoin(decodeURIComponent(location.hash)); if (!c) return false;
     if (R.mode === 'host' && R.code === c) return true;
-    if (!R.mode && c === ownCode() && ls('ppRoomHosting') === '1') { startHost(false); return true }   // your own room's link
+    if (!R.mode && c === ownCode() && ls('ppRoomHosting') === '1' && !/pptest=guest/.test(location.search)) { startHost(false); return true }   // your own room's link
     join(c); return true;
   };
   addEventListener('hashchange', fromHash);
   // A reload keeps you where you were: in the room you were tuned in to, or hosting your room.
   if (!fromHash() && ls('ppRoomHosting') === '1') startHost(false);
-  setInterval(() => { if (R.mode) render() }, 3000);
+  setInterval(() => { if (R.mode) { render(); rtcTick() } }, 3000);
   window.ppRoom = R; window.ppPlayer = A.P;   // for testing in the browser console
+  window.ppRoomStop = () => { if (R.mode === 'host') leave(); else if (R.follow) tuneOut() };   // the phone app's Stop
+  if (location.hash === '#rooms') { history.replaceState(null, '', location.pathname + location.search); dialog(true) }
 }
