@@ -119,25 +119,26 @@ function announce() { if (R.mode) live({ k: 'who', n: R.name, c: R.color, p: amP
 // to the one player they are for (NIP-44), so nobody else can read anyone's address. Public STUN servers help two
 // players find each other; some mobile networks don't allow a direct link, and then the relays carry the notes.
 const ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
-const RTC = { peers: new Map(), keys: new Map(), cool: new Map() };
+const RTC = { peers: new Map(), keys: new Map(), cool: new Map(), st: {} };
+const rst = k => { RTC.st[k] = (RTC.st[k] || 0) + 1 };
 const DIRECT_BUF = 120;     // ms of buffer for notes that came over a direct link
 const jamOn = () => R.mode === 'host' ? R.jam : !!(R.state && R.state.jam);
 // A player: the host while people may play along (to hear them quickly), or anyone playing a MIDI keyboard then.
 const amPlayer = () => !!R.mode && jamOn() && (R.mode === 'host' || !!R.midiIn);
 const canRtc = () => typeof RTCPeerConnection !== 'undefined';
 function ckey(pk) { let k = RTC.keys.get(pk); if (!k) { k = nip44.v2.utils.getConversationKey(R.sk, pk); RTC.keys.set(pk, k) } return k }
-function sig(pk, o) { try { live({ k: 'rtc', to: pk, x: nip44.v2.encrypt(JSON.stringify(o), ckey(pk)) }) } catch (e) { } }
+function sig(pk, o) { rst('sig'); try { live({ k: 'rtc', to: pk, x: nip44.v2.encrypt(JSON.stringify(o), ckey(pk)) }) } catch (e) { } }
 function rtcDrop(pk, cool) {
   const p = RTC.peers.get(pk); if (!p) return;
   RTC.peers.delete(pk); try { p.dc && p.dc.close() } catch (e) { } try { p.pc.close() } catch (e) { }
-  if (cool) RTC.cool.set(pk, Date.now() + 20000);
+  rst(cool ? 'dropCool' : 'drop'); if (cool) RTC.cool.set(pk, Date.now() + 20000);
   render();
 }
 function rtcClose() { for (const pk of [...RTC.peers.keys()]) rtcDrop(pk, false); RTC.keys.clear(); RTC.cool.clear() }
 function rtcPeer(pk) {
   const pc = new RTCPeerConnection({ iceServers: ICE }), p = { pc, dc: null, open: false, cands: [], at: Date.now() };
   pc.onicecandidate = e => { if (e.candidate) sig(pk, { c: e.candidate.toJSON() }) };
-  pc.onconnectionstatechange = () => { if (['failed', 'closed'].includes(pc.connectionState)) rtcDrop(pk, true) };
+  pc.onconnectionstatechange = () => { rst('st_' + pc.connectionState); if (['failed', 'closed'].includes(pc.connectionState)) rtcDrop(pk, true) };
   pc.ondatachannel = e => rtcChannel(pk, p, e.channel);
   RTC.peers.set(pk, p); return p;
 }
@@ -148,13 +149,14 @@ function rtcChannel(pk, p, dc) {
   dc.onmessage = e => { let m; try { m = JSON.parse(e.data) } catch (x) { return } if (m && m.k === 'play') onPlay(pk, m, Date.now(), true) };
 }
 async function rtcCall(pk) {
+  rst('call');
   const p = rtcPeer(pk);
   rtcChannel(pk, p, p.pc.createDataChannel('midi', { ordered: true }));
   try { await p.pc.setLocalDescription(await p.pc.createOffer()); sig(pk, { sdp: p.pc.localDescription }) } catch (e) { rtcDrop(pk, true) }
 }
 async function onRtc(from, m) {
-  if (m.to !== R.pk || typeof m.x !== 'string' || !amPlayer() || !canRtc()) return;
-  const pl = R.roster.get(from); if (!pl || !pl.p) return;     // only players who said so in the room
+  if (m.to !== R.pk || typeof m.x !== 'string') return; rst('in'); if (!amPlayer() || !canRtc()) return rst('inNotPlayer');
+  const pl = R.roster.get(from); if (!pl || !pl.p) return rst('inUnknown');     // only players who said so in the room
   let o; try { o = JSON.parse(nip44.v2.decrypt(m.x, ckey(from))) } catch (e) { return }
   let p = RTC.peers.get(from);
   try {
@@ -170,7 +172,7 @@ async function onRtc(from, m) {
     } else if (o.c && p) {
       if (p.pc.remoteDescription) await p.pc.addIceCandidate(o.c); else p.cands.push(o.c);
     }
-  } catch (e) { }
+  } catch (e) { rst('err') }
 }
 // Who to link with: every other player; the one with the smaller key calls.
 function rtcTick() {
@@ -721,7 +723,7 @@ function testHooks() {
   const inp = { id: 'test', name: 'Test keyboard', type: 'input', state: 'connected', onmidimessage: null };
   let n = 0; setInterval(() => { if (!inp.onmidimessage) return; const k = 60 + (n++ % 12); const ts = performance.now(); inp.onmidimessage({ data: [0x90, k, 80], timeStamp: ts }); setTimeout(() => inp.onmidimessage && inp.onmidimessage({ data: [0x80, k, 0], timeStamp: performance.now() }), 250) }, 400);
   A.P.midi = { inputs: new Map([['test', inp]]), outputs: new Map(), onstatechange: null };
-  window.ppTest = () => ({ mode: R.mode, code: R.code, jam: jamOn(), player: amPlayer(), peers: [...RTC.peers.values()].map(p => p.open ? 'open' : p.pc.connectionState), got: R.got });
+  window.ppTest = () => ({ mode: R.mode, code: R.code, jam: jamOn(), player: amPlayer(), peers: [...RTC.peers.values()].map(p => p.open ? 'open' : p.pc.connectionState), got: R.got, rtc: RTC.st, roster: [...R.roster.values()].map(w => w.p ? 'P' : 'L').join('') });
   if (t === 'host') setTimeout(() => { startHost(true); const go = () => { if (R.mode === 'host' && R.code) { R.jam = true; queueState(); announce(); pickInput('test') } else setTimeout(go, 500) }; setTimeout(go, 800) }, 1500);
   if (t === 'guest') setTimeout(() => { const go = () => { if (R.mode === 'guest' && R.state) { tuneIn(false); pickInput('test') } else setTimeout(go, 1000) }; go() }, 1500);
 }
