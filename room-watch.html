@@ -1,26 +1,26 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Room watch (test)</title>
-<style>body{font:13px monospace;background:#111;color:#ddd;margin:8px}b{color:#fc6}</style></head>
-<body><div id="h">starting…</div><pre id="log"></pre>
+<!doctype html><meta charset="utf-8"><title>Room watch (test)</title>
+<style>body{font:12px monospace;background:#111;color:#ddd;margin:8px}#s{position:sticky;top:0;background:#111;padding:4px 0}</style>
+<div id="s">watching…</div><pre id="log"></pre>
 <script>
-// Test page: room-watch.html?code=<20 hex> lists, per relay, what the relays pass on for that room.
-const code = new URLSearchParams(location.search).get('code') || '', tag = 'mps-pianoroom-' + code;
-const log = t => { const l = document.getElementById('log'); l.textContent = t + '\n' + l.textContent.slice(0, 20000) };
-const stats = {};
+// room-watch.html?room=CODE : logs the room's state and key messages as they arrive (test page only)
+const code = new URLSearchParams(location.search).get('room') || '', tag = 'mps-pianoroom-' + code, seen = new Set(), lines = [];
+let keys = 0, last = 0;
+const log = s => { lines.unshift(new Date().toISOString().slice(11, 23) + ' ' + s); lines.length = Math.min(lines.length, 400); document.getElementById('log').textContent = lines.join('\n') };
 for (const url of ['wss://nos.lol', 'wss://relay.damus.io', 'wss://relay.primal.net']) {
-  const s = stats[url] = { open: false, kept: 0, live: 0, lastLive: '' };
-  const ws = new WebSocket(url);
-  ws.onopen = () => { s.open = true; ws.send(JSON.stringify(code ? ['REQ', 'w', { kinds: [30078], '#d': [tag] }, { kinds: [20078], '#t': [tag], since: Math.floor(Date.now() / 1000) - 30 }] : ['REQ', 'w', { kinds: [30078], '#t': ['mps-pianoroom'], since: Math.floor(Date.now() / 1000) - 3600 }, { kinds: [20078], since: Math.floor(Date.now() / 1000) - 20, '#t': ['mps-pianoroom'] }])) };
-  ws.onmessage = e => {
-    let m; try { m = JSON.parse(e.data) } catch (x) { return }
-    if (m[0] !== 'EVENT') { log(`${url} ${String(e.data).slice(0, 200)}`); return }
-    const ev = m[2]; let c = {}; try { c = JSON.parse(ev.content) } catch (x) { }
-    const now = Date.now();
-    if (ev.kind === 30078) s.kept++; else { s.live++; s.lastLive = new Date().toISOString().slice(11, 19) }
-    log(`${url} kind ${ev.kind} k=${c.k || '-'} on=${c.on} ts=${c.ts} (now-ts ${c.ts ? now - c.ts : '?'} ms) created_at ${ev.created_at} (now-created ${Math.round(now / 1000 - ev.created_at)} s) ${c.k === 'play' ? `notes=${(c.e||[]).length} on=${(c.e||[]).filter(x=>x[1]===144&&x[3]>0).length} sent-to-here ${now - c.f} ms, first key ${c.f - c.t} ms before send, span ${(c.e||[]).length ? c.e[c.e.length-1][0] : 0} ms ` : ''}tr=${c.tr ? c.tr.t : (c.bx ? 'bx ' + c.bx.t : 'none')} box=${c.box} name=${c.name} pk=${ev.pubkey.slice(0, 20)}`);
+  const ws = new WebSocket(url), host = url.slice(6, 11);
+  ws.onopen = () => ws.send(JSON.stringify(['REQ', 'w', { kinds: [30078], '#d': [tag] }, { kinds: [20078], '#t': [tag], since: Math.floor(Date.now() / 1000) - 5 }]));
+  ws.onmessage = m => {
+    const d = JSON.parse(m.data); if (d[0] !== 'EVENT') return; const e = d[2]; if (seen.has(e.id)) return; seen.add(e.id);
+    let c; try { c = JSON.parse(e.content) } catch { return }
+    const age = c.ts ? Date.now() - c.ts : '';
+    if (c.k === 'kb' || Array.isArray(c.e) || Array.isArray(c.n)) {
+      const n = (c.e || c.n || []).length; keys += n;
+      log(`${host} keys ${n} f=${c.f ?? ''} age=${age}`);
+    } else {
+      const tr = c.tr ? c.tr.t : '-', bx = c.bx ? c.bx.t + (c.bx.st ? ' [st]' : '') : '-';
+      log(`${host} ${e.kind === 30078 ? 'KEPT' : (c.k || '?')} tr=${tr} pl=${c.pl} pos=${c.pos} kb=${c.kb} lv=${c.lv} bx=${bx} on=${c.on} age=${age}`);
+    }
+    document.getElementById('s').textContent = `room ${code}, ${seen.size} messages, ${keys} keys`;
   };
-  ws.onclose = e => { s.open = false; log(`${url} closed ${e.code}`) };
-  ws.onerror = () => log(`${url} error`);
 }
-setInterval(() => { document.getElementById('h').textContent = 'room ' + code + ' · ' + Object.entries(stats).map(([u, s]) => `${u.slice(6)}: ${s.open ? 'open' : 'closed'}, kept ${s.kept}, live ${s.live} (last ${s.lastLive || 'never'})`).join(' | ') }, 1000);
-</script></body></html>
+</script>
