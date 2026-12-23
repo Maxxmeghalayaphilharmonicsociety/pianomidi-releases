@@ -7,7 +7,7 @@
 const H = document.getElementById('h'), G = document.getElementById('g'); let joined = false;
 setInterval(() => {
   let h = null, g = null; try { h = H.contentWindow.ppTest && H.contentWindow.ppTest() } catch (e) { } try { g = G.contentWindow.ppTest && G.contentWindow.ppTest() } catch (e) { }
-  if (h && h.code && !joined) { joined = true; G.src = 'index.html?pptest=guest#room/' + h.code }
+  if (h && h.code && h.jam && !joined) { joined = true; G.src = 'index.html?pptest=guest#room/' + h.code }
   document.getElementById('s').textContent = 'host: ' + JSON.stringify(h) + '\nguest: ' + JSON.stringify(g);
 }, 1000);
 </script>

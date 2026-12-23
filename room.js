@@ -717,11 +717,12 @@ function floatHeart() {
 // pages can test playing along without real keyboards. Nothing here runs without ?pptest in the address.
 function testHooks() {
   const t = new URLSearchParams(location.search).get('pptest'); if (!t) return;
+  ls('ppRoomHosting', ''); ls('ppRoomTuned', '');
   const inp = { id: 'test', name: 'Test keyboard', type: 'input', state: 'connected', onmidimessage: null };
   let n = 0; setInterval(() => { if (!inp.onmidimessage) return; const k = 60 + (n++ % 12); const ts = performance.now(); inp.onmidimessage({ data: [0x90, k, 80], timeStamp: ts }); setTimeout(() => inp.onmidimessage && inp.onmidimessage({ data: [0x80, k, 0], timeStamp: performance.now() }), 250) }, 400);
   A.P.midi = { inputs: new Map([['test', inp]]), outputs: new Map(), onstatechange: null };
   window.ppTest = () => ({ mode: R.mode, code: R.code, jam: jamOn(), player: amPlayer(), peers: [...RTC.peers.values()].map(p => p.open ? 'open' : p.pc.connectionState), got: R.got });
-  if (t === 'host') setTimeout(async () => { await startHost(true); R.jam = true; queueState(); setTimeout(() => pickInput('test'), 2500) }, 1500);
+  if (t === 'host') setTimeout(() => { startHost(true); const go = () => { if (R.mode === 'host' && R.code) { R.jam = true; queueState(); announce(); pickInput('test') } else setTimeout(go, 500) }; setTimeout(go, 800) }, 1500);
   if (t === 'guest') setTimeout(() => { const go = () => { if (R.mode === 'guest' && R.state) { tuneIn(false); pickInput('test') } else setTimeout(go, 1000) }; go() }, 1500);
 }
 
@@ -752,6 +753,7 @@ export function init(api) {
   dl.addEventListener('close', () => { dlgOpen = false });
   addEventListener('resize', () => drawKeys());
   addEventListener('pagehide', () => { if (R.mode && relaysUp()) live({ k: 'bye' }) });
+  testHooks();
   const ownCode = () => { const sk = ls('ppRoomSk'); return sk && /^[0-9a-f]{64}$/.test(sk) ? getPublicKey(unhex(sk)).slice(0, CODE) : '' };
   const fromHash = () => {
     const c = parseJoin(decodeURIComponent(location.hash)); if (!c) return false;
@@ -765,6 +767,5 @@ export function init(api) {
   setInterval(() => { if (R.mode) { render(); rtcTick() } }, 3000);
   window.ppRoom = R; window.ppPlayer = A.P;   // for testing in the browser console
   window.ppRoomStop = () => { if (R.mode === 'host') leave(); else if (R.follow) tuneOut() };   // the phone app's Stop
-  testHooks();
   if (location.hash === '#rooms') { history.replaceState(null, '', location.pathname + location.search); dialog(true) }
 }
