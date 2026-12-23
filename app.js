@@ -325,7 +325,7 @@ function drawRoll() {
   if (s) for (const n of s.notes) {
     if (n.t > cur + ahead) break; if (n.t + n.d < cur - back) continue;
     const x0 = x(n.t), x1 = x(n.t + n.d), y = H - (n.n - lo + 1) * rh;
-    const a = n.t <= cur && cur < n.t + n.d; if (a && audible(n.ch)) on.add(n.n + P.key);
+    const a = n.t <= cur && cur < n.t + n.d; if (a && audible(n.ch)) on.add(n.n + KEY());
     g.globalAlpha = audible(n.ch) ? (a ? 1 : .75) : .2; g.fillStyle = COLS[n.ch % COLS.length]; g.fillRect(x0, y, Math.max(2, x1 - x0 - 1), Math.max(2, rh - 1));
   }
   g.globalAlpha = 1; g.fillStyle = cs.getPropertyValue('--link'); g.fillRect(x(cur), 0, 2, H);
@@ -342,11 +342,23 @@ const GM = 'acoustic_grand_piano bright_acoustic_piano electric_grand_piano honk
 
 const P = {
   queue: [], qi: -1, song: null, playing: false, pos: 0,   // pos: song seconds when paused
-  pos0: 0, wall0: 0, speed: 1, key: 0, vol: .8, ni: 0, ri: 0, timer: null, loadId: 0,
+  pos0: 0, wall0: 0, speed: 1, key: 0, hkey: 0, lock: -1, vol: .8, ni: 0, ri: 0, timer: null, loadId: 0,
   out: 'gm', muted: new Set(), solo: new Set(), shuffle: false, repeat: 'off', ctx: null, gain: null, smplr: null, piano: null, gm: new Map(), sf2: null, midi: null, midiOut: null,
 };
 // The live room (room.js) listens to the player through these hooks.
 const hooks = { change() { }, manual() { }, ended() { } };
+// While tuned in to a room, the host's key change and instrument lock apply on top of your own key.
+const KEY = () => P.key + (P.follow ? P.hkey : 0);
+const LOCK = () => P.follow && P.lock >= 0 ? P.lock : -1;
+const progsNow = () => LOCK() >= 0 ? [LOCK()] : P.song.progs;
+async function hostSound(ky, lk) {
+  ky = Math.max(-12, Math.min(12, ky | 0)); lk = lk >= 0 && lk <= 127 ? lk | 0 : -1;
+  if (ky === P.hkey && lk === P.lock) return;
+  const lockCh = lk !== P.lock; P.hkey = ky; P.lock = lk;
+  if (!P.follow || !P.playing || !P.song) return;
+  if (lockCh && !(await readySound())) return;
+  if (P.playing) startAt(songNow());
+}
 const store = () => { try { return 'caches' in window ? new P.smplr.CacheStorage() : undefined } catch (e) { return undefined } };
 const say = t => { $('#status').textContent = t || '' };
 
@@ -388,17 +400,17 @@ async function readySound() {
     if (!P.piano) { P.piano = S.SplendidGrandPiano(P.ctx, { destination: P.gain, storage: store(), onLoadProgress: progress('the grand piano') }); }
     await P.piano.load;
   } else if (P.out === 'gm') {
-    for (const pr of P.song.progs) if (!P.gm.has(pr)) {
+    for (const pr of progsNow()) if (!P.gm.has(pr)) {
       const inst = S.Soundfont(P.ctx, { instrument: GM[pr] || GM[0], kit: 'FluidR3_GM', destination: P.gain, storage: store(), onLoadProgress: progress(GM[pr].replace(/_/g, ' ')) });
       P.gm.set(pr, inst);
     }
-    await Promise.all(P.song.progs.map(pr => P.gm.get(pr).load));
+    await Promise.all(progsNow().map(pr => P.gm.get(pr).load));
   } else if (P.out === 'sf2') {
     if (!P.sf2) { say('Choose a SoundFont (.sf2) file in Sound.'); return false }
   }
   say(''); return true
 }
-const instFor = n => P.out === 'piano' ? P.piano : P.out === 'sf2' ? P.sf2 : P.gm.get(n.prog);
+const instFor = n => P.out === 'piano' ? P.piano : P.out === 'sf2' ? P.sf2 : P.gm.get(LOCK() >= 0 ? LOCK() : n.prog);
 
 function songNow() {
   if (!P.playing) return P.pos;
@@ -419,9 +431,9 @@ function tick() {
     const o = P.midiOut, nowMs = performance.now();
     while (P.ri < s.raw.length && s.raw[P.ri].t < until) {
       const e = s.raw[P.ri++], at = Math.max(nowMs, (P.wall0 + (e.t - P.pos0) / P.speed) * 1000);
-      if (e.on) { if (!audible(e.on.ch)) continue; const n = Math.min(127, Math.max(0, e.on.n + P.key)); e.on.sent = n; o.send([0x90 | e.on.ch, n, Math.max(1, Math.round(e.on.v * P.vol))], at) }
-      else if (e.off) o.send([0x80 | e.off.ch, e.off.sent ?? Math.min(127, Math.max(0, e.off.n + P.key)), 0], at);
-      else if (e.t >= P.pos0) o.send(e.d, at);
+      if (e.on) { if (!audible(e.on.ch)) continue; const n = Math.min(127, Math.max(0, e.on.n + KEY())); e.on.sent = n; o.send([0x90 | e.on.ch, n, Math.max(1, Math.round(e.on.v * P.vol))], at) }
+      else if (e.off) o.send([0x80 | e.off.ch, e.off.sent ?? Math.min(127, Math.max(0, e.off.n + KEY())), 0], at);
+      else if (e.t >= P.pos0) o.send(e.pc && LOCK() >= 0 && (e.d[0] & 15) !== 9 ? [e.d[0], LOCK()] : e.d, at);
     }
   } else {
     const now = P.ctx.currentTime;
@@ -429,7 +441,7 @@ function tick() {
       const n = s.notes[P.ni++]; if (n.ch === 9 && P.out !== 'sf2' || !audible(n.ch)) continue;
       const inst = instFor(n); if (!inst) continue;
       const when = P.wall0 + (n.t - P.pos0) / P.speed; if (when < now - .08) continue;
-      inst.start({ note: Math.min(127, Math.max(0, n.n + P.key)), velocity: n.v, time: Math.max(now, when), duration: n.d / P.speed });
+      inst.start({ note: Math.min(127, Math.max(0, n.n + KEY())), velocity: n.v, time: Math.max(now, when), duration: n.d / P.speed });
     }
   }
   showTime(cur);
@@ -445,7 +457,7 @@ function startAt(pos) {
     // Bring the device to the state the piece has at this point: instruments and controllers.
     const last = new Map();
     while (P.ri < s.raw.length && s.raw[P.ri].t < pos) { const e = s.raw[P.ri++]; if (e.pc || e.cc) last.set(e.d[0] + ':' + (e.pc ? 'p' : e.d[1]), e.d) }
-    for (const d of last.values()) P.midiOut.send(d);
+    for (const d of last.values()) P.midiOut.send(d[0] >> 4 === 0xC && LOCK() >= 0 && (d[0] & 15) !== 9 ? [d[0], LOCK()] : d);
   }
   P.playing = true; setPP(); tick(); hooks.change('start');
 }
@@ -631,7 +643,7 @@ addEventListener('hashchange', () => { if (I) route() });
   const n = I.albums.reduce((s, a) => s + a.tracks.length, 0);
   $('#totals').textContent = `${n} MIDI pieces in ${I.albums.length} albums, ${I.composers.filter(c => I.albums.some(a => a.composer === c.name)).length} composers and collections`;
   drawTree(); route();
-  import('./room.js?v=6').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, songNow, setSpeed, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, creditLine, showAlbum })).catch(e => console.warn('Live room not available', e));
+  import('./room.js?v=7').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, creditLine, showAlbum })).catch(e => console.warn('Live room not available', e));
   await loadCredits();
   if (location.hash.startsWith('#a/')) route();
 })();
