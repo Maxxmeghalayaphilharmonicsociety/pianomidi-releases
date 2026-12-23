@@ -17,6 +17,7 @@ const K_LIVE = 20078;       // passing messages (heartbeat, notes, presence, hea
 const CODE = 20;            // hex characters of the host's key in the room code
 const BUF = 350;            // ms of buffer for keyboard notes when listeners play along (short, for playing together)
 const PERF = 1500;          // ms of buffer for the host's keyboard when nobody plays along (smooth, for a performance)
+const STREAM_BUF = 4500;    // ms of buffer for a piece the box streams note by note (2.3.60): its batches come a few seconds apart
 const RESYNC = 1.2;         // seconds a listener may drift from the host before it starts again at the host's place;
                             // a smaller drift is eased back while the piece keeps playing, so no note is cut
 const STALE = 9000;
@@ -420,12 +421,16 @@ function onPlay(from, m, at, viaRtc) {
   const off = C.off;
   const hear = R.mode === 'host' || R.follow;
   // The host says how late to play their keys: longer for a performance, short when people play along.
-  const base = viaRtc ? DIRECT_BUF : isHost && R.state ? Math.min(5000, Math.max(300, +R.state.lb || (R.state.jam ? BUF : PERF))) : BUF;
+  // A piece the box streams note by note comes in bigger, slower batches than live playing (the box sends a few
+  // seconds of the piece at a time to stay within the relays' limits), and nobody plays along to it, so it gets a
+  // longer wait: every note of a batch is then still in the future when the batch arrives.
+  const stream = isHost && !viaRtc && !!(R.state && R.state.bx && R.state.bx.st);
+  const base = viaRtc ? DIRECT_BUF : isHost && R.state ? Math.max(stream ? STREAM_BUF : 0, Math.min(5000, Math.max(300, +R.state.lb || (R.state.jam ? BUF : PERF)))) : BUF;
   // Notes that arrive after they were due mean the network is slower than the buffer: wait longer for this
   // player from now on (up to 2.5 s more), and ease back slowly while they arrive in time.
   R.got[viaRtc ? 'direct' : 'relay'] = (R.got[viaRtc ? 'direct' : 'relay'] || 0) + 1;
   const first = m.e.length && Array.isArray(m.e[0]) ? m.t + (+m.e[0][0] || 0) + off + base + (R.lag[pkey] || 0) - now : 0;
-  if (first < 0) R.lag[pkey] = Math.min(viaRtc ? 400 : 2500, (R.lag[pkey] || 0) - first + (viaRtc ? 30 : 150));
+  if (first < 0) R.lag[pkey] = Math.min(viaRtc ? 400 : stream ? 6000 : 2500, (R.lag[pkey] || 0) - first + (viaRtc ? 30 : stream ? 500 : 150));
   else if (R.lag[pkey] && first > (viaRtc ? 100 : 400)) R.lag[pkey] = Math.max(0, R.lag[pkey] - (viaRtc ? 5 : 20));
   const buf = base + (R.lag[pkey] || 0);
   if (isHost) R.hostKeysAt = Date.now();
