@@ -721,7 +721,7 @@ function testHooks() {
   let n = 0; setInterval(() => { if (!inp.onmidimessage) return; const k = 60 + (n++ % 12); const ts = performance.now(); inp.onmidimessage({ data: [0x90, k, 80], timeStamp: ts }); setTimeout(() => inp.onmidimessage && inp.onmidimessage({ data: [0x80, k, 0], timeStamp: performance.now() }), 250) }, 400);
   A.P.midi = { inputs: new Map([['test', inp]]), outputs: new Map(), onstatechange: null };
   window.ppTest = () => ({ mode: R.mode, code: R.code, jam: jamOn(), player: amPlayer(), peers: [...RTC.peers.values()].map(p => p.open ? 'open' : p.pc.connectionState), got: R.got });
-  if (t === 'host') setTimeout(async () => { R.jam = true; await startHost(true); setTimeout(() => pickInput('test'), 2500) }, 1500);
+  if (t === 'host') setTimeout(async () => { await startHost(true); R.jam = true; queueState(); setTimeout(() => pickInput('test'), 2500) }, 1500);
   if (t === 'guest') setTimeout(() => { const go = () => { if (R.mode === 'guest' && R.state) { tuneIn(false); pickInput('test') } else setTimeout(go, 1000) }; go() }, 1500);
 }
 
