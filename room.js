@@ -318,8 +318,12 @@ async function apply() {
   if (!P.playing) { if (await A.readySound()) A.startAt(Math.max(0, expected())); return }
   if (Math.abs(A.songNow() - want) > RESYNC) A.startAt(want);
 }
+const TAP = 'Tap anywhere on the page to hear the room.';
 function watch() {
   if (R.mode !== 'guest') return;
+  // tuned in but the browser still holds the sound back: say so until a tap starts it
+  const P = A.P, mute = R.follow && R.state && !P.out.startsWith('midi:') && P.ctx && P.ctx.state !== 'running';
+  if (mute && !R.msg) note(TAP); else if (!mute && R.msg === TAP) note('');
   if (R.follow && R.state && !fresh() && A.P.playing) A.pause();
   if (R.state && R.held.size && Date.now() - offset() - R.state.ts > 30000) stopLive();   // the host has been quiet for half a minute: let go of their notes
   render();
@@ -432,6 +436,8 @@ async function liveLoad() {
     if (P.out === 'gm' && !P.gm.has(0)) P.gm.set(0, P.smplr.Soundfont(P.ctx, { instrument: A.GM[0], kit: 'FluidR3_GM', destination: P.gain, storage: A.store() }));
     const i = P.out === 'piano' ? P.piano : P.out === 'gm' ? P.gm.get(0) : null;
     if (i) await i.load;
+    const st = document.querySelector('#status');
+    if (st && st.textContent.startsWith('Loading')) A.say('');   // the piano is ready
   } catch (e) { }
 }
 function playLive(from, k, n, v, delay) {
