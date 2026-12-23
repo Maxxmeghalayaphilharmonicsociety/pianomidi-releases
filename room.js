@@ -321,7 +321,7 @@ async function apply() {
 function watch() {
   if (R.mode !== 'guest') return;
   if (R.follow && R.state && !fresh() && A.P.playing) A.pause();
-  if (R.state && !fresh() && R.held.size) stopLive();   // the host went quiet: let go of their notes
+  if (R.state && R.held.size && Date.now() - offset() - R.state.ts > 30000) stopLive();   // the host has been quiet for half a minute: let go of their notes
   render();
 }
 async function tuneIn(full = true) {
@@ -434,7 +434,7 @@ async function liveReady() {
 }
 function playLive(from, k, n, v, delay) {
   const P = A.P, on = k === 0x90 && v > 0, note = clampN(n);   // keys sound as played: the host's key change is for pieces, not for their keyboard
-  if (on && delay < -1500) return;                         // far too late: skip the note (a late one still plays)
+  if (on && delay < -8000) return;                         // only a note many seconds old is skipped; a late one plays at once
   const d = Math.max(0, delay);
   if (P.out.startsWith('midi:')) {
     const o = P.midiOut; if (!o) return; const at = performance.now() + d;
