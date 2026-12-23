@@ -38,7 +38,7 @@ const R = {
   color: ls('ppRoomColor') || pick(COLORS), roomName: ls('ppRoomTitle') || '',
   state: null, lastTs: 0, offs: [], follow: false, loading: '', share: true, jam: false,
   roster: new Map(), muted: new Set(), hearts: new Map(),
-  midiIn: null, inId: '', buf: [], ft: null, po: {}, held: new Map(), sus: {}, lit: new Map(), keyAt: 0, hostKeysAt: 0,
+  midiIn: null, inId: '', buf: [], ft: null, clk: {}, held: new Map(), sus: {}, lit: new Map(), keyAt: 0, hostKeysAt: 0,
   trail: [], lag: {}, seenB: {}, got: {},   // live keys for the full-screen piano roll; extra wait per player whose notes came late
   timers: [], sendT: null, msg: '', raf: 0,
 };
@@ -90,7 +90,7 @@ function onNet() {
   netWas = n; render();
 }
 function gotEvent(ev) {
-  const at = Date.now();
+  const at = Date.now(), atM = mono();
   if (!ev || typeof ev.id !== 'string' || NET.seen.has(ev.id)) return;
   NET.seen.add(ev.id); if (NET.seen.size > 5000) NET.seen = new Set([...NET.seen].slice(-2000));
   if (!verifyEvent(ev)) return;
@@ -109,7 +109,7 @@ function gotEvent(ev) {
     render();
   } else if (m.k === 'bye') { R.roster.delete(from); render() }
   else if (m.k === 'heart') { if (typeof m.to === 'string' && (R.mode === 'host' ? R.jam : R.state && R.state.jam)) { R.hearts.set(m.to, (R.hearts.get(m.to) || 0) + 1); render(); floatHeart() } }
-  else if (m.k === 'play') onPlay(from, m, at, false);
+  else if (m.k === 'play') onPlay(from, m, atM, false);
   else if (m.k === 'rtc') onRtc(from, m);
 }
 function announce() { if (R.mode) live({ k: 'who', n: R.name, c: R.color, p: amPlayer() ? 1 : 0 }) }
@@ -149,7 +149,7 @@ function rtcChannel(pk, p, dc) {
   p.dc = dc;
   dc.onopen = () => { p.open = true; render() };
   dc.onclose = () => { p.open = false; rtcDrop(pk, true) };
-  dc.onmessage = e => { let m; try { m = JSON.parse(e.data) } catch (x) { return } if (m && m.k === 'play') onPlay(pk, m, Date.now(), true) };
+  dc.onmessage = e => { let m; try { m = JSON.parse(e.data) } catch (x) { return } if (m && m.k === 'play') onPlay(pk, m, mono(), true) };
 }
 async function rtcCall(pk) {
   rst('call');
@@ -264,7 +264,7 @@ async function leave(quiet) {
   rtcClose(); closeRelays(); keepAwake(false);
   if (R.follow) { R.follow = false; A.P.follow = false; A.pause() }
   pickInput('');
-  Object.assign(R, { mode: '', code: '', hostPk: '', state: null, lastTs: 0, offs: [], po: {}, jam: false, lag: {}, seenB: {} });
+  Object.assign(R, { mode: '', code: '', hostPk: '', state: null, lastTs: 0, offs: [], clk: {}, jam: false, lag: {}, seenB: {} });
   R.roster.clear(); R.hearts.clear(); R.lit.clear(); stopLive(); netWas = -1;
   if (!quiet) { note(''); if (location.hash.startsWith('#room/')) history.replaceState(null, '', location.pathname + location.search); render() }
 }
@@ -397,15 +397,23 @@ function onPlay(from, m, at, viaRtc) {
   if (!isHost && !(R.mode === 'host' ? R.jam : R.state && R.state.jam)) return;
   if (!Array.isArray(m.e) || m.e.length > 96 || typeof m.t !== 'number' || typeof m.f !== 'number') return;
   const pkey = viaRtc ? from + ':d' : from;
-  const w = (R.po[pkey] ||= []); w.push(at - m.f); if (w.length > 20) w.shift();
-  const off = Math.min(...w);
+  // The player stamps each batch with its own clock (the box keeps its clock by internet time). The gap between that
+  // stamp and when the batch got here is how far our clock is from theirs, plus the trip. The smallest gap in the last
+  // minute is the best measure of the clock difference with the quickest trip. Our playing clock follows that measure
+  // a few milliseconds per batch, so a new measure never jolts the rhythm or pulls a chord apart.
+  const now = mono(), C = (R.clk[pkey] ||= { s: [], off: null });
+  C.s.push([at, at - m.f]); while (C.s.length > 200 || (C.s.length > 5 && at - C.s[0][0] > 60000)) C.s.shift();
+  let best = Infinity; for (const x of C.s) if (x[1] < best) best = x[1];
+  if (C.off == null || Math.abs(best - C.off) > 1000) C.off = best;   // the first batch, or a clock that jumped: take it at once
+  else C.off += Math.max(-4, Math.min(4, best - C.off));
+  const off = C.off;
   const hear = R.mode === 'host' || R.follow;
   // The host says how late to play their keys: longer for a performance, short when people play along.
   const base = viaRtc ? DIRECT_BUF : isHost && R.state ? Math.min(5000, Math.max(300, +R.state.lb || (R.state.jam ? BUF : PERF))) : BUF;
   // Notes that arrive after they were due mean the network is slower than the buffer: wait longer for this
   // player from now on (up to 2.5 s more), and ease back slowly while they arrive in time.
   R.got[viaRtc ? 'direct' : 'relay'] = (R.got[viaRtc ? 'direct' : 'relay'] || 0) + 1;
-  const first = m.e.length && Array.isArray(m.e[0]) ? m.t + (+m.e[0][0] || 0) + off + base + (R.lag[pkey] || 0) - Date.now() : 0;
+  const first = m.e.length && Array.isArray(m.e[0]) ? m.t + (+m.e[0][0] || 0) + off + base + (R.lag[pkey] || 0) - now : 0;
   if (first < 0) R.lag[pkey] = Math.min(viaRtc ? 400 : 2500, (R.lag[pkey] || 0) - first + (viaRtc ? 30 : 150));
   else if (R.lag[pkey] && first > (viaRtc ? 100 : 400)) R.lag[pkey] = Math.max(0, R.lag[pkey] - (viaRtc ? 5 : 20));
   const buf = base + (R.lag[pkey] || 0);
@@ -414,8 +422,8 @@ function onPlay(from, m, at, viaRtc) {
     if (!Array.isArray(x) || x.length !== 4) continue;
     const [dt, k, n, v] = x.map(Number);
     if (!(k === 0x90 || k === 0x80 || k === 0xB0)) continue;
-    const delay = m.t + dt + off + buf - Date.now();
-    if (hear) playLive(from, k, clampN(n), clampN(v), delay);
+    const target = m.t + dt + off + buf, delay = target - now;
+    if (hear) playLive(from, k, clampN(n), clampN(v), delay, target);
     if (k !== 0xB0) setTimeout(() => light(from, n, k === 0x90 && v > 0), Math.max(0, delay));
   }
 }
@@ -440,7 +448,18 @@ async function liveLoad() {
     if (st && st.textContent.startsWith('Loading')) A.say('');   // the piano is ready
   } catch (e) { }
 }
-function playLive(from, k, n, v, delay) {
+// The page's steady clock for live notes: it never jumps when the computer resets its own time.
+const mono = () => performance.timeOrigin + performance.now();
+// Turn a time on that clock into the sound's own clock. The sound clock moves in small steps, so the link between
+// the two is smoothed rather than read afresh for each note, which would shake the notes of one chord apart.
+function ctxAt(ms) {
+  const c = A.P.ctx; let b = null;
+  try { const t = c.getOutputTimestamp(); if (t && t.performanceTime > 0 && t.contextTime > 0) b = t.contextTime - (performance.timeOrigin + t.performanceTime) / 1000 } catch (e) { }
+  if (b == null) b = c.currentTime - mono() / 1000;
+  if (R.cb == null || Math.abs(b - R.cb) > .05) R.cb = b; else R.cb += (b - R.cb) * .02;
+  return R.cb + ms / 1000;
+}
+function playLive(from, k, n, v, delay, target) {
   const P = A.P, on = k === 0x90 && v > 0, note = clampN(n);   // keys sound as played: the host's key change is for pieces, not for their keyboard
   if (on && delay < -8000) return;                         // only a note many seconds old is skipped; a late one plays at once
   const d = Math.max(0, delay);
@@ -449,12 +468,13 @@ function playLive(from, k, n, v, delay) {
     if (k === 0xB0) o.send([0xB0, n, v], at); else o.send(on ? [0x90, note, Math.round(v * P.vol) || 1] : [0x80, note, 0], at);
     return;
   }
-  const D = (R.dbg ||= { calls: 0, noInst: 0, noCtx: 0, started: 0, err: 0, delay: 0 }); D.calls++; D.delay = Math.round(delay);
+  const D = (R.dbg ||= { calls: 0, noInst: 0, noCtx: 0, started: 0, err: 0, delay: 0 }); D.calls++; D.delay = Math.round(delay); D.off = Object.fromEntries(Object.entries(R.clk).map(([k, c]) => [k.slice(0, 6), Math.round(c.off)]));
   const inst = curInst(); if (!inst) { D.noInst++; return } if (!P.ctx) { D.noCtx++; return }
-  const when = P.ctx.currentTime + d / 1000, id = from + ':' + n, S = (R.sus[from] ||= { down: false, held: new Set() });
+  const when = target == null ? P.ctx.currentTime + d / 1000 : Math.max(P.ctx.currentTime, ctxAt(target)), id = from + ':' + n, S = (R.sus[from] ||= { down: false, held: new Set() });
   // The piano library holds a note that starts later than 0.2 s ahead in a queue, and stopping it there cancels it
   // outright. A note's release arrives in the same batch as its start, so it would cancel every short note before it
   // sounds. So the release waits until the note has really started, then ends it at its own time.
+  D.lead = Math.round((when - P.ctx.currentTime) * 1000);
   const end = key => {
     const h = R.held.get(key); if (!h) return; R.held.delete(key);
     const wait = h.at - performance.now() - 100, stop = () => { try { h.stop(when) } catch (e) { } };
