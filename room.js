@@ -527,9 +527,9 @@ function roomInfo() {
   if (!host && !R.follow && A.P.song) return null;   // playing something of your own: the player shows that
   const title = host ? (R.roomName || `${R.name}'s room`) : (d && d.name) || (d && d.host ? `${d.host}'s room` : 'Live room');
   const bx = !host && d && d.on && fresh() && !d.tr && d.bx;
-  const cover = bx ? coverOf('b:' + (bx.fo || ''), () => A.albumCover({ composer: String(bx.fo || '').split('/')[0] || 'Piano Player', album: String(bx.fo || '').split('/').pop() || 'Piano Player', genre: 'Built-in', tracks: [] }))
+  const cover = bx ? coverOf('b:' + (bx.fo || '') + (bx.st ? ':st' : ''), () => A.albumCover({ composer: String(bx.fo || '').split('/')[0] || 'Piano Player', album: String(bx.fo || '').split('/').pop() || 'Piano Player', genre: bx.st ? 'From the box' : 'Built-in', tracks: [] }))
     : coverOf('r:' + title, () => A.albumCover({ composer: host ? R.name : (d && d.host) || 'Live room', album: title, genre: 'Live room', tracks: [] }));
-  return { title: nowPlaying(), sub: `Live room · ${title}${bx && bx.fo ? ' · ' + bx.fo : ''}${!host && !R.follow ? ' · tap Join to listen' : ''}`, cover };
+  return { title: nowPlaying(), sub: `Live room · ${title}${bx && bx.fo ? ' · ' + bx.fo : ''}${bx && bx.cr ? ' · ' + bx.cr : ''}${!host && !R.follow ? ' · tap Join to listen' : ''}`, cover };
 }
 function drawKeys() {
   R.raf = 0; const cv = $('#kb'); if (!cv || cv.hidden) return;
@@ -589,9 +589,11 @@ function nowCard() {
   }
   if (bx) {
     const fo = String(bx.fo || ''), composer = fo.split('/')[0] || 'Piano Player';
-    const cover = coverOf('b:' + fo, () => A.albumCover({ composer, album: fo.split('/').pop() || fo, genre: 'Built-in', tracks: [] }));
+    // st: the box sends this piece's notes to the room as it plays them (a picked file, in Performance)
+    const cover = coverOf('b:' + fo + (bx.st ? ':st' : ''), () => A.albumCover({ composer, album: fo.split('/').pop() || fo, genre: bx.st ? 'From the box' : 'Built-in', tracks: [] }));
+    const how = bx.st ? 'The box sends its notes as it plays, so you hear it a few seconds after the room.' : 'From the box\'s built-in library, so it plays on the box only and the room can\'t follow it.';
     return `<span class="rcv" aria-hidden="true">${cover}</span><div><span class="meta">Now playing on the Piano Player box</span>${line}
-     <span class="rsub">${esc(fo)}${bx.cr ? ' · ' + esc(bx.cr) : ''}</span><span class="rcr">From the box's built-in library, so it plays on the box only and the room can't follow it.</span></div>`;
+     <span class="rsub">${esc(fo)}${bx.cr ? ' · ' + esc(bx.cr) : ''}</span><span class="rcr">${how}</span></div>`;
   }
   return `<div><span class="meta">Now playing</span>${line}</div>`;
 }
