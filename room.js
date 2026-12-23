@@ -39,7 +39,7 @@ const R = {
   state: null, lastTs: 0, offs: [], follow: false, loading: '', share: true, jam: false,
   roster: new Map(), muted: new Set(), hearts: new Map(),
   midiIn: null, inId: '', buf: [], ft: null, po: {}, held: new Map(), sus: {}, lit: new Map(), keyAt: 0, hostKeysAt: 0,
-  trail: [], lag: {}, seenB: {},   // live keys for the full-screen piano roll; extra wait per player whose notes came late
+  trail: [], lag: {}, seenB: {}, got: {},   // live keys for the full-screen piano roll; extra wait per player whose notes came late
   timers: [], sendT: null, msg: '', raf: 0,
 };
 R.pk = getPublicKey(R.sk);
@@ -392,6 +392,7 @@ function onPlay(from, m, at, viaRtc) {
   const base = viaRtc ? DIRECT_BUF : isHost && R.state ? Math.min(5000, Math.max(300, +R.state.lb || (R.state.jam ? BUF : PERF))) : BUF;
   // Notes that arrive after they were due mean the network is slower than the buffer: wait longer for this
   // player from now on (up to 2.5 s more), and ease back slowly while they arrive in time.
+  R.got[viaRtc ? 'direct' : 'relay'] = (R.got[viaRtc ? 'direct' : 'relay'] || 0) + 1;
   const first = m.e.length && Array.isArray(m.e[0]) ? m.t + (+m.e[0][0] || 0) + off + base + (R.lag[pkey] || 0) - Date.now() : 0;
   if (first < 0) R.lag[pkey] = Math.min(viaRtc ? 400 : 2500, (R.lag[pkey] || 0) - first + (viaRtc ? 30 : 150));
   else if (R.lag[pkey] && first > (viaRtc ? 100 : 400)) R.lag[pkey] = Math.max(0, R.lag[pkey] - (viaRtc ? 5 : 20));
@@ -711,6 +712,19 @@ function floatHeart() {
   b.appendChild(s); setTimeout(() => s.remove(), 1600);
 }
 
+/* ---------- test hooks (?pptest=host or guest, for the test pages only) ---------- */
+// A pretend MIDI keyboard that plays a note every 400 ms, and a host or listener that starts by itself, so two
+// pages can test playing along without real keyboards. Nothing here runs without ?pptest in the address.
+function testHooks() {
+  const t = new URLSearchParams(location.search).get('pptest'); if (!t) return;
+  const inp = { id: 'test', name: 'Test keyboard', type: 'input', state: 'connected', onmidimessage: null };
+  let n = 0; setInterval(() => { if (!inp.onmidimessage) return; const k = 60 + (n++ % 12); const ts = performance.now(); inp.onmidimessage({ data: [0x90, k, 80], timeStamp: ts }); setTimeout(() => inp.onmidimessage && inp.onmidimessage({ data: [0x80, k, 0], timeStamp: performance.now() }), 250) }, 400);
+  A.P.midi = { inputs: new Map([['test', inp]]), outputs: new Map(), onstatechange: null };
+  window.ppTest = () => ({ mode: R.mode, code: R.code, jam: jamOn(), player: amPlayer(), peers: [...RTC.peers.values()].map(p => p.open ? 'open' : p.pc.connectionState), got: R.got });
+  if (t === 'host') setTimeout(async () => { R.jam = true; await startHost(true); setTimeout(() => pickInput('test'), 2500) }, 1500);
+  if (t === 'guest') setTimeout(() => { const go = () => { if (R.mode === 'guest' && R.state) { tuneIn(false); pickInput('test') } else setTimeout(go, 1000) }; go() }, 1500);
+}
+
 /* ---------- start ---------- */
 export function init(api) {
   A = api;
@@ -751,5 +765,6 @@ export function init(api) {
   setInterval(() => { if (R.mode) { render(); rtcTick() } }, 3000);
   window.ppRoom = R; window.ppPlayer = A.P;   // for testing in the browser console
   window.ppRoomStop = () => { if (R.mode === 'host') leave(); else if (R.follow) tuneOut() };   // the phone app's Stop
+  testHooks();
   if (location.hash === '#rooms') { history.replaceState(null, '', location.pathname + location.search); dialog(true) }
 }

@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Live room test: two players playing along</title>
+<style>body{margin:0;font:14px system-ui;background:#1a0d10;color:#f3e8d2}#s{padding:8px;white-space:pre-wrap}iframe{width:49%;height:80vh;border:1px solid #c9a34a}</style>
+<div id="s">starting…</div>
+<iframe id="h" src="index.html?pptest=host"></iframe><iframe id="g"></iframe>
+<script>
+// Host page (play-along on, test keyboard) on the left; once its room is open, a guest (test keyboard) joins on the right.
+const H = document.getElementById('h'), G = document.getElementById('g'); let joined = false;
+setInterval(() => {
+  let h = null, g = null; try { h = H.contentWindow.ppTest && H.contentWindow.ppTest() } catch (e) { } try { g = G.contentWindow.ppTest && G.contentWindow.ppTest() } catch (e) { }
+  if (h && h.code && !joined) { joined = true; G.src = 'index.html?pptest=guest#room/' + h.code }
+  document.getElementById('s').textContent = 'host: ' + JSON.stringify(h) + '\nguest: ' + JSON.stringify(g);
+}, 1000);
+</script>
