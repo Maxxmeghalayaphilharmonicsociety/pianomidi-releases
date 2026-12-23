@@ -433,7 +433,7 @@ async function liveReady() {
   } catch (e) { }
 }
 function playLive(from, k, n, v, delay) {
-  const P = A.P, on = k === 0x90 && v > 0, note = clampN(n)   // keys sound as played: the host's key change is for pieces, not for their keyboard;
+  const P = A.P, on = k === 0x90 && v > 0, note = clampN(n);   // keys sound as played: the host's key change is for pieces, not for their keyboard
   if (on && delay < -1500) return;                         // far too late: skip the note (a late one still plays)
   const d = Math.max(0, delay);
   if (P.out.startsWith('midi:')) {
