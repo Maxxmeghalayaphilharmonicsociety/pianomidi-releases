@@ -324,7 +324,9 @@ function drawRoll(cv, kc) {
   if (kc.width !== kc.clientWidth * d || kc.height !== kc.clientHeight * d) { kc.width = kc.clientWidth * d; kc.height = kc.clientHeight * d }
   const g = cv.getContext('2d'), cs = getComputedStyle(document.documentElement);
   g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
-  const s = P.song, cur = songNow(), back = 1.5, ahead = 6, lv = hooks.live();
+  // A piece shows what is coming on the right of the line; live keys have no future, so the line sits at the right
+  // edge and the whole roll shows what was just played.
+  const s = P.song, cur = songNow(), lv = hooks.live(), back = s ? 1.5 : 7, ahead = s ? 6 : .25;
   const full = lv && lv.trail.length;   // keys played live: the whole keyboard, so none falls outside a piece's range
   const lo = s && !full ? Math.max(21, Math.min(...s.notes.map(n => n.n)) - 2) : lv ? 21 : 48, hi = s && !full ? Math.min(108, Math.max(...s.notes.map(n => n.n)) + 2) : lv ? 108 : 84;
   const rows = hi - lo + 1, rh = H / rows, x = t => (t - cur + back) / (back + ahead) * W;
@@ -665,7 +667,7 @@ addEventListener('hashchange', () => { if (I) route() });
   const n = I.albums.reduce((s, a) => s + a.tracks.length, 0);
   $('#totals').textContent = `${n} MIDI pieces in ${I.albums.length} albums, ${I.composers.filter(c => I.albums.some(a => a.composer === c.name)).length} composers and collections`;
   drawTree(); route();
-  import('./room.js?v=11').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
+  import('./room.js?v=12').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
   await loadCredits();
   if (location.hash.startsWith('#a/')) route();
 })();
