@@ -10,14 +10,14 @@ const stats = {};
 for (const url of ['wss://nos.lol', 'wss://relay.damus.io', 'wss://relay.primal.net']) {
   const s = stats[url] = { open: false, kept: 0, live: 0, lastLive: '' };
   const ws = new WebSocket(url);
-  ws.onopen = () => { s.open = true; ws.send(JSON.stringify(['REQ', 'w', { kinds: [30078], '#d': [tag] }, { kinds: [20078], '#t': [tag], since: Math.floor(Date.now() / 1000) - 30 }])) };
+  ws.onopen = () => { s.open = true; ws.send(JSON.stringify(code ? ['REQ', 'w', { kinds: [30078], '#d': [tag] }, { kinds: [20078], '#t': [tag], since: Math.floor(Date.now() / 1000) - 30 }] : ['REQ', 'w', { kinds: [30078], '#t': ['mps-pianoroom'], since: Math.floor(Date.now() / 1000) - 3600 }, { kinds: [20078], since: Math.floor(Date.now() / 1000) - 20, '#t': ['mps-pianoroom'] }])) };
   ws.onmessage = e => {
     let m; try { m = JSON.parse(e.data) } catch (x) { return }
     if (m[0] !== 'EVENT') { log(`${url} ${String(e.data).slice(0, 200)}`); return }
     const ev = m[2]; let c = {}; try { c = JSON.parse(ev.content) } catch (x) { }
     const now = Date.now();
     if (ev.kind === 30078) s.kept++; else { s.live++; s.lastLive = new Date().toISOString().slice(11, 19) }
-    log(`${url} kind ${ev.kind} k=${c.k || '-'} on=${c.on} ts=${c.ts} (now-ts ${c.ts ? now - c.ts : '?'} ms) created_at ${ev.created_at} (now-created ${Math.round(now / 1000 - ev.created_at)} s) tr=${c.tr ? c.tr.t : (c.bx ? 'bx ' + c.bx.t : 'none')} pk=${ev.pubkey.slice(0, 20)}`);
+    log(`${url} kind ${ev.kind} k=${c.k || '-'} on=${c.on} ts=${c.ts} (now-ts ${c.ts ? now - c.ts : '?'} ms) created_at ${ev.created_at} (now-created ${Math.round(now / 1000 - ev.created_at)} s) tr=${c.tr ? c.tr.t : (c.bx ? 'bx ' + c.bx.t : 'none')} box=${c.box} name=${c.name} pk=${ev.pubkey.slice(0, 20)}`);
   };
   ws.onclose = e => { s.open = false; log(`${url} closed ${e.code}`) };
   ws.onerror = () => log(`${url} error`);
