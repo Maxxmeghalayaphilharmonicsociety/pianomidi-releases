@@ -264,6 +264,8 @@ function route() {
 /* ---------- now playing, queue, tracks and piano roll ---------- */
 function nowShow() {
   const it = P.queue[P.qi]; const a = it && I.albums[it.a], t = a && a.tracks[it.k];
+  const ri = !t && hooks.info();   // tuned in to a room that plays its keyboard or a box piece
+  if (ri) { $('#nowTitle').textContent = ri.title; $('#nowSub').textContent = ri.sub; $('#nowOpen').innerHTML = `<div class="cv" style="width:100%;height:100%">${ri.cover}</div>`; if ($('#np').open) npFill(); return }
   $('#nowTitle').textContent = t ? t.t : 'Nothing playing';
   $('#nowSub').textContent = a ? `${a.album} · ${comp(a.composer).full || a.composer}` : 'Choose a piece from the library';
   $('#nowOpen').innerHTML = a ? `<div class="cv" style="width:100%;height:100%">${coverImg(a)}</div>` : '';
@@ -271,6 +273,8 @@ function nowShow() {
 }
 function npFill() {
   const it = P.queue[P.qi]; const a = it && I.albums[it.a], t = a && a.tracks[it.k];
+  const ri = !t && hooks.info();
+  if (ri) { $('#npCover').innerHTML = ri.cover; $('#npTitle').textContent = ri.title; $('#npSub').textContent = ri.sub; $('#npInfo').hidden = true; requestAnimationFrame(() => cvFix($('#np'))); return }
   $('#npCover').innerHTML = a ? coverImg(a) : ''; $('#npTitle').textContent = t ? t.t : 'Nothing playing';
   $('#npSub').textContent = a ? `${a.album} · ${comp(a.composer).full || a.composer}` : '';
   $('#npInfo').hidden = true; requestAnimationFrame(() => cvFix($('#np')));
@@ -310,15 +314,18 @@ const NN = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭'
 const noteName = n => NN[n % 12] + (Math.floor(n / 12) - 1);
 const COLS = ['#c9a34a', '#b5485a', '#5f8fbf', '#6ea76a', '#a678c4', '#d0844a', '#4aa8a0', '#c46a9a'];
 let rollRaf = 0;
-function rollLoop() { cancelAnimationFrame(rollRaf); const f = () => { if (tab !== 'roll') return; drawRoll(); rollRaf = requestAnimationFrame(f) }; f() }
-function drawRoll() {
-  const cv = $('#roll'), kc = $('#keysC'), d = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+function rollLoop() { cancelAnimationFrame(rollRaf); const f = () => { if (tab !== 'roll') return; drawRoll($('#roll'), $('#keysC')); rollRaf = requestAnimationFrame(f) }; f() }
+// The full screen has its own piano roll, under the cover; it runs while the full screen is open.
+let npRaf = 0;
+function npRollLoop() { cancelAnimationFrame(npRaf); const f = () => { if (!$('#np').open) return; const w = $('#npRoll'), show = !!(P.song || hooks.live()); if (w.hidden === show) w.hidden = !show; if (show) drawRoll($('#npRollC'), $('#npKeysC')); npRaf = requestAnimationFrame(f) }; f() }
+function drawRoll(cv, kc) {
+  const d = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
   if (cv.width !== W * d || cv.height !== H * d) { cv.width = W * d; cv.height = H * d }
   if (kc.width !== kc.clientWidth * d || kc.height !== kc.clientHeight * d) { kc.width = kc.clientWidth * d; kc.height = kc.clientHeight * d }
   const g = cv.getContext('2d'), cs = getComputedStyle(document.documentElement);
   g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
-  const s = P.song, cur = songNow(), back = 1.5, ahead = 6;
-  const lo = s ? Math.max(21, Math.min(...s.notes.map(n => n.n)) - 2) : 48, hi = s ? Math.min(108, Math.max(...s.notes.map(n => n.n)) + 2) : 84;
+  const s = P.song, cur = songNow(), back = 1.5, ahead = 6, lv = hooks.live();
+  const lo = s ? Math.max(21, Math.min(...s.notes.map(n => n.n)) - 2) : lv ? 21 : 48, hi = s ? Math.min(108, Math.max(...s.notes.map(n => n.n)) + 2) : lv ? 108 : 84;
   const rows = hi - lo + 1, rh = H / rows, x = t => (t - cur + back) / (back + ahead) * W;
   g.fillStyle = cs.getPropertyValue('--line'); for (let n = lo; n <= hi; n++) if (n % 12 === 0) g.fillRect(0, H - (n - lo + 1) * rh, W, 1);
   const on = new Set();
@@ -328,13 +335,24 @@ function drawRoll() {
     const a = n.t <= cur && cur < n.t + n.d; if (a && audible(n.ch)) on.add(n.n + KEY());
     g.globalAlpha = audible(n.ch) ? (a ? 1 : .75) : .2; g.fillStyle = COLS[n.ch % COLS.length]; g.fillRect(x0, y, Math.max(2, x1 - x0 - 1), Math.max(2, rh - 1));
   }
+  // keys played live in the room: drawn as they sound, moving left from the line
+  const lit = new Map();
+  if (lv) {
+    const now = performance.now() / 1000, xw = t => (t - now + back) / (back + ahead) * W;
+    for (const b of lv.trail) {
+      const x1 = xw(b.t1 == null ? now : b.t1); if (x1 < 0) continue;
+      const x0 = Math.max(0, xw(b.t0)), n = b.n + KEY(); if (n < lo || n > hi) continue;
+      g.globalAlpha = .9; g.fillStyle = b.c; g.fillRect(x0, H - (n - lo + 1) * rh, Math.max(2, x1 - x0), Math.max(2, rh - 1));
+    }
+    for (const [n, c] of lv.lit) lit.set(n + KEY(), c);
+  }
   g.globalAlpha = 1; g.fillStyle = cs.getPropertyValue('--link'); g.fillRect(x(cur), 0, 2, H);
   // the keyboard: lit keys are sounding now
   const k = kc.getContext('2d'), KW = kc.clientWidth, KH = kc.clientHeight; k.setTransform(d, 0, 0, d, 0, 0); k.clearRect(0, 0, KW, KH);
   const white = []; for (let n = 21; n <= 108; n++) if (![1, 3, 6, 8, 10].includes(n % 12)) white.push(n);
   const ww = KW / white.length, gold = cs.getPropertyValue('--gold');
-  white.forEach((n, i) => { k.fillStyle = on.has(n) ? gold : '#fbf6ea'; k.fillRect(i * ww, 0, ww - 1, KH) });
-  white.forEach((n, i) => { const b = n + 1; if (b <= 108 && [1, 3, 6, 8, 10].includes(b % 12)) { k.fillStyle = on.has(b) ? gold : '#241014'; k.fillRect(i * ww + ww * .65, 0, ww * .7, KH * .6) } });
+  white.forEach((n, i) => { k.fillStyle = lit.get(n) || (on.has(n) ? gold : '#fbf6ea'); k.fillRect(i * ww, 0, ww - 1, KH) });
+  white.forEach((n, i) => { const b = n + 1; if (b <= 108 && [1, 3, 6, 8, 10].includes(b % 12)) { k.fillStyle = lit.get(b) || (on.has(b) ? gold : '#241014'); k.fillRect(i * ww + ww * .65, 0, ww * .7, KH * .6) } });
 }
 
 /* ---------- player ---------- */
@@ -346,7 +364,9 @@ const P = {
   out: 'gm', muted: new Set(), solo: new Set(), shuffle: false, repeat: 'off', ctx: null, gain: null, smplr: null, piano: null, gm: new Map(), sf2: null, midi: null, midiOut: null,
 };
 // The live room (room.js) listens to the player through these hooks.
-const hooks = { change() { }, manual() { }, ended() { } };
+// The live room fills these: what to show when the room plays something that isn't a library piece,
+// and the keys being played live (lit on the full-screen keyboard and drawn on its piano roll).
+const hooks = { change() { }, manual() { }, ended() { }, info() { return null }, live() { return null } };
 // While tuned in to a room, the host's key change and instrument lock apply on top of your own key.
 const KEY = () => P.key + (P.follow ? P.hkey : 0);
 const LOCK = () => P.follow && P.lock >= 0 ? P.lock : -1;
@@ -586,7 +606,8 @@ function openNP(i) {
   const it = P.queue[P.qi];
   if (i !== undefined && (!it || it.a !== i)) { const a = I.albums[i]; $('#npCover').innerHTML = coverImg(a); $('#npTitle').textContent = a.album; $('#npSub').textContent = comp(a.composer).full || a.composer; $('#npInfo').hidden = true; $('#np').dataset.a = i }
   else { delete $('#np').dataset.a; npFill() }
-  if (!$('#np').open) $('#np').showModal(); requestAnimationFrame(() => cvFix($('#np')));
+  $('#npRoll').hidden = !(P.song || hooks.live());
+  if (!$('#np').open) $('#np').showModal(); requestAnimationFrame(() => cvFix($('#np'))); npRollLoop();
 }
 $('#menu').onclick = () => $('#menu').setAttribute('aria-expanded', String($('#tree').classList.toggle('open')));
 $('#homeLink').onclick = e => { e.preventDefault(); $('#q').value = ''; go('#') };
@@ -610,7 +631,7 @@ $('#rep').onclick = () => setRepeat(P.repeat === 'off' ? 'all' : P.repeat === 'a
 $('#dClose').onclick = () => showTab(tab);
 $('#moreBtn').onclick = () => $('#moreBtn').setAttribute('aria-pressed', String($('#bar').classList.toggle('open')));
 $('#nowTitle').onclick = () => { const it = P.queue[P.qi]; if (it) go(albumHash(I.albums[it.a])) };
-$('#nowOpen').onclick = () => { if (P.queue[P.qi]) openNP() };
+$('#nowOpen').onclick = () => { if (P.queue[P.qi] || hooks.info()) openNP() };
 $('#npX').onclick = () => $('#np').close();
 $('#npCover').onclick = async () => { const i = $('#np').dataset.a; if (i === undefined) return npNotes(); const box = $('#npInfo'); if (!box.hidden) { box.hidden = true; return } box.hidden = false; box.innerHTML = '<p>Loading the notes…</p>'; const t = await notesOf(I.albums[+i]); box.innerHTML = t ? md(t) : '<p>This album has no notes.</p>' };
 $('#out').onchange = e => setOutput(e.target.value);
@@ -643,7 +664,7 @@ addEventListener('hashchange', () => { if (I) route() });
   const n = I.albums.reduce((s, a) => s + a.tracks.length, 0);
   $('#totals').textContent = `${n} MIDI pieces in ${I.albums.length} albums, ${I.composers.filter(c => I.albums.some(a => a.composer === c.name)).length} composers and collections`;
   drawTree(); route();
-  import('./room.js?v=7').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, creditLine, showAlbum })).catch(e => console.warn('Live room not available', e));
+  import('./room.js?v=9').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
   await loadCredits();
   if (location.hash.startsWith('#a/')) route();
 })();

@@ -38,6 +38,7 @@ const R = {
   state: null, lastTs: 0, offs: [], follow: false, loading: '', share: true, jam: false,
   roster: new Map(), muted: new Set(), hearts: new Map(),
   midiIn: null, inId: '', buf: [], ft: null, po: {}, held: new Map(), sus: {}, lit: new Map(), keyAt: 0, hostKeysAt: 0,
+  trail: [], lag: {},   // live keys for the full-screen piano roll; extra wait per player whose notes came late
   timers: [], sendT: null, msg: '', raf: 0,
 };
 R.pk = getPublicKey(R.sk);
@@ -240,9 +241,10 @@ function watch() {
   if (R.state && !fresh() && R.held.size) stopLive();   // the host went quiet: let go of their notes
   render();
 }
-async function tuneIn() {
+async function tuneIn(full = true) {
   R.follow = true; A.P.follow = true; ls('ppRoomTuned', R.code);
   keepAwake(true);
+  if (full && A.openNP && !$('#np').open) A.openNP();   // tuned in, the room is on the full screen (the piano roll is under the cover)
   await liveReady();
   render(); if (R.state) apply();
 }
@@ -303,7 +305,13 @@ function onPlay(from, m, at) {
   const off = Math.min(...w);
   const hear = R.mode === 'host' || R.follow;
   // The host says how late to play their keys: longer for a performance, short when people play along.
-  const buf = isHost && R.state ? Math.min(5000, Math.max(300, +R.state.lb || (R.state.jam ? BUF : PERF))) : BUF;
+  const base = isHost && R.state ? Math.min(5000, Math.max(300, +R.state.lb || (R.state.jam ? BUF : PERF))) : BUF;
+  // Notes that arrive after they were due mean the network is slower than the buffer: wait longer for this
+  // player from now on (up to 2.5 s more), and ease back slowly while they arrive in time.
+  const first = m.e.length && Array.isArray(m.e[0]) ? m.t + (+m.e[0][0] || 0) + off + base + (R.lag[from] || 0) - Date.now() : 0;
+  if (first < 0) R.lag[from] = Math.min(2500, (R.lag[from] || 0) - first + 150);
+  else if (R.lag[from] && first > 400) R.lag[from] = Math.max(0, R.lag[from] - 20);
+  const buf = base + (R.lag[from] || 0);
   if (isHost) R.hostKeysAt = Date.now();
   for (const x of m.e) {
     if (!Array.isArray(x) || x.length !== 4) continue;
@@ -332,7 +340,7 @@ async function liveReady() {
 }
 function playLive(from, k, n, v, delay) {
   const P = A.P, on = k === 0x90 && v > 0, note = clampN(n + P.key);
-  if (on && delay < -250) return;                          // far too late: skip the note
+  if (on && delay < -1500) return;                         // far too late: skip the note (a late one still plays)
   const d = Math.max(0, delay);
   if (P.out.startsWith('midi:')) {
     const o = P.midiOut; if (!o) return; const at = performance.now() + d;
@@ -356,7 +364,31 @@ function stopLive() { for (const f of R.held.values()) try { f() } catch (e) { }
 const BLACK = new Set([1, 3, 6, 8, 10]);
 function light(who, n, on) {
   const m = R.lit; if (on) m.set(n, who); else if (m.get(n) === who) m.delete(n);
+  const now = performance.now() / 1000, tr = R.trail;
+  for (let i = tr.length - 1; i >= 0; i--) if (tr[i].n === n && tr[i].t1 == null) { tr[i].t1 = now; break }   // a key struck again ends its last bar
+  if (on) tr.push({ n, t0: now, t1: null, c: colorOf(who) });
+  while (tr.length > 400 || (tr.length && tr[0].t1 != null && now - tr[0].t1 > 3)) tr.shift();
   if (!R.raf) R.raf = requestAnimationFrame(drawKeys);
+}
+const colorOf = who => who === R.pk ? R.color : (R.roster.get(who) || {}).c || COLORS[0];
+// For the full screen's piano roll and keyboard (app.js draws them).
+function liveKeys() {
+  const d = R.state, on = R.mode === 'host' ? !!(R.midiIn || R.jam) : !!(d && (d.kb || d.jam));
+  if (!R.mode || !on) return null;
+  const lit = new Map(); for (const [n, who] of R.lit) lit.set(n, colorOf(who));
+  return { trail: R.trail, lit };
+}
+// What the player at the bottom and the full screen show while you are in a room and no library piece plays:
+// the host's keyboard, or a piece from the box's own library.
+function roomInfo() {
+  if (!R.mode) return null;
+  const host = R.mode === 'host', d = R.state;
+  if (!host && !R.follow && A.P.song) return null;   // playing something of your own: the player shows that
+  const title = host ? (R.roomName || `${R.name}'s room`) : (d && d.name) || (d && d.host ? `${d.host}'s room` : 'Live room');
+  const bx = !host && d && d.on && fresh() && !d.tr && d.bx;
+  const cover = bx ? coverOf('b:' + (bx.fo || ''), () => A.albumCover({ composer: String(bx.fo || '').split('/')[0] || 'Piano Player', album: String(bx.fo || '').split('/').pop() || 'Piano Player', genre: 'Built-in', tracks: [] }))
+    : coverOf('r:' + title, () => A.albumCover({ composer: host ? R.name : (d && d.host) || 'Live room', album: title, genre: 'Live room', tracks: [] }));
+  return { title: nowPlaying(), sub: `Live room · ${title}${bx && bx.fo ? ' · ' + bx.fo : ''}${!host && !R.follow ? ' · tap Join to listen' : ''}`, cover };
 }
 function drawKeys() {
   R.raf = 0; const cv = $('#kb'); if (!cv || cv.hidden) return;
@@ -419,9 +451,41 @@ function nowCard() {
 }
 // Only touch the page when something changed, so a button is never swapped out under a click.
 function setHtml(sel, h) { const el = $(sel); if (el && el._h !== h) { el.innerHTML = h; el._h = h } }
+function pill() {
+  const b = $('#roomPill'); if (!b) return;
+  if (!R.mode) { b.hidden = true; return }
+  const host = R.mode === 'host', on = host ? relaysUp() > 0 : fresh(), d = R.state;
+  const playing = R.midiIn && (host || (d && d.jam));
+  const [cls, label, tip] = host ? ['hosting', on ? 'LIVE · Hosting' : 'Hosting · connecting', 'Your room: settings and link']
+    : R.follow ? [on ? 'joined' : 'away', on ? (playing ? 'Joined · playing along' : 'Joined') : 'Joined · host away', 'Show the room on the full screen']
+    : [on ? 'join' : 'away', on ? 'Join' : 'Join · host away', 'Join the room: hear it here and see it on the full screen'];
+  const h = `<i aria-hidden="true"></i>${esc(label)}`;
+  if (b._h !== h) { b.innerHTML = h; b._h = h }
+  b.className = 'ghost ' + cls; b.title = tip; b.hidden = false;
+}
+let infoKey = '';
+// The room, tucked under the controls on the full screen: who hosts, who listens, and Join or Tune out.
+function npRoom() {
+  const el = $('#npRoom'); if (!el) return;
+  if (!R.mode) { if (!el.hidden) { el.hidden = true; el.innerHTML = ''; el._h = '' } return }
+  const host = R.mode === 'host', d = R.state, hp = hostPk();
+  const title = host ? (R.roomName || `${R.name}'s room`) : (d && d.name) || (d && d.host ? `${d.host}'s room` : 'Live room');
+  const n = [...R.roster.keys()].filter(pk => pk !== hp).length + (host ? 0 : 1);
+  const on = host ? relaysUp() > 0 : fresh();
+  const h = `<span class="live${on ? ' on' : ''}">LIVE</span><span class="nrt"><b>${esc(title)}</b><small>${host ? 'Your room' : 'Hosted by ' + esc((d && d.host) || '…')} · ${n} ${n === 1 ? 'listener' : 'listeners'}</small></span>
+   <span class="nra">${host ? '<button class="b" data-room="copy">Copy link</button>' : R.follow ? '<button class="b" data-room="out">Tune out</button>' : '<button class="b pri" data-room="in">▶ Join</button>'}<button class="b" data-room="open">Room</button></span>`;
+  if (el._h !== h) { el.innerHTML = h; el._h = h }
+  el.hidden = false;
+}
 function render() {
   const bar = $('#roomBar'); if (!bar) return;
-  bar.hidden = !R.mode;
+  pill();
+  // the player at the bottom shows the room's keyboard or box piece while you are in (when no library piece plays)
+  const ri = roomInfo(), ik = ri ? ri.title + '|' + ri.sub : '';
+  if (ik !== infoKey) { infoKey = ik; if (A.nowShow) A.nowShow() }
+  // tuned in, the player at the bottom and the full screen carry the room; the bar is for joining and hosting
+  bar.hidden = R.mode !== 'host';
+  npRoom();
   if (!R.mode) return;
   const host = R.mode === 'host', d = R.state, hp = hostPk();
   const title = host ? (R.roomName || `${R.name}'s room`) : (d && d.name) || (d && d.host ? `${d.host}'s room` : 'Live room');
@@ -436,7 +500,7 @@ function render() {
   const me = [R.pk, { n: R.name, c: R.color }];
   const ppl = [me, ...[...R.roster.entries()].filter(([pk]) => pk !== R.pk)].sort(([pa], [pb]) => (pb === hp) - (pa === hp));
   setHtml('#roster', ppl.map(([pk, w]) => `<span class="who${R.muted.has(pk) ? ' muted' : ''}"><i style="background:${esc(w.c)}"></i>${esc(w.n)}${pk === R.pk ? ' (you)' : ''}${pk === hp ? ' <small>host</small>' : ''}${R.hearts.get(pk) ? ` <small>${R.hearts.get(pk)} ♥</small>` : ''}${pk !== R.pk && (pk === hp || jam) ? ` <button data-mute="${esc(pk)}" aria-label="${R.muted.has(pk) ? 'Unmute' : 'Mute'} ${esc(w.n)}">${R.muted.has(pk) ? 'Unmute' : 'Mute'}</button>` : ''}</span>`).join(''));
-  $('#kb').hidden = !(host ? (R.midiIn || R.jam) : d && (d.kb || d.jam));
+  $('#kb').hidden = true;   // live keys show on the full screen's piano roll, under the cover
   note(R.msg); drawKeys();
 }
 /* ---------- rooms open now ---------- */
@@ -479,6 +543,11 @@ function listHtml() {
 }
 function showList() { const el = $('#rList'); if (el) el.innerHTML = listHtml() }
 
+function rosterHtml() {
+  const hp = hostPk(), me = [R.pk, { n: R.name, c: R.color }];
+  const ppl = [me, ...[...R.roster.entries()].filter(([pk]) => pk !== R.pk)].sort(([pa], [pb]) => (pb === hp) - (pa === hp));
+  return ppl.map(([pk, w]) => `<span class="who"><i style="background:${esc(w.c)}"></i>${esc(w.n)}${pk === R.pk ? ' (you)' : ''}${pk === hp ? ' <small>host</small>' : ''}</span>`).join(' ');
+}
 let dlgOpen = false;
 function dialog(show) {
   const dl = $('#roomDlg'); if (!dl) return;
@@ -507,13 +576,15 @@ function dialog(show) {
    <label>Room name <input id="rTitle" maxlength="40" placeholder="${esc(R.name)}'s room" value="${esc(R.roomName)}"></label>
    <label>Your name <input id="rMe" maxlength="32" value="${esc(R.name)}"></label>
    <p class="small">Listeners hear your keyboard about 1.5 seconds after you play, so the sound stays smooth for a performance. With joining in on, it is about a third of a second, and playing along works best taking turns.</p>
+   <h3>In the room</h3><div class="rlist">${rosterHtml()}</div>
    <div class="row"><button class="b danger" data-room="close">Close the room</button><button class="b" data-room="newcode" title="Your next room gets a new link, and the old link stops working">New room link</button></div>`;
   else h = `<h2>${esc((d && d.name) || 'Live room')}</h2>
    <p>Pick where the music plays under Sound at the bottom of the page: this page's piano, or your own digital piano through a USB or Bluetooth MIDI connection (Chrome or Edge on a computer, or Chrome on Android).</p>
    <label>Your name <input id="rMe" maxlength="32" value="${esc(R.name)}"></label>
    <label>Play along on my MIDI keyboard ${inSel}</label>
    ${jam ? '' : '<p class="small">You can listen. The host has not opened the room for joining in, so playing along and hearts are off.</p>'}
-   <div class="row"><button class="b danger" data-room="leave">Leave the room</button></div>`;
+   <h3>In the room</h3><div class="rlist">${rosterHtml()}</div>
+   <div class="row">${R.follow ? '<button class="b" data-room="out">Tune out</button>' : '<button class="b pri" data-room="in">▶ Join</button>'}<button class="b danger" data-room="leave">Leave the room</button></div>`;
   dl.innerHTML = `<form method="dialog" class="rd">${h}<div class="row end"><button class="b" value="done">Done</button></div><div class="small err" id="roomMsg2">${esc(R.msg)}</div></form>`;
   if (!dl.open) dl.showModal();
   if (!R.mode && !LIST.busy && Date.now() - LIST.at > 15000) browseRooms();
@@ -541,7 +612,7 @@ async function act(a, el) {
   else if (a === 'copy') { try { await navigator.clipboard.writeText(link()); note('Link copied. Send it to anyone you would like in the room.') } catch (e) { note('Copy the link from Room settings.') } render() }
   else if (a === 'share') { try { await navigator.share({ title: 'Live room', text: 'Listen with me on the Piano Player library', url: link() }) } catch (e) { } }
   else if (a === 'close' || a === 'leave') { $('#roomDlg').close(); dlgOpen = false; await leave() }
-  else if (a === 'in') tuneIn();
+  else if (a === 'in') { if ($('#roomDlg').open) { $('#roomDlg').close(); dlgOpen = false } tuneIn() }
   else if (a === 'out') tuneOut();
   else if (a === 'heart') { const hp = hostPk(); if (hp && R.state && R.state.jam) { live({ k: 'heart', to: hp }); R.hearts.set(hp, (R.hearts.get(hp) || 0) + 1); render(); floatHeart() } }
   else if (a === 'open') dialog(true);
@@ -560,6 +631,9 @@ export function init(api) {
   A = api;
   A.hooks.change = () => { if (R.mode === 'host') { queueState(); render() } };
   A.hooks.ended = () => { };
+  A.hooks.info = roomInfo;
+  A.hooks.live = liveKeys;
+  $('#roomPill').onclick = () => { if (R.mode === 'host') dialog(true); else if (R.follow) A.openNP(); else tuneIn() };
   A.hooks.manual = kind => {
     if (R.mode !== 'guest' || !R.follow) return false;
     if (kind === 'seek' || kind === 'speed') { A.say('The host sets the place and the speed while you are tuned in.'); return true }
@@ -572,6 +646,7 @@ export function init(api) {
     if (b.dataset.room) act(b.dataset.room, b);
     else if (b.dataset.mute) { const c = b.dataset.mute; R.muted.has(c) ? R.muted.delete(c) : R.muted.add(c); render() }
   });
+  $('#np').addEventListener('click', e => { const b = e.target.closest('#npRoom button[data-room]'); if (!b) return; act(b.dataset.room, b) });
   const dl = $('#roomDlg');
   dl.addEventListener('click', e => { const b = e.target.closest('button[data-room]'); if (b) { e.preventDefault(); act(b.dataset.room, b) } });
   dl.addEventListener('change', onDialogInput);
