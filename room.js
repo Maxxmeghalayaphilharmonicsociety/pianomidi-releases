@@ -421,7 +421,9 @@ function curInst() {
   const i = P.out === 'piano' ? P.piano : P.out === 'sf2' ? P.sf2 : P.gm.get(0);
   if (!i) liveReady(); return i;
 }
-async function liveReady() {
+let readyP = null;   // one load at a time: every live note asks while the sound is still loading
+function liveReady() { return readyP || (readyP = liveLoad().finally(() => { readyP = null })) }
+async function liveLoad() {
   const P = A.P;
   try {
     if (P.out.startsWith('midi:')) return;
@@ -498,7 +500,7 @@ function drawKeys() {
 }
 
 /* ---------- the room bar and the room window ---------- */
-function note(t) { R.msg = t || ''; for (const m of document.querySelectorAll('#roomMsg,#roomMsg2')) m.textContent = R.msg }
+function note(t) { R.msg = t || ''; for (const m of document.querySelectorAll('#roomMsg,#roomMsg2')) m.textContent = R.msg; if (t && R.mode === 'guest') A.say(t) }   // a listener doesn't see the room bar: the player's status line shows it
 function nowPlaying() {
   if (R.mode === 'host') {
     const P = A.P, it = P.queue[P.qi], a = it && A.I.albums[it.a], t = a && a.tracks[it.k];
