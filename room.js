@@ -500,7 +500,12 @@ function drawKeys() {
 }
 
 /* ---------- the room bar and the room window ---------- */
-function note(t) { R.msg = t || ''; for (const m of document.querySelectorAll('#roomMsg,#roomMsg2')) m.textContent = R.msg; if (t && R.mode === 'guest') A.say(t) }   // a listener doesn't see the room bar: the player's status line shows it
+function note(t) {
+  const was = R.msg; R.msg = t || ''; for (const m of document.querySelectorAll('#roomMsg,#roomMsg2')) m.textContent = R.msg;
+  if (R.mode !== 'guest') return;
+  const st = document.querySelector('#status');
+  if (t) A.say(t); else if (was && st && st.textContent === was) A.say('');   // clear only our own note, not the player's
+}   // a listener doesn't see the room bar: the player's status line shows it
 function nowPlaying() {
   if (R.mode === 'host') {
     const P = A.P, it = P.queue[P.qi], a = it && A.I.albums[it.a], t = a && a.tracks[it.k];
