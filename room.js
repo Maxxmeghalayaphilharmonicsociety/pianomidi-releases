@@ -509,7 +509,7 @@ function nowPlaying() {
   if (!d) return relaysUp() ? 'Waiting for the host…' : 'Connecting…';
   if (!d.on) return 'The host has closed the room';
   if (!fresh()) return 'The host is away. The room plays again when they do';
-  if (d.tr) return `${d.tr.t}${d.pl ? '' : ' (paused)'}`;
+  if (d.tr && !(d.kb && !d.pl)) return `${d.tr.t}${d.pl ? '' : ' (paused)'}`;   // live keys take over from a paused piece
   if (d.bx && d.bx.t) return String(d.bx.t);
   if (d.kb) return (d.lv || Date.now() - R.hostKeysAt < 10000) ? 'Playing live on the host\'s keyboard' : 'The host streams their keyboard. Waiting for them to play';
   return 'Waiting for the host to play';
