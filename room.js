@@ -449,18 +449,26 @@ function playLive(from, k, n, v, delay) {
     if (k === 0xB0) o.send([0xB0, n, v], at); else o.send(on ? [0x90, note, Math.round(v * P.vol) || 1] : [0x80, note, 0], at);
     return;
   }
-  const inst = curInst(); if (!inst || !P.ctx) return;
+  const D = (R.dbg ||= { calls: 0, noInst: 0, noCtx: 0, started: 0, err: 0, delay: 0 }); D.calls++; D.delay = Math.round(delay);
+  const inst = curInst(); if (!inst) { D.noInst++; return } if (!P.ctx) { D.noCtx++; return }
   const when = P.ctx.currentTime + d / 1000, id = from + ':' + n, S = (R.sus[from] ||= { down: false, held: new Set() });
-  const end = key => { const f = R.held.get(key); if (f) { try { f(when) } catch (e) { } R.held.delete(key) } };
+  // The piano library holds a note that starts later than 0.2 s ahead in a queue, and stopping it there cancels it
+  // outright. A note's release arrives in the same batch as its start, so it would cancel every short note before it
+  // sounds. So the release waits until the note has really started, then ends it at its own time.
+  const end = key => {
+    const h = R.held.get(key); if (!h) return; R.held.delete(key);
+    const wait = h.at - performance.now() - 100, stop = () => { try { h.stop(when) } catch (e) { } };
+    if (wait > 0) setTimeout(stop, wait); else stop();
+  };
   if (k === 0xB0) {
     if (n !== 64) return;
     S.down = v >= 64; if (!S.down) { for (const key of S.held) end(key); S.held.clear() }
   } else if (on) {
     end(id); S.held.delete(id);
-    try { R.held.set(id, inst.start({ note, velocity: v, time: when })) } catch (e) { }
+    try { R.held.set(id, { stop: inst.start({ note, velocity: v, time: when }), at: performance.now() + d }); D.started++ } catch (e) { D.err++; D.msg = String(e) }
   } else if (S.down) S.held.add(id); else end(id);
 }
-function stopLive() { for (const f of R.held.values()) try { f() } catch (e) { } R.held.clear(); R.sus = {} }
+function stopLive() { for (const h of R.held.values()) try { h.stop() } catch (e) { } R.held.clear(); R.sus = {} }
 
 /* ---------- on-screen keyboard ---------- */
 const BLACK = new Set([1, 3, 6, 8, 10]);
