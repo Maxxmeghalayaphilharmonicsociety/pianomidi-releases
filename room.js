@@ -295,7 +295,10 @@ function trackOf(d) {
 }
 async function apply() {
   const P = A.P, d = R.state;
-  if (!fresh() || !d.tr) { if (P.playing) A.pause(); return }
+  // Live from the host's keyboard and no piece playing: put away any piece from before, so the player and the
+  // piano roll show the keys being played (a paused piece's roll hid them).
+  const live = d && d.kb && !d.pl;
+  if (!fresh() || !d.tr || live) { if (P.playing) A.pause(); if (live && P.song && R.follow) { A.stop(); P.song = null; A.markNow(); A.nowShow && A.nowShow() } return }
   const tk = trackOf(d);
   // Only pieces that are in the library and may be shared publicly are ever played.
   if (!tk || !A.open(tk.t)) { if (P.playing) A.pause(); A.say('The host is playing a piece that only plays on the Piano Player box.'); return }
@@ -318,7 +321,7 @@ async function apply() {
 function watch() {
   if (R.mode !== 'guest') return;
   if (R.follow && R.state && !fresh() && A.P.playing) A.pause();
-  if (R.state && !fresh() && R.held.size) stopLive();   // the host went quiet: let go of their notes
+  if (R.state && R.held.size && Date.now() - offset() - R.state.ts > 30000) stopLive();   // the host has been quiet for half a minute: let go of their notes
   render();
 }
 async function tuneIn(full = true) {
@@ -414,7 +417,8 @@ function onPlay(from, m, at, viaRtc) {
 }
 function curInst() {
   const P = A.P;
-  const i = P.out === 'piano' ? P.piano : P.out === 'sf2' ? P.sf2 : P.gm.get(R.mode === 'guest' && P.follow && P.lock >= 0 && P.gm.has(P.lock) ? P.lock : 0);
+  // a keyboard played live sounds as a piano: the host's instrument lock is for pieces
+  const i = P.out === 'piano' ? P.piano : P.out === 'sf2' ? P.sf2 : P.gm.get(0);
   if (!i) liveReady(); return i;
 }
 async function liveReady() {
@@ -429,8 +433,8 @@ async function liveReady() {
   } catch (e) { }
 }
 function playLive(from, k, n, v, delay) {
-  const P = A.P, on = k === 0x90 && v > 0, note = clampN(n + P.key);
-  if (on && delay < -1500) return;                         // far too late: skip the note (a late one still plays)
+  const P = A.P, on = k === 0x90 && v > 0, note = clampN(n);   // keys sound as played: the host's key change is for pieces, not for their keyboard
+  if (on && delay < -8000) return;                         // only a note many seconds old is skipped; a late one plays at once
   const d = Math.max(0, delay);
   if (P.out.startsWith('midi:')) {
     const o = P.midiOut; if (!o) return; const at = performance.now() + d;
@@ -506,7 +510,7 @@ function nowPlaying() {
   if (!d) return relaysUp() ? 'Waiting for the host…' : 'Connecting…';
   if (!d.on) return 'The host has closed the room';
   if (!fresh()) return 'The host is away. The room plays again when they do';
-  if (d.tr) return `${d.tr.t}${d.pl ? '' : ' (paused)'}`;
+  if (d.tr && !(d.kb && !d.pl)) return `${d.tr.t}${d.pl ? '' : ' (paused)'}`;   // live keys take over from a paused piece
   if (d.bx && d.bx.t) return String(d.bx.t);
   if (d.kb) return (d.lv || Date.now() - R.hostKeysAt < 10000) ? 'Playing live on the host\'s keyboard' : 'The host streams their keyboard. Waiting for them to play';
   return 'Waiting for the host to play';

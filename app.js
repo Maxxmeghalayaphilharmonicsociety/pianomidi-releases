@@ -325,7 +325,8 @@ function drawRoll(cv, kc) {
   const g = cv.getContext('2d'), cs = getComputedStyle(document.documentElement);
   g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
   const s = P.song, cur = songNow(), back = 1.5, ahead = 6, lv = hooks.live();
-  const lo = s ? Math.max(21, Math.min(...s.notes.map(n => n.n)) - 2) : lv ? 21 : 48, hi = s ? Math.min(108, Math.max(...s.notes.map(n => n.n)) + 2) : lv ? 108 : 84;
+  const full = lv && lv.trail.length;   // keys played live: the whole keyboard, so none falls outside a piece's range
+  const lo = s && !full ? Math.max(21, Math.min(...s.notes.map(n => n.n)) - 2) : lv ? 21 : 48, hi = s && !full ? Math.min(108, Math.max(...s.notes.map(n => n.n)) + 2) : lv ? 108 : 84;
   const rows = hi - lo + 1, rh = H / rows, x = t => (t - cur + back) / (back + ahead) * W;
   g.fillStyle = cs.getPropertyValue('--line'); for (let n = lo; n <= hi; n++) if (n % 12 === 0) g.fillRect(0, H - (n - lo + 1) * rh, W, 1);
   const on = new Set();
@@ -341,7 +342,7 @@ function drawRoll(cv, kc) {
     const now = performance.now() / 1000, xw = t => (t - now + back) / (back + ahead) * W;
     for (const b of lv.trail) {
       const x1 = xw(b.t1 == null ? now : b.t1); if (x1 < 0) continue;
-      const x0 = Math.max(0, xw(b.t0)), n = b.n + KEY(); if (n < lo || n > hi) continue;
+      const x0 = Math.max(0, xw(b.t0)), n = b.n; if (n < lo || n > hi) continue;
       g.globalAlpha = .9; g.fillStyle = b.c; g.fillRect(x0, H - (n - lo + 1) * rh, Math.max(2, x1 - x0), Math.max(2, rh - 1));
     }
     for (const [n, c] of lv.lit) lit.set(n + KEY(), c);
@@ -664,7 +665,7 @@ addEventListener('hashchange', () => { if (I) route() });
   const n = I.albums.reduce((s, a) => s + a.tracks.length, 0);
   $('#totals').textContent = `${n} MIDI pieces in ${I.albums.length} albums, ${I.composers.filter(c => I.albums.some(a => a.composer === c.name)).length} composers and collections`;
   drawTree(); route();
-  import('./room.js?v=10').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
+  import('./room.js?v=11').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
   await loadCredits();
   if (location.hash.startsWith('#a/')) route();
 })();
