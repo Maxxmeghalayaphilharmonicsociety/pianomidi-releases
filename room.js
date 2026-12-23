@@ -17,7 +17,8 @@ const K_LIVE = 20078;       // passing messages (heartbeat, notes, presence, hea
 const CODE = 20;            // hex characters of the host's key in the room code
 const BUF = 350;            // ms of buffer for keyboard notes when listeners play along (short, for playing together)
 const PERF = 1500;          // ms of buffer for the host's keyboard when nobody plays along (smooth, for a performance)
-const RESYNC = .35;         // seconds a listener may drift from the host before it re-aligns
+const RESYNC = 1.2;         // seconds a listener may drift from the host before it starts again at the host's place;
+                            // a smaller drift is eased back while the piece keeps playing, so no note is cut
 const STALE = 9000;
 const LIST_TAG = 'mps-pianoroom';   // every open room's kept state carries it, so listeners can find rooms         // ms without word from the host before the room counts as quiet
 const COLORS = ['#e9cf7a', '#f08a7e', '#7ec8f0', '#a6e08a', '#d9a0f0', '#f0b46e', '#6ee0c8', '#f07eb8'];
@@ -36,7 +37,7 @@ const R = {
   mode: '', code: '', sk: generateSecretKey(), pk: '', hostPk: '',
   name: (ls('ppRoomMe') || `${pick(NAMES_A)} ${pick(NAMES_B)}`).slice(0, 32),
   color: ls('ppRoomColor') || pick(COLORS), roomName: ls('ppRoomTitle') || '',
-  state: null, lastTs: 0, offs: [], follow: false, loading: '', share: true, jam: false,
+  state: null, lastTs: 0, so: { s: [], off: null }, follow: false, loading: '', share: true, jam: false,
   roster: new Map(), muted: new Set(), hearts: new Map(),
   midiIn: null, inId: '', buf: [], ft: null, clk: {}, held: new Map(), sus: {}, lit: new Map(), keyAt: 0, hostKeysAt: 0,
   trail: [], lag: {}, seenB: {}, got: {},   // live keys for the full-screen piano roll; extra wait per player whose notes came late
@@ -264,7 +265,7 @@ async function leave(quiet) {
   rtcClose(); closeRelays(); keepAwake(false);
   if (R.follow) { R.follow = false; A.P.follow = false; A.pause() }
   pickInput('');
-  Object.assign(R, { mode: '', code: '', hostPk: '', state: null, lastTs: 0, offs: [], clk: {}, jam: false, lag: {}, seenB: {} });
+  Object.assign(R, { mode: '', code: '', hostPk: '', state: null, lastTs: 0, so: { s: [], off: null }, clk: {}, jam: false, lag: {}, seenB: {} });
   R.roster.clear(); R.hearts.clear(); R.lit.clear(); stopLive(); netWas = -1;
   if (!quiet) { note(''); if (location.hash.startsWith('#room/')) history.replaceState(null, '', location.pathname + location.search); render() }
 }
@@ -274,7 +275,14 @@ function onState(from, d, stored, at) {
   if (typeof d.ts !== 'number' || d.ts < R.lastTs) return;
   if (R.hostPk && from !== R.hostPk) return;          // one host per room
   R.hostPk = from; R.lastTs = d.ts;
-  if (!stored) { R.offs.push(at - d.ts); if (R.offs.length > 15) R.offs.shift() }
+  // The host's clock against ours: the smallest gap between a heartbeat's stamp and its arrival over the last five
+  // minutes, followed a few milliseconds at a time. A short window let the measure jump each time its quickest sample
+  // aged out, which moved the host's place, restarted the piece and cut off the notes that were sounding.
+  if (!stored) {
+    const S = R.so; S.s.push([at, at - d.ts]); while (S.s.length > 120 || (S.s.length > 5 && at - S.s[0][0] > 300000)) S.s.shift();
+    let best = Infinity; for (const x of S.s) if (x[1] < best) best = x[1];
+    if (S.off == null || Math.abs(best - S.off) > 2000) S.off = best; else S.off += Math.max(-30, Math.min(30, best - S.off));
+  }
   if (R.state && R.state.kb && !d.kb) stopLive();     // the host stopped streaming their keyboard
   const jamWas = !!(R.state && R.state.jam);
   R.state = d;
@@ -284,7 +292,7 @@ function onState(from, d, stored, at) {
   if (R.follow) apply();
 }
 // Host clock to local clock: the smallest (arrival - sent) seen recently, i.e. clock difference plus the quickest trip.
-const offset = () => R.offs.length ? Math.min(...R.offs) : 150;
+const offset = () => R.so.off == null ? 150 : R.so.off;
 const fresh = () => !!(R.state && R.state.on && (Date.now() - offset() - R.state.ts) < STALE);
 function expected() { const d = R.state; return d.pl ? d.pos + (Date.now() - offset() - d.ts) / 1000 * d.sp : d.pos }
 function trackOf(d) {
@@ -316,7 +324,9 @@ async function apply() {
   const want = expected();
   if (want > P.song.dur + .5) return;
   if (!P.playing) { if (await A.readySound()) A.startAt(Math.max(0, expected())); return }
-  if (Math.abs(A.songNow() - want) > RESYNC) A.startAt(want);
+  const diff = want - A.songNow();
+  if (Math.abs(diff) > RESYNC) A.startAt(want);
+  else if (Math.abs(diff) > .02) A.nudge(Math.max(-.05, Math.min(.05, diff / 4)));   // ease back into step
 }
 const TAP = 'Tap anywhere on the page to hear the room.';
 function watch() {

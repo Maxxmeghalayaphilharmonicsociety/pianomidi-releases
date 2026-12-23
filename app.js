@@ -500,6 +500,9 @@ function tick() {
   if (cur > s.dur + .8) { if (P.follow) { P.playing = false; P.pos = s.dur; setPP(); hooks.ended(); return } next(true); return }
   P.timer = setTimeout(tick, 60);
 }
+// Move the playing piece a little earlier or later without stopping it: notes already sounding carry on, and only
+// the notes still to come shift. Used to keep a listener in step with the host.
+function nudge(sec) { if (P.song && P.playing) P.wall0 -= sec / P.speed }
 function startAt(pos) {
   const s = P.song; clearTimeout(P.timer); silence();
   P.pos0 = pos; P.wall0 = P.out.startsWith('midi:') ? performance.now() / 1000 + .05 : P.ctx.currentTime + .05;
@@ -696,7 +699,7 @@ addEventListener('hashchange', () => { if (I) route() });
   const n = I.albums.reduce((s, a) => s + a.tracks.length, 0);
   $('#totals').textContent = `${n} MIDI pieces in ${I.albums.length} albums, ${I.composers.filter(c => I.albums.some(a => a.composer === c.name)).length} composers and collections`;
   drawTree(); route();
-  import('./room.js?v=16').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
+  import('./room.js?v=17').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, nudge, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
   await loadCredits();
   if (location.hash.startsWith('#a/')) route();
 })();
