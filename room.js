@@ -244,7 +244,7 @@ function watch() {
 async function tuneIn(full = true) {
   R.follow = true; A.P.follow = true; ls('ppRoomTuned', R.code);
   keepAwake(true);
-  if (full && A.openNP) A.openNP();   // tuned in, the room is on the full screen (the piano roll is under the cover)
+  if (full && A.openNP && !$('#np').open) A.openNP();   // tuned in, the room is on the full screen (the piano roll is under the cover)
   await liveReady();
   render(); if (R.state) apply();
 }
@@ -383,12 +383,12 @@ function liveKeys() {
 function roomInfo() {
   if (!R.mode) return null;
   const host = R.mode === 'host', d = R.state;
-  if (!host && !R.follow) return null;
+  if (!host && !R.follow && A.P.song) return null;   // playing something of your own: the player shows that
   const title = host ? (R.roomName || `${R.name}'s room`) : (d && d.name) || (d && d.host ? `${d.host}'s room` : 'Live room');
   const bx = !host && d && d.on && fresh() && !d.tr && d.bx;
   const cover = bx ? coverOf('b:' + (bx.fo || ''), () => A.albumCover({ composer: String(bx.fo || '').split('/')[0] || 'Piano Player', album: String(bx.fo || '').split('/').pop() || 'Piano Player', genre: 'Built-in', tracks: [] }))
     : coverOf('r:' + title, () => A.albumCover({ composer: host ? R.name : (d && d.host) || 'Live room', album: title, genre: 'Live room', tracks: [] }));
-  return { title: nowPlaying(), sub: `Live room · ${title}${bx && bx.fo ? ' · ' + bx.fo : ''}`, cover };
+  return { title: nowPlaying(), sub: `Live room · ${title}${bx && bx.fo ? ' · ' + bx.fo : ''}${!host && !R.follow ? ' · tap Join to listen' : ''}`, cover };
 }
 function drawKeys() {
   R.raf = 0; const cv = $('#kb'); if (!cv || cv.hidden) return;
@@ -464,6 +464,19 @@ function pill() {
   b.className = 'ghost ' + cls; b.title = tip; b.hidden = false;
 }
 let infoKey = '';
+// The room, tucked under the controls on the full screen: who hosts, who listens, and Join or Tune out.
+function npRoom() {
+  const el = $('#npRoom'); if (!el) return;
+  if (!R.mode) { if (!el.hidden) { el.hidden = true; el.innerHTML = ''; el._h = '' } return }
+  const host = R.mode === 'host', d = R.state, hp = hostPk();
+  const title = host ? (R.roomName || `${R.name}'s room`) : (d && d.name) || (d && d.host ? `${d.host}'s room` : 'Live room');
+  const n = [...R.roster.keys()].filter(pk => pk !== hp).length + (host ? 0 : 1);
+  const on = host ? relaysUp() > 0 : fresh();
+  const h = `<span class="live${on ? ' on' : ''}">LIVE</span><span class="nrt"><b>${esc(title)}</b><small>${host ? 'Your room' : 'Hosted by ' + esc((d && d.host) || '…')} · ${n} ${n === 1 ? 'listener' : 'listeners'}</small></span>
+   <span class="nra">${host ? '<button class="b" data-room="copy">Copy link</button>' : R.follow ? '<button class="b" data-room="out">Tune out</button>' : '<button class="b pri" data-room="in">▶ Join</button>'}<button class="b" data-room="open">Room</button></span>`;
+  if (el._h !== h) { el.innerHTML = h; el._h = h }
+  el.hidden = false;
+}
 function render() {
   const bar = $('#roomBar'); if (!bar) return;
   pill();
@@ -471,7 +484,8 @@ function render() {
   const ri = roomInfo(), ik = ri ? ri.title + '|' + ri.sub : '';
   if (ik !== infoKey) { infoKey = ik; if (A.nowShow) A.nowShow() }
   // tuned in, the player at the bottom and the full screen carry the room; the bar is for joining and hosting
-  bar.hidden = !R.mode || (R.mode === 'guest' && R.follow);
+  bar.hidden = R.mode !== 'host';
+  npRoom();
   if (!R.mode) return;
   const host = R.mode === 'host', d = R.state, hp = hostPk();
   const title = host ? (R.roomName || `${R.name}'s room`) : (d && d.name) || (d && d.host ? `${d.host}'s room` : 'Live room');
@@ -632,6 +646,7 @@ export function init(api) {
     if (b.dataset.room) act(b.dataset.room, b);
     else if (b.dataset.mute) { const c = b.dataset.mute; R.muted.has(c) ? R.muted.delete(c) : R.muted.add(c); render() }
   });
+  $('#np').addEventListener('click', e => { const b = e.target.closest('#npRoom button[data-room]'); if (!b) return; act(b.dataset.room, b) });
   const dl = $('#roomDlg');
   dl.addEventListener('click', e => { const b = e.target.closest('button[data-room]'); if (b) { e.preventDefault(); act(b.dataset.room, b) } });
   dl.addEventListener('change', onDialogInput);

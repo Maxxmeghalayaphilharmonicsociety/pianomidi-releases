@@ -180,6 +180,11 @@ table.tracks{width:100%;border-collapse:collapse;margin-top:24px}
 #np{border:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;background:var(--burg2);color:var(--cream)}
 #np::backdrop{background:#000}
 #npRoll{width:min(920px,94vw)}#npRoll[hidden]{display:none}
+#npRoom{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;width:min(920px,94vw);padding:8px 12px;border:1px solid rgb(230 192 114/.35);border-radius:8px;background:rgb(0 0 0/.18)}#npRoom[hidden]{display:none}
+#npRoom .nrt{display:flex;flex-direction:column;min-width:0;text-align:left;flex:1 1 180px}#npRoom .nrt small{opacity:.75}
+#npRoom .nra{display:flex;gap:8px}#npRoom .b{color:var(--cream);border-color:var(--cvGold)}#npRoom .b.pri{background:var(--cvGold);color:#2a0f14;border-color:var(--cvGold)}
+@media (max-height:620px){#npRollC{height:clamp(50px,12vh,90px)}#npIn{gap:8px;padding:10px}}
+@media (max-width:560px){#npRoom{gap:8px;padding:6px 8px}#npRoom .nra .b{padding:6px 10px}}
 #npRollC{width:100%;height:clamp(70px,16vh,150px);display:block;background:rgb(0 0 0/.25);border:1px solid var(--cvGold);border-radius:4px;--line:rgb(230 192 114/.18)}
 #npKeysC{width:100%;height:clamp(28px,5vh,44px);display:block;margin-top:4px}
 #roomPill{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}#roomPill[hidden]{display:none}
@@ -189,7 +194,7 @@ table.tracks{width:100%;border-collapse:collapse;margin-top:24px}
 #roomPill.joined i,#roomPill.hosting i{animation:rpb 1.6s ease-in-out infinite}
 #roomPill.away{color:var(--mute)}
 @keyframes rpb{50%{opacity:.25}}
-#npIn{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;justify-items:center;gap:14px;padding:16px}
+#npIn{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto auto;justify-items:center;gap:14px;padding:16px}
 #npX{justify-self:end}
 #npStage{height:100%;aspect-ratio:1;max-width:92vw;position:relative}
 #npStage .cv{width:100%;height:100%;border-radius:6px;overflow:hidden;box-shadow:0 10px 40px rgb(0 0 0/.6);outline:1px solid var(--cvGold);border:0;padding:0;background:none;display:block}
@@ -331,11 +336,12 @@ table.tracks{width:100%;border-collapse:collapse;margin-top:24px}
   <div id="npStage"><button class="cv" id="npCover" aria-label="Show the album notes"></button><div id="npInfo" tabindex="0" hidden></div></div>
   <div id="npRoll" hidden><canvas id="npRollC" aria-label="Piano roll"></canvas><canvas id="npKeysC" aria-label="Keys sounding now"></canvas></div>
   <div id="npText"><h2 id="npTitle"></h2><p id="npSub"></p></div>
+  <div id="npRoom" hidden></div>
   <div id="npCtl"><button class="icon" id="npPrev" aria-label="Previous">&#9198;&#xFE0E;</button><button class="playbtn" id="npPP" aria-label="Play">&#9654;&#xFE0E;</button><button class="icon" id="npNext" aria-label="Next">&#9197;&#xFE0E;</button></div>
  </div>
 </dialog>
 <input id="sfFile" type="file" accept=".sf2" hidden>
 
-<script type="module" src="app.js?v=9"></script>
+<script type="module" src="app.js?v=10"></script>
 </body>
 </html>
