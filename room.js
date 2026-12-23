@@ -756,7 +756,7 @@ export function init(api) {
   const fromHash = () => {
     const c = parseJoin(decodeURIComponent(location.hash)); if (!c) return false;
     if (R.mode === 'host' && R.code === c) return true;
-    if (!R.mode && c === ownCode() && ls('ppRoomHosting') === '1') { startHost(false); return true }   // your own room's link
+    if (!R.mode && c === ownCode() && ls('ppRoomHosting') === '1' && !/pptest=guest/.test(location.search)) { startHost(false); return true }   // your own room's link
     join(c); return true;
   };
   addEventListener('hashchange', fromHash);
