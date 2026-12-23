@@ -318,6 +318,28 @@ function rollLoop() { cancelAnimationFrame(rollRaf); const f = () => { if (tab !
 // The full screen has its own piano roll, under the cover; it runs while the full screen is open.
 let npRaf = 0;
 function npRollLoop() { cancelAnimationFrame(npRaf); const f = () => { if (!$('#np').open) return; const w = $('#npRoll'), show = !!(P.song || hooks.live()); if (w.hidden === show) w.hidden = !show; if (show) drawRoll($('#npRollC'), $('#npKeysC')); npRaf = requestAnimationFrame(f) }; f() }
+// Where a key sits on the 88-key keyboard, as a share of its width: [left, width].
+function keySpan(n) {
+  const isB = m => [1, 3, 6, 8, 10].includes(m % 12); let wi = 0; for (let m = 21; m < n; m++) if (!isB(m)) wi++;
+  const ww = 1 / 52; return isB(n) ? [(wi - 1) * ww + ww * .65, ww * .7] : [wi * ww, ww];
+}
+function drawLiveRoll(cv, kc, g, cs, W, H, lv) {
+  const span = 4, now = performance.now() / 1000, y = t => H - (now - t) / span * H, lit = new Map();
+  g.fillStyle = cs.getPropertyValue('--line');
+  for (let n = 24; n <= 108; n += 12) { const [l] = keySpan(n); g.fillRect(l * W, 0, 1, H) }   // a faint line at each C
+  for (const b of lv.trail) {
+    const y0 = y(b.t1 == null ? now : b.t1); if (y0 < 0) continue;
+    const y1 = Math.min(H, y(b.t0)), [l, w] = keySpan(b.n + KEY());
+    g.globalAlpha = .9; g.fillStyle = b.c; g.fillRect(l * W + 1, y0, Math.max(2, w * W - 2), Math.max(2, y1 - y0));
+  }
+  g.globalAlpha = 1;
+  for (const [n, c] of lv.lit) lit.set(n + KEY(), c);
+  const d = devicePixelRatio || 1, k = kc.getContext('2d'), KW = kc.clientWidth, KH = kc.clientHeight; k.setTransform(d, 0, 0, d, 0, 0); k.clearRect(0, 0, KW, KH);
+  const white = []; for (let n = 21; n <= 108; n++) if (![1, 3, 6, 8, 10].includes(n % 12)) white.push(n);
+  const ww = KW / white.length;
+  white.forEach((n, i) => { k.fillStyle = lit.get(n) || '#fbf6ea'; k.fillRect(i * ww, 0, ww - 1, KH) });
+  white.forEach((n, i) => { const b = n + 1; if (b <= 108 && [1, 3, 6, 8, 10].includes(b % 12)) { k.fillStyle = lit.get(b) || '#241014'; k.fillRect(i * ww + ww * .65, 0, ww * .7, KH * .6) } });
+}
 function drawRoll(cv, kc) {
   const d = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
   if (cv.width !== W * d || cv.height !== H * d) { cv.width = W * d; cv.height = H * d }
@@ -327,6 +349,9 @@ function drawRoll(cv, kc) {
   // A piece shows what is coming on the right of the line; live keys have no future, so the line sits at the right
   // edge and the whole roll shows what was just played.
   const s = P.song, cur = songNow(), lv = hooks.live(), back = s ? 1.5 : 7, ahead = s ? 6 : .25;
+  // Only live keys: notes rise from the keyboard, each bar straight above its own key, so the roll lines up with
+  // the keys being played and uses the whole width.
+  if (!s && lv) return drawLiveRoll(cv, kc, g, cs, W, H, lv);
   const full = lv && lv.trail.length;   // keys played live: the whole keyboard, so none falls outside a piece's range
   const lo = s && !full ? Math.max(21, Math.min(...s.notes.map(n => n.n)) - 2) : lv ? 21 : 48, hi = s && !full ? Math.min(108, Math.max(...s.notes.map(n => n.n)) + 2) : lv ? 108 : 84;
   const rows = hi - lo + 1, rh = H / rows, x = t => (t - cur + back) / (back + ahead) * W;
@@ -671,7 +696,7 @@ addEventListener('hashchange', () => { if (I) route() });
   const n = I.albums.reduce((s, a) => s + a.tracks.length, 0);
   $('#totals').textContent = `${n} MIDI pieces in ${I.albums.length} albums, ${I.composers.filter(c => I.albums.some(a => a.composer === c.name)).length} composers and collections`;
   drawTree(); route();
-  import('./room.js?v=14').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
+  import('./room.js?v=15').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
   await loadCredits();
   if (location.hash.startsWith('#a/')) route();
 })();

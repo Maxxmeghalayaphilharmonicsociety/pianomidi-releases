@@ -477,7 +477,7 @@ function light(who, n, on) {
   const now = performance.now() / 1000, tr = R.trail;
   for (let i = tr.length - 1; i >= 0; i--) if (tr[i].n === n && tr[i].t1 == null) { tr[i].t1 = now; break }   // a key struck again ends its last bar
   if (on) tr.push({ n, t0: now, t1: null, c: colorOf(who) });
-  while (tr.length > 400 || (tr.length && tr[0].t1 != null && now - tr[0].t1 > 3)) tr.shift();
+  while (tr.length > 400 || (tr.length && tr[0].t1 != null && now - tr[0].t1 > 5)) tr.shift();
   if (!R.raf) R.raf = requestAnimationFrame(drawKeys);
 }
 const colorOf = who => who === R.pk ? R.color : (R.roster.get(who) || {}).c || COLORS[0];
