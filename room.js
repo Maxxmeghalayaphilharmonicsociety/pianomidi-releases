@@ -325,8 +325,9 @@ async function apply() {
   if (want > P.song.dur + .5) return;
   if (!P.playing) { if (await A.readySound()) A.startAt(Math.max(0, expected())); return }
   const diff = want - A.songNow();
-  if (Math.abs(diff) > RESYNC) A.startAt(want);
-  else if (Math.abs(diff) > .02) A.nudge(Math.max(-.05, Math.min(.05, diff / 4)));   // ease back into step
+  const F = (R.dbg ||= {}); F.diff = Math.round(diff * 1000); F.so = Math.round(offset());
+  if (Math.abs(diff) > RESYNC) { F.restart = (F.restart || 0) + 1; A.startAt(want) }
+  else if (Math.abs(diff) > .02) F.nudge = (F.nudge || 0) + 1, A.nudge(Math.max(-.05, Math.min(.05, diff / 4)));   // ease back into step
 }
 const TAP = 'Tap anywhere on the page to hear the room.';
 function watch() {
