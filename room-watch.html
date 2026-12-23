@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Room watch (test)</title>
+<style>body{font:13px monospace;background:#111;color:#ddd;margin:8px}b{color:#fc6}</style></head>
+<body><div id="h">starting…</div><pre id="log"></pre>
+<script>
+// Test page: room-watch.html?code=<20 hex> lists, per relay, what the relays pass on for that room.
+const code = new URLSearchParams(location.search).get('code') || '', tag = 'mps-pianoroom-' + code;
+const log = t => { const l = document.getElementById('log'); l.textContent = t + '\n' + l.textContent.slice(0, 20000) };
+const stats = {};
+for (const url of ['wss://nos.lol', 'wss://relay.damus.io', 'wss://relay.primal.net']) {
+  const s = stats[url] = { open: false, kept: 0, live: 0, lastLive: '' };
+  const ws = new WebSocket(url);
+  ws.onopen = () => { s.open = true; ws.send(JSON.stringify(['REQ', 'w', { kinds: [30078], '#d': [tag] }, { kinds: [20078], '#t': [tag], since: Math.floor(Date.now() / 1000) - 30 }])) };
+  ws.onmessage = e => {
+    let m; try { m = JSON.parse(e.data) } catch (x) { return }
+    if (m[0] !== 'EVENT') { log(`${url} ${String(e.data).slice(0, 200)}`); return }
+    const ev = m[2]; let c = {}; try { c = JSON.parse(ev.content) } catch (x) { }
+    const now = Date.now();
+    if (ev.kind === 30078) s.kept++; else { s.live++; s.lastLive = new Date().toISOString().slice(11, 19) }
+    log(`${url} kind ${ev.kind} k=${c.k || '-'} on=${c.on} ts=${c.ts} (now-ts ${c.ts ? now - c.ts : '?'} ms) created_at ${ev.created_at} (now-created ${Math.round(now / 1000 - ev.created_at)} s) tr=${c.tr ? c.tr.t : (c.bx ? 'bx ' + c.bx.t : 'none')} pk=${ev.pubkey.slice(0, 20)}`);
+  };
+  ws.onclose = e => { s.open = false; log(`${url} closed ${e.code}`) };
+  ws.onerror = () => log(`${url} error`);
+}
+setInterval(() => { document.getElementById('h').textContent = 'room ' + code + ' · ' + Object.entries(stats).map(([u, s]) => `${u.slice(6)}: ${s.open ? 'open' : 'closed'}, kept ${s.kept}, live ${s.live} (last ${s.lastLive || 'never'})`).join(' | ') }, 1000);
+</script></body></html>
