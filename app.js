@@ -671,7 +671,7 @@ addEventListener('hashchange', () => { if (I) route() });
   const n = I.albums.reduce((s, a) => s + a.tracks.length, 0);
   $('#totals').textContent = `${n} MIDI pieces in ${I.albums.length} albums, ${I.composers.filter(c => I.albums.some(a => a.composer === c.name)).length} composers and collections`;
   drawTree(); route();
-  import('./room.js?v=13').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
+  import('./room.js?v=14').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
   await loadCredits();
   if (location.hash.startsWith('#a/')) route();
 })();
