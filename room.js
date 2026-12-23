@@ -449,7 +449,8 @@ function playLive(from, k, n, v, delay) {
     if (k === 0xB0) o.send([0xB0, n, v], at); else o.send(on ? [0x90, note, Math.round(v * P.vol) || 1] : [0x80, note, 0], at);
     return;
   }
-  const inst = curInst(); if (!inst || !P.ctx) return;
+  const D = (R.dbg ||= { calls: 0, noInst: 0, noCtx: 0, started: 0, err: 0, delay: 0 }); D.calls++; D.delay = Math.round(delay);
+  const inst = curInst(); if (!inst) { D.noInst++; return } if (!P.ctx) { D.noCtx++; return }
   const when = P.ctx.currentTime + d / 1000, id = from + ':' + n, S = (R.sus[from] ||= { down: false, held: new Set() });
   const end = key => { const f = R.held.get(key); if (f) { try { f(when) } catch (e) { } R.held.delete(key) } };
   if (k === 0xB0) {
@@ -457,7 +458,7 @@ function playLive(from, k, n, v, delay) {
     S.down = v >= 64; if (!S.down) { for (const key of S.held) end(key); S.held.clear() }
   } else if (on) {
     end(id); S.held.delete(id);
-    try { R.held.set(id, inst.start({ note, velocity: v, time: when })) } catch (e) { }
+    try { R.held.set(id, inst.start({ note, velocity: v, time: when })); D.started++ } catch (e) { D.err++; D.msg = String(e) }
   } else if (S.down) S.held.add(id); else end(id);
 }
 function stopLive() { for (const f of R.held.values()) try { f() } catch (e) { } R.held.clear(); R.sus = {} }

@@ -46,7 +46,8 @@ if (mode === 'keys') {
 }
 setInterval(() => send(30078, state(false), true), 20000);
 document.getElementById('rl').onclick = () => document.getElementById('guest').contentWindow.location.reload();
-setInterval(() => { try { const w = document.getElementById('guest').contentWindow, P = w.ppPlayer, R = w.ppRoom; document.getElementById('ls').textContent = P ? `listener: ${R.follow ? 'tuned in' : 'not tuned in'}, playing ${P.playing}, host key ${P.hkey}, lock ${P.lock}, sound ${P.ctx ? P.ctx.state : 'none'}` : '' } catch (e) { } }, 500);
+setInterval(() => { try { const w = document.getElementById('guest').contentWindow, P = w.ppPlayer, R = w.ppRoom; if (P && P.ctx && P.gain && !window.an) { window.an = P.ctx.createAnalyser(); P.gain.connect(window.an); window.peak = 0 } if (window.an) { const a = new Float32Array(2048); window.an.getFloatTimeDomainData(a); window.peak = Math.max(window.peak * .9, ...a.map(Math.abs)) }
+    document.getElementById('ls').textContent = P ? `listener: ${R.follow ? 'tuned in' : 'not tuned in'}, out ${P.out}, sound ${P.ctx ? P.ctx.state : 'none'}, gm0 ${P.gm.has(0)}, live ${JSON.stringify(R.dbg || {})}, level ${(window.peak || 0).toFixed(3)}` : '' } catch (e) { } }, 500);
 document.getElementById('guest').src = new URLSearchParams(location.search).has('list') ? 'index.html' : 'index.html#room/' + code;
 </script>
 </body></html>
