@@ -18,6 +18,11 @@ function state(live) {
     tr: on ? (qs.has('fugue') ? { p: 'Bach/Keyboard/The Well-Tempered Clavier - Book I', f: 'BWV 848 - Prelude and Fugue No. 3 in C-sharp major - Fugue.mid', t: 'BWV 848 - Prelude and Fugue No. 3 in C-sharp major - Fugue', al: 'The Well-Tempered Clavier, Book I', co: '' } : { p: 'Bach/Keyboard/Little Preludes', f: 'BWV 924 - Little Prelude in C major.mid', t: 'BWV 924 - Little Prelude in C major', al: 'Little Preludes', co: '' }) : null,
     pos: on ? +((Date.now() - t0) / 1000 + 5).toFixed(3) : 0, pl: on, sp: 1, ky: KY, lk: LK };
   if (!on && !kb) d.bx = { t: 'BWV 846 - Prelude and Fugue No. 1 in C major - 1 Prelude', fo: 'Bach', cr: 'Jeff Covey', ms: 140000 };
+  if (qs.has('whole')) {   // 2.3.61: a picked file (the BWV 848 fugue) sent whole in 8 KB pieces, then only its place
+    d.kb = true; d.lv = false; d.tr = null; d.pos = W.done ? +((Date.now() - t0) / 1000).toFixed(3) : 0; d.pl = !!W.done;
+    d.bx = { t: 'BWV 848 WTC I Prelude and Fugue No3 in C-sharp major', fo: 'Picked files', cr: 'Clavicémbalo', ms: 137500, ...(W.done ? { fl: { h: W.h, n: W.n, b: W.b } } : { st: true }) };
+    return d;
+  }
   if (kb && qs.has('picked')) d.bx = { t: 'BWV 848 WTC I Prelude and Fugue No3 in C-sharp major', fo: 'Picked files', cr: 'Clavicémbalo', ms: 224900, st: true };   // 2.3.60: a picked file streamed in Performance
   return d;
 }
@@ -26,6 +31,21 @@ function send(kind, c, keep) {
   const s = JSON.stringify(['EVENT', ev]); for (const w of socks) if (w.ok) { w.send(s); sent++ }
   document.getElementById('s').textContent = `room ${code}, mode ${mode}, ${sent} messages sent`;
 }
+const W = { done: false };
+function sendPart(i, c) { const ev = finalizeEvent({ kind: 30078, created_at: Math.floor(Date.now() / 1000), tags: [['d', tag + ':f:' + W.h + ':' + i]], content: JSON.stringify(c) }, sk); const s = JSON.stringify(['EVENT', ev]); for (const w of socks) if (w.ok) { w.send(s); sent++ } }
+if (qs.has('whole')) (async () => {
+  const r = await fetch('https://raw.githubusercontent.com/Maxxmeghalayaphilharmonicsociety/pianomidi-releases/library/Bach/Keyboard/The%20Well-Tempered%20Clavier%20-%20Book%20I/' + encodeURIComponent('BWV 848 - Prelude and Fugue No. 3 in C-sharp major - Fugue.mid'));
+  const b = new Uint8Array(await r.arrayBuffer());
+  W.h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join('');
+  W.b = b.length; W.n = Math.ceil(b.length / 8192);
+  await new Promise(r => setTimeout(r, 3000));
+  for (let i = 0; i < W.n; i++) {   // one piece every 1.5 s, like the box
+    const part = b.slice(i * 8192, (i + 1) * 8192); let bin = ''; for (const x of part) bin += String.fromCharCode(x);
+    sendPart(i, { k: 'fl', h: W.h, i, n: W.n, b: W.b, d: btoa(bin) });
+    await new Promise(r => setTimeout(r, 1500));
+  }
+  W.done = true; send(20078, state(true), false);
+})();
 setInterval(() => send(20078, state(true), false), 5000);   // the box's heartbeat
 // keys mode: a C major scale up and down, one note every 300 ms, held 250 ms, sent in 250 ms batches
 // like readKeys()/sendBatch() in live_room.cpp. The listener's lit keys show when each note sounds there.
