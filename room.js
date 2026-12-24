@@ -41,7 +41,7 @@ const R = {
   state: null, lastTs: 0, so: { s: [], off: null }, follow: false, loading: '', share: true, jam: false,
   roster: new Map(), muted: new Set(), hearts: new Map(),
   midiIn: null, inId: '', buf: [], ft: null, clk: {}, held: new Map(), sus: {}, lit: new Map(), keyAt: 0, hostKeysAt: 0,
-  trail: [], lag: {}, seenB: {}, got: {},   // live keys for the full-screen piano roll; extra wait per player whose notes came late
+  trail: [], lag: {}, seenB: {}, got: {}, files: new Map(), fparts: {}, wholeKey: '',   // live keys for the full-screen piano roll; extra wait per player whose notes came late
   timers: [], sendT: null, msg: '', raf: 0,
 };
 R.pk = getPublicKey(R.sk);
@@ -98,6 +98,7 @@ function gotEvent(ev) {
   if (!verifyEvent(ev)) return;
   let m; try { m = JSON.parse(ev.content) } catch (e) { return }
   if (!m || typeof m !== 'object') return;
+  if (ev.kind === K_STATE && m.k === 'fl') { if (R.mode === 'guest' && ev.pubkey.startsWith(R.code)) onWholePart(m); return }
   if (ev.kind === K_STATE) { if (R.mode === 'guest' && ev.pubkey.startsWith(R.code)) onState(ev.pubkey, m, true, at); return }
   if (ev.kind !== K_LIVE || ev.pubkey === R.pk) return;
   const from = ev.pubkey;
@@ -306,6 +307,10 @@ async function apply() {
   const P = A.P, d = R.state;
   // Live from the host's keyboard and no piece playing: put away any piece from before, so the player and the
   // piano roll show the keys being played (a paused piece's roll hid them).
+  // A picked file the box has sent whole (2.3.61): play our own copy at the box's place, like a library piece.
+  const fl = d && d.bx && d.bx.fl && /^[0-9a-f]{16}$/.test(d.bx.fl.h) ? d.bx.fl : null;
+  if (fresh() && fl && R.files.has(fl.h)) return applyWhole(d, fl);
+  if (fl) wantWhole(fl);   // its notes still stream until every piece of the file is here
   const live = d && d.kb && !d.pl;
   if (!fresh() || !d.tr || live) { if (P.playing) A.pause(); if (live && P.song && R.follow) { A.stop(); P.song = null; A.markNow(); A.nowShow && A.nowShow() } return }
   const tk = trackOf(d);
@@ -316,11 +321,16 @@ async function apply() {
   const cur = P.queue[P.qi], key = tk.ai + ':' + tk.k;
   if (!(cur && cur.a === tk.ai && cur.k === tk.k && P.song)) {
     if (R.loading === key) return;
-    R.loading = key; P.queue = [{ a: tk.ai, k: tk.k, t: tk.t }];
+    R.loading = key; R.wholeKey = ''; P.queue = [{ a: tk.ai, k: tk.k, t: tk.t }];
     try { await A.playItem(0, () => Math.max(0, expected())) } finally { R.loading = '' }
     if (R.follow && R.state && !R.state.pl && P.playing) A.pause();
     return;
   }
+  return follow(d);
+}
+// Keep the piece that plays here at the host's place: pause and seek with them, ease small drifts back.
+async function follow(d) {
+  const P = A.P;
   if (!d.pl) { if (P.playing) A.pause(); P.pos = d.pos; A.showTime(d.pos); return }
   const want = expected();
   if (want > P.song.dur + .5) return;
@@ -329,6 +339,44 @@ async function apply() {
   const F = (R.dbg ||= {}); F.diff = Math.round(diff * 1000); F.so = Math.round(offset());
   if (Math.abs(diff) > RESYNC) { F.restart = (F.restart || 0) + 1; A.startAt(want) }
   else if (Math.abs(diff) > .02) F.nudge = (F.nudge || 0) + 1, A.nudge(Math.max(-.05, Math.min(.05, diff / 4)));   // ease back into step
+}
+async function applyWhole(d, fl) {
+  const P = A.P, key = 'fl:' + fl.h;
+  if (R.wholeKey !== key || !P.song) {
+    if (R.loading === key) return;
+    R.loading = key; stopLive();
+    let ok = false;
+    try { ok = await A.playBytes(R.files.get(fl.h), () => Math.max(0, expected())) } finally { R.loading = '' }
+    if (ok === false) { R.files.delete(fl.h); (R.fbad ||= new Set()).add(fl.h); return }   // not a file we can play: don't try it again
+    R.wholeKey = key; A.markNow && A.markNow();
+    if (R.follow && R.state && !R.state.pl && P.playing) A.pause();
+    return;
+  }
+  return follow(d);
+}
+// Ask the relays for every piece of a file the box sent whole. They keep the pieces, so this also works for
+// a listener who tunes in after the file went out.
+function wantWhole(fl) {
+  if (R.files.has(fl.h) || (R.fbad && R.fbad.has(fl.h)) || (R.fparts[fl.h] && R.fparts[fl.h].asked)) return;
+  const n = Math.max(1, Math.min(16, fl.n | 0)), F = (R.fparts[fl.h] ||= { n, b: fl.b | 0, parts: [] });
+  F.asked = true;
+  subscribe('fl', { kinds: [K_STATE], '#d': [...Array(n).keys()].map(i => tag() + ':f:' + fl.h + ':' + i) });
+}
+async function onWholePart(m) {
+  if (typeof m.h !== 'string' || !/^[0-9a-f]{16}$/.test(m.h) || typeof m.d !== 'string' || R.files.has(m.h)) return;
+  const n = m.n | 0, i = m.i | 0; if (n < 1 || n > 16 || i < 0 || i >= n) return;
+  const F = (R.fparts[m.h] ||= { n, b: m.b | 0, parts: [] });
+  if (F.parts[i]) return;
+  try { F.parts[i] = Uint8Array.from(atob(m.d), c => c.charCodeAt(0)) } catch (e) { return }
+  if (F.parts.filter(Boolean).length < F.n) return;
+  const all = new Uint8Array(F.parts.reduce((a, p) => a + p.length, 0)); let at = 0;
+  for (const p of F.parts) { all.set(p, at); at += p.length }
+  // the file must be exactly the one the box named, or it is dropped and its notes keep streaming
+  const hex = [...new Uint8Array(await crypto.subtle.digest('SHA-256', all))].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join('');
+  if (hex !== m.h || (F.b && all.length !== F.b)) { delete R.fparts[m.h]; return }
+  R.files.set(m.h, all.buffer); delete R.fparts[m.h];
+  if (R.files.size > 8) R.files.delete(R.files.keys().next().value);
+  if (R.follow && R.state) apply();
 }
 const TAP = 'Tap anywhere on the page to hear the room.';
 function watch() {
@@ -406,6 +454,8 @@ function onPlay(from, m, at, viaRtc) {
     const s = (R.seenB[from] ||= new Set()); if (s.has(m.i)) return; s.add(m.i); if (s.size > 300) s.delete(s.values().next().value);
   }
   const isHost = from === hostPk();
+  // the host's piece plays here from its whole file: notes still on their way for it are not wanted
+  if (isHost && R.wholeKey && R.state && R.state.bx && R.state.bx.fl && R.wholeKey === 'fl:' + R.state.bx.fl.h) return;
   if (!isHost && !(R.mode === 'host' ? R.jam : R.state && R.state.jam)) return;
   if (!Array.isArray(m.e) || m.e.length > 96 || typeof m.t !== 'number' || typeof m.f !== 'number') return;
   const pkey = viaRtc ? from + ':d' : from;
@@ -532,7 +582,8 @@ function roomInfo() {
   if (!host && !R.follow && A.P.song) return null;   // playing something of your own: the player shows that
   const title = host ? (R.roomName || `${R.name}'s room`) : (d && d.name) || (d && d.host ? `${d.host}'s room` : 'Live room');
   const bx = !host && d && d.on && fresh() && !d.tr && d.bx;
-  const cover = bx ? coverOf('b:' + (bx.fo || '') + (bx.st ? ':st' : ''), () => A.albumCover({ composer: String(bx.fo || '').split('/')[0] || 'Piano Player', album: String(bx.fo || '').split('/').pop() || 'Piano Player', genre: bx.st ? 'From the box' : 'Built-in', tracks: [] }))
+  const sent = bx && (bx.st || bx.fl);
+  const cover = bx ? coverOf('b:' + (bx.fo || '') + (sent ? ':st' : ''), () => A.albumCover({ composer: String(bx.fo || '').split('/')[0] || 'Piano Player', album: String(bx.fo || '').split('/').pop() || 'Piano Player', genre: sent ? 'From the box' : 'Built-in', tracks: [] }))
     : coverOf('r:' + title, () => A.albumCover({ composer: host ? R.name : (d && d.host) || 'Live room', album: title, genre: 'Live room', tracks: [] }));
   return { title: nowPlaying(), sub: `Live room · ${title}${bx && bx.fo ? ' · ' + bx.fo : ''}${bx && bx.cr ? ' · ' + bx.cr : ''}${!host && !R.follow ? ' · tap Join to listen' : ''}`, cover };
 }
@@ -595,8 +646,8 @@ function nowCard() {
   if (bx) {
     const fo = String(bx.fo || ''), composer = fo.split('/')[0] || 'Piano Player';
     // st: the box sends this piece's notes to the room as it plays them (a picked file, in Performance)
-    const cover = coverOf('b:' + fo + (bx.st ? ':st' : ''), () => A.albumCover({ composer, album: fo.split('/').pop() || fo, genre: bx.st ? 'From the box' : 'Built-in', tracks: [] }));
-    const how = bx.st ? 'The box sends its notes as it plays, so you hear it a few seconds after the room.' : 'From the box\'s built-in library, so it plays on the box only and the room can\'t follow it.';
+    const cover = coverOf('b:' + fo + (bx.st || bx.fl ? ':st' : ''), () => A.albumCover({ composer, album: fo.split('/').pop() || fo, genre: bx.st || bx.fl ? 'From the box' : 'Built-in', tracks: [] }));
+    const how = bx.fl && R.files.has(bx.fl.h) ? 'The box sent this file to the room, so it plays here in step with the box.' : bx.st || bx.fl ? 'The box sends its notes as it plays, so you hear it a few seconds after the room.' : 'From the box\'s built-in library, so it plays on the box only and the room can\'t follow it.';
     return `<span class="rcv" aria-hidden="true">${cover}</span><div><span class="meta">Now playing on the Piano Player box</span>${line}
      <span class="rsub">${esc(fo)}${bx.cr ? ' · ' + esc(bx.cr) : ''}</span><span class="rcr">${how}</span></div>`;
   }

@@ -530,6 +530,18 @@ async function playItem(qi, pos = 0) {
     say(''); startAt(typeof pos === 'function' ? pos() : pos); media(a, t);
   } catch (e) { if (id === P.loadId) say('Could not play this piece: ' + e.message) }
 }
+// A whole MIDI file a room host sent (a picked file on the Piano Player box, 2.3.61): played like a library
+// piece, with the room saying what it is.
+async function playBytes(buf, pos = 0) {
+  const id = ++P.loadId; P.queue = []; P.qi = -1; P.playing = false; clearTimeout(P.timer); silence(); setPP();
+  try {
+    if (!P.out.startsWith('midi:')) await audio();
+    const song = prepare(new Midi(buf)); if (id !== P.loadId) return;
+    P.song = song; $('#tDur').textContent = fmt(song.dur / P.speed); drawTracks();
+    if (!(await readySound()) || id !== P.loadId) return;
+    say(''); startAt(typeof pos === 'function' ? pos() : pos); nowShow(); return true;
+  } catch (e) { if (id === P.loadId) say('Could not play this piece: ' + (e && e.message || e)); return false }
+}
 function pause() { if (!P.playing) return; P.pos = songNow(); P.playing = false; clearTimeout(P.timer); silence(); setPP(); hooks.change('pause') }
 async function resume() {
   if (!P.song) { if (P.queue.length) playItem(Math.max(0, P.qi)); return }
@@ -699,7 +711,7 @@ addEventListener('hashchange', () => { if (I) route() });
   const n = I.albums.reduce((s, a) => s + a.tracks.length, 0);
   $('#totals').textContent = `${n} MIDI pieces in ${I.albums.length} albums, ${I.composers.filter(c => I.albums.some(a => a.composer === c.name)).length} composers and collections`;
   drawTree(); route();
-  import('./room.js?v=19').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, pause, stop, startAt, nudge, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
+  import('./room.js?v=20').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, playBytes, pause, stop, startAt, nudge, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
   await loadCredits();
   if (location.hash.startsWith('#a/')) route();
 })();
