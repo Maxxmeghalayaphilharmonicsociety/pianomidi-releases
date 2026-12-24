@@ -35,7 +35,8 @@ export async function show(el, big) {
   const c = current(), v = views.get(el) || { el, big, key: '', on: [], sys: null, raf: 0 };
   views.set(el, v); v.big = big;
   if (!c) { v.key = ''; el.innerHTML = '<p class="meta" style="padding:12px">This piece has no sheet music.</p>'; return }
-  const w = Math.max(320, el.clientWidth - 8), scale = big ? (w > 900 ? 46 : 38) : (w > 900 ? 34 : 28);
+  const w = Math.max(320, Math.floor((el.clientWidth - 8) / 40) * 40),   // in steps, so a scroll bar coming and going doesn't redraw it
+    scale = big ? (w > 900 ? 46 : 38) : (w > 900 ? 34 : 28);
   const tr = A.key(), key = [c.u, w, scale, tr].join('|');
   if (v.key !== key) {
     v.key = key; v.on = []; v.sys = null;

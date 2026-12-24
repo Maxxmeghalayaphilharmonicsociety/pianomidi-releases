@@ -2,7 +2,7 @@
 // Everything is read live from the `library` branch of pianomidi-releases, the same data
 // the box reads, so a new album shows here as soon as it is pushed there.
 import { Midi } from 'https://cdn.jsdelivr.net/npm/@tonejs/midi@2.0.28/+esm';
-import * as Score from './score.js?v=1';
+import * as Score from './score.js?v=2';
 
 const REPO = 'Maxxmeghalayaphilharmonicsociety/pianomidi-releases';
 // ?lib=BRANCH reads the library from another branch, to try a library change before it goes in (test pages only).
