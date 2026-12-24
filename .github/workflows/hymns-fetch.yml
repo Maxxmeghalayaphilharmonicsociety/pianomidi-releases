@@ -1,0 +1,28 @@
+name: Fetch Christmas hymn MusicXML from Hymnary
+on:
+  push:
+    branches: [hymns-fetch]
+    paths: [.github/workflows/hymns-fetch.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          mkdir -p raw
+          for id in 99078 99066 99081 99054 100350 100470 99087 86780 97983 99090 97836 103171 99111 99084; do
+            curl -sSL -A "Mozilla/5.0 (pianomidi library; hymn import)" -o "raw/$id.bin" -w "$id %{http_code} %{content_type} %{size_download}\n" "https://hymnary.org/media/fetch/$id" >> raw/log.txt || echo "$id failed" >> raw/log.txt
+            sleep 2
+          done
+          file raw/*.bin >> raw/log.txt
+          cat raw/log.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add raw
+          git commit -m "Hymnary MusicXML downloads (raw)"
+          git push
