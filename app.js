@@ -2,9 +2,12 @@
 // Everything is read live from the `library` branch of pianomidi-releases, the same data
 // the box reads, so a new album shows here as soon as it is pushed there.
 import { Midi } from 'https://cdn.jsdelivr.net/npm/@tonejs/midi@2.0.28/+esm';
+import * as Score from './score.js?v=1';
 
 const REPO = 'Maxxmeghalayaphilharmonicsociety/pianomidi-releases';
-const BASE = `https://raw.githubusercontent.com/${REPO}/library/`;
+// ?lib=BRANCH reads the library from another branch, to try a library change before it goes in (test pages only).
+const LIB = (b => /^[\w.-]+$/.test(b || '') ? b : 'library')(new URLSearchParams(location.search).get('lib'));
+const BASE = `https://raw.githubusercontent.com/${REPO}/${LIB}/`;
 // Pieces whose licence is "Permission" (shared by their maker for the box) are listed on
 // this page but not offered to play or download here. Set to true only if that permission
 // also covers sharing them with the public.
@@ -208,7 +211,7 @@ function trackRow(a, i, t, k, withAlbum) {
   const playable = open(t), dir = I.base + a.path;
   return `<tr data-a="${i}" data-k="${k}"><td class="num">${k + 1}</td>
    <td class="t"><button data-play="${i}:${k}" ${playable ? '' : 'disabled title="Plays on the Piano Player box only"'}>${esc(t.t)}${withAlbum ? `<small>${esc(a.album)} · ${esc(comp(a.composer).full || a.composer)}</small>` : ''}</button></td>
-   <td class="time">${fmt((t.ms || 0) / 1000)}</td><td class="lic">${esc(LIC[t.lic] || t.lic)}</td>
+   <td class="time">${t.x && playable ? `<button class="sheetb" data-sheet="${i}:${k}" aria-label="Play ${esc(t.t)} with its sheet music" title="Play with the sheet music">𝄞</button>` : ''}${fmt((t.ms || 0) / 1000)}</td><td class="lic">${esc(LIC[t.lic] || t.lic)}</td>
    <td>${playable ? `<button class="add" data-q="${i}:${k}" aria-label="Add ${esc(t.t)} to the queue" title="Add to the queue">＋</button>` : ''}</td>
    <td>${playable ? `<a class="dl" href="${esc(url(dir + '/' + t.f))}" download="${esc(t.f)}" aria-label="Download ${esc(t.t)}" title="Download the MIDI file">⤓</a>` : ''}</td></tr>`;
 }
@@ -270,6 +273,25 @@ function nowShow() {
   $('#nowSub').textContent = a ? `${a.album} · ${comp(a.composer).full || a.composer}` : 'Choose a piece from the library';
   $('#nowOpen').innerHTML = a ? `<div class="cv" style="width:100%;height:100%">${coverImg(a)}</div>` : '';
   if ($('#np').open) npFill();
+  sheetButtons();
+}
+// Sheet music: a Score tab in the panel and a Sheet music button on the full screen, for pieces that have one.
+function sheetButtons() {
+  const on = !!Score.current();
+  document.querySelectorAll('[data-tab="score"]').forEach(b => { b.hidden = !on });
+  $('#npSheetB').hidden = !on;
+  if (!on) { if (tab === 'score') showTab('score'); if ($('#np').classList.contains('sheet')) npSheet(false) }
+  else { if (tab === 'score') Score.show($('#dScore')); if ($('#np').classList.contains('sheet')) Score.show($('#npScore'), true) }
+}
+function npSheet(want) {
+  const np = $('#np'), on = want ?? !np.classList.contains('sheet');
+  np.classList.toggle('sheet', on); $('#npSheetB').setAttribute('aria-pressed', String(on)); $('#npScore').hidden = !on;
+  if (on) Score.show($('#npScore'), true);
+}
+function seekTo(sec) {
+  if (!P.song || hooks.manual('seek')) return;
+  sec = Math.max(0, Math.min(P.song.dur, sec));
+  if (P.playing) startAt(sec); else { P.pos = sec; showTime(sec); hooks.change('seek') }
 }
 function npFill() {
   const it = P.queue[P.qi]; const a = it && I.albums[it.a], t = a && a.tracks[it.k];
@@ -289,8 +311,8 @@ let tab = '';
 function showTab(t) {
   tab = tab === t ? '' : t; $('#drawer').hidden = !tab;
   document.querySelectorAll('[data-tab]').forEach(b => { if (b.getAttribute('role') === 'tab') b.setAttribute('aria-selected', String(b.dataset.tab === tab)); else b.setAttribute('aria-pressed', String(b.dataset.tab === tab)) });
-  $('#dQueue').hidden = tab !== 'queue'; $('#dTracks').hidden = tab !== 'tracks'; $('#dRoll').hidden = tab !== 'roll';
-  if (tab === 'queue') drawQueue(); if (tab === 'tracks') drawTracks(); if (tab === 'roll') rollLoop();
+  $('#dQueue').hidden = tab !== 'queue'; $('#dTracks').hidden = tab !== 'tracks'; $('#dRoll').hidden = tab !== 'roll'; $('#dScore').hidden = tab !== 'score';
+  if (tab === 'queue') drawQueue(); if (tab === 'tracks') drawTracks(); if (tab === 'roll') rollLoop(); if (tab === 'score') Score.show($('#dScore'));
 }
 function drawQueue() {
   $('#qCount').textContent = P.queue.length;
@@ -637,6 +659,7 @@ document.addEventListener('click', e => {
   else if (d.playall) { hooks.manual(); playAlbum(+d.playall, 0) }
   else if (d.shuffle) { hooks.manual(); setShuffle(true); playAlbum(+d.shuffle, 0, true) }
   else if (d.play) { hooks.manual(); const [i, k] = d.play.split(':').map(Number); playAlbum(i, k) }
+  else if (d.sheet) { hooks.manual(); const [i, k] = d.sheet.split(':').map(Number); playAlbum(i, k); openNP(); npSheet(true) }
   else if (d.q) { const [i, k] = d.q.split(':').map(Number); enqueue([{ a: i, k, t: I.albums[i].tracks[k] }]) }
   else if (d.qall) { const i = +d.qall; enqueue(I.albums[i].tracks.map((t, k) => ({ a: i, k, t })).filter(x => open(x.t))) }
   else if (d.qi !== undefined) { hooks.manual(); playItem(+d.qi) }
@@ -655,6 +678,7 @@ function openNP(i) {
   const it = P.queue[P.qi];
   if (i !== undefined && (!it || it.a !== i)) { const a = I.albums[i]; $('#npCover').innerHTML = coverImg(a); $('#npTitle').textContent = a.album; $('#npSub').textContent = comp(a.composer).full || a.composer; $('#npInfo').hidden = true; $('#np').dataset.a = i }
   else { delete $('#np').dataset.a; npFill() }
+  if (i !== undefined && (!it || it.a !== i)) npSheet(false); sheetButtons();
   $('#npRoll').hidden = !(P.song || hooks.live());
   if (!$('#np').open) $('#np').showModal(); requestAnimationFrame(() => cvFix($('#np'))); npRollLoop();
 }
@@ -690,7 +714,9 @@ function setSpeed(v) { if (P.playing) { P.pos0 = songNow(); P.wall0 = P.out.star
 $('#speed').oninput = e => { if (hooks.manual('speed')) { $('#speed').value = Math.round(P.speed * 100); return } setSpeed(+e.target.value / 100); hooks.change('speed') };
 $('#speed').ondblclick = () => { if (!hooks.manual('speed')) { setSpeed(1); hooks.change('speed') } };
 $('#key').innerHTML = Array.from({ length: 13 }, (_, i) => i - 6).map(k => `<option value="${k}"${k ? '' : ' selected'}>${k > 0 ? '+' + k : k || 'Original key'}${k ? (Math.abs(k) === 1 ? ' semitone' : ' semitones') : ''}</option>`).join('');
-$('#key').onchange = e => { P.key = +e.target.value; if (P.playing) startAt(songNow()) };
+$('#key').onchange = e => { P.key = +e.target.value; if (P.playing) startAt(songNow()); Score.refresh() };
+$('#npSheetB').onclick = () => npSheet();
+let rsT = 0; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(Score.refresh, 300) });
 $('#vol').oninput = e => { P.vol = +e.target.value / 100; $('#volV').textContent = e.target.value + '%'; if (P.gain) P.gain.gain.value = P.vol };
 let seeking = false;
 $('#seek').addEventListener('pointerdown', () => { seeking = true });
@@ -705,6 +731,7 @@ addEventListener('hashchange', () => { if (I) route() });
 (async () => {
   try { const v = localStorage.getItem('ppOut'); if (v === 'gm' || v === 'piano') P.out = v } catch (e) { }
   fillOutputs(); setRepeat('off');
+  Score.init({ P, get I() { return I }, url, esc, songNow, seek: seekTo, key: () => KEY(), els: [$('#dScore'), $('#npScore')] });
   try {
     const r = await fetch(url('index.json'), { cache: 'no-cache' }); if (!r.ok) throw Error('HTTP ' + r.status);
     I = await r.json();

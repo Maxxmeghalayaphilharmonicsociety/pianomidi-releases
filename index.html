@@ -276,6 +276,18 @@ table.tracks{width:100%;border-collapse:collapse;margin-top:24px}
  .colophon span{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* sheet music (score.js, Verovio) */
+.score{overflow:auto;background:#fffdf7;color:#1d1410;border-radius:4px}
+.score .sheet svg{display:block;width:100%;height:auto}
+.score g.note.on,.score g.note.on *{fill:#b5485a;stroke:#b5485a;color:#b5485a}
+.score .sheetcredit{font-size:12px;color:#6b5a48;padding:4px 14px 12px;margin:0}
+#dScore{padding:0}
+#np.sheet #npCover{display:none}
+#npScore{position:absolute;inset:0;border:1px solid var(--cvGold)}
+#np.sheet #npStage{width:min(1100px,96vw);height:min(70vh,900px);aspect-ratio:auto;max-width:none}
+#np.sheet #npRoll{display:none}
+.sheetb{background:none;border:0;color:var(--gold);font-size:18px;cursor:pointer;padding:0 6px;vertical-align:middle}
+#npSheetB[aria-pressed=true]{background:var(--gold);color:#22090f}
 </style>
 </head>
 <body>
@@ -299,10 +311,11 @@ table.tracks{width:100%;border-collapse:collapse;margin-top:24px}
 </main>
 
 <section id="drawer" hidden aria-label="Queue, tracks and piano roll">
- <div class="dhead"><div role="tablist"><button role="tab" data-tab="queue">Queue</button><button role="tab" data-tab="tracks">Tracks</button><button role="tab" data-tab="roll">Piano roll</button></div><button id="dClose" class="icon" aria-label="Close the panel">&#10005;</button></div>
+ <div class="dhead"><div role="tablist"><button role="tab" data-tab="queue">Queue</button><button role="tab" data-tab="tracks">Tracks</button><button role="tab" data-tab="roll">Piano roll</button><button role="tab" data-tab="score" hidden>Sheet music</button></div><button id="dClose" class="icon" aria-label="Close the panel">&#10005;</button></div>
  <div id="dQueue" class="dpane" role="tabpanel"></div>
  <div id="dTracks" class="dpane" role="tabpanel"></div>
  <div id="dRoll" class="dpane" role="tabpanel"><canvas id="roll"></canvas><canvas id="keysC"></canvas></div>
+ <div id="dScore" class="dpane score" role="tabpanel" hidden></div>
 </section>
 
 <footer class="bar" id="bar">
@@ -317,7 +330,7 @@ table.tracks{width:100%;border-collapse:collapse;margin-top:24px}
    <button id="rep" class="icon small" aria-pressed="false" aria-label="Repeat: off" title="Repeat: off, all, one">&#8635;&#xFE0E;</button>
   </div>
   <div class="seek"><output id="tNow">0:00</output><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"><output id="tDur">0:00</output></div>
-  <div class="tabsbtn"><button data-tab="queue" class="chip" aria-pressed="false">Queue <span id="qCount">0</span></button><button data-tab="tracks" class="chip" aria-pressed="false">Tracks</button><button data-tab="roll" class="chip" aria-pressed="false">Piano roll</button><button id="moreBtn" class="chip" aria-pressed="false" hidden>Sound</button></div>
+  <div class="tabsbtn"><button data-tab="queue" class="chip" aria-pressed="false">Queue <span id="qCount">0</span></button><button data-tab="tracks" class="chip" aria-pressed="false">Tracks</button><button data-tab="roll" class="chip" aria-pressed="false">Piano roll</button><button data-tab="score" class="chip" aria-pressed="false" hidden>Sheet music</button><button id="moreBtn" class="chip" aria-pressed="false" hidden>Sound</button></div>
  </div>
  <div class="controls">
   <label>Sound <span class="row"><select id="out" aria-label="Where the music plays"></select></span></label>
@@ -333,15 +346,15 @@ table.tracks{width:100%;border-collapse:collapse;margin-top:24px}
 <dialog id="np" aria-labelledby="npTitle">
  <div id="npIn">
   <button id="npX" class="icon" aria-label="Close the full screen">&#10005;</button>
-  <div id="npStage"><button class="cv" id="npCover" aria-label="Show the album notes"></button><div id="npInfo" tabindex="0" hidden></div></div>
+  <div id="npStage"><button class="cv" id="npCover" aria-label="Show the album notes"></button><div id="npInfo" tabindex="0" hidden></div><div id="npScore" class="score" hidden aria-label="Sheet music"></div></div>
   <div id="npRoll" hidden><canvas id="npRollC" aria-label="Piano roll"></canvas><canvas id="npKeysC" aria-label="Keys sounding now"></canvas></div>
   <div id="npText"><h2 id="npTitle"></h2><p id="npSub"></p></div>
   <div id="npRoom" hidden></div>
-  <div id="npCtl"><button class="icon" id="npPrev" aria-label="Previous">&#9198;&#xFE0E;</button><button class="playbtn" id="npPP" aria-label="Play">&#9654;&#xFE0E;</button><button class="icon" id="npNext" aria-label="Next">&#9197;&#xFE0E;</button></div>
+  <div id="npCtl"><button class="icon" id="npPrev" aria-label="Previous">&#9198;&#xFE0E;</button><button class="playbtn" id="npPP" aria-label="Play">&#9654;&#xFE0E;</button><button class="icon" id="npNext" aria-label="Next">&#9197;&#xFE0E;</button><button class="chip" id="npSheetB" aria-pressed="false" hidden>Sheet music</button></div>
  </div>
 </dialog>
 <input id="sfFile" type="file" accept=".sf2" hidden>
 
-<script type="module" src="app.js?v=22"></script>
+<script type="module" src="app.js?v=23"></script>
 </body>
 </html>
