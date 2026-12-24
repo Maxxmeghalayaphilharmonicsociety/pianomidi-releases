@@ -1,0 +1,28 @@
+99078 403 text/html 1861
+99066 403 text/html 1861
+99081 403 text/html 1861
+99054 403 text/html 1861
+100350 403 text/html 1861
+100470 403 text/html 1861
+99087 403 text/html 1861
+86780 403 text/html 1861
+97983 403 text/html 1861
+99090 403 text/html 1861
+97836 403 text/html 1861
+103171 403 text/html 1861
+99111 403 text/html 1861
+99084 403 text/html 1861
+raw/100350.bin: HTML document, ASCII text
+raw/100470.bin: HTML document, ASCII text
+raw/103171.bin: HTML document, ASCII text
+raw/86780.bin:  HTML document, ASCII text
+raw/97836.bin:  HTML document, ASCII text
+raw/97983.bin:  HTML document, ASCII text
+raw/99054.bin:  HTML document, ASCII text
+raw/99066.bin:  HTML document, ASCII text
+raw/99078.bin:  HTML document, ASCII text
+raw/99081.bin:  HTML document, ASCII text
+raw/99084.bin:  HTML document, ASCII text
+raw/99087.bin:  HTML document, ASCII text
+raw/99090.bin:  HTML document, ASCII text
+raw/99111.bin:  HTML document, ASCII text
