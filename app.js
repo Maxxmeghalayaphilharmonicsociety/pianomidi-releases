@@ -109,6 +109,7 @@ async function loadCredits() {
       const c = credits[path] ||= { by: new Set(), mutopia: false };
       if (x[k('typeset by')]) c.by.add(x[k('typeset by')]);
       if ((x[k('source')] || '').includes('Mutopia')) c.mutopia = true;
+      if ((x[k('source')] || '').includes('hymnary.org')) c.hymnary = true;
     }
   } catch (e) { }
 }
@@ -118,6 +119,8 @@ function creditLine(a) {
   if (lic.length === 1 && lic[0] === 'Permission') return `Sequenced by ${c && c.by.size ? [...c.by].join(', ') : 'its maker'}, shared here with permission.`;
   const by = c && c.by.size ? `, typeset by ${[...c.by].join(', ')}` : '';
   const lics = lic.map(l => LICURL[l] ? `<a href="${LICURL[l]}" rel="noopener">${esc(LIC[l] || l)}</a>` : esc(LIC[l] || l)).join(', ');
+  if (a.score && c && c.hymnary) return `Scores from <a href="https://hymnary.org/" rel="noopener">Hymnary.org</a>, with sheet music. Licence: ${lics}.`;
+  if (a.score) return `Scores with sheet music. Licence: ${lics}. The notes below name the sources.`;
   return `Scores from the Mutopia Project${esc(by)}. Licence: ${lics}.${c ? '' : ' The notes below name the typesetters.'}`
 }
 
