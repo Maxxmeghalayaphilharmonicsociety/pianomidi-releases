@@ -26,6 +26,6 @@ Each file keeps the licence of the score it came from (see `manifest.csv` and ea
 | CC BY-SA 3.0 | 14 |
 | Public domain | 2 |
 | Shared with permission (Lory Werths) | 15 |
-| Shared with permission (Cello Favourites arrangements) | 3 |
+| Shared with permission (Cello Favourites arrangements) | 7 |
 
 For CC BY and CC BY-SA files, credit the typesetter named in the manifest and the Mutopia Project. CC BY-SA files must stay under the same licence when you share changes. The album covers and notes are CC BY-SA 4.0, by the Meghalaya Philharmonic Society. The composer portraits are reproductions of public-domain paintings and photographs.
