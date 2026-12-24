@@ -16,7 +16,7 @@ Pieces that young cellists and pianists meet early on, newly scored for cello wi
 
 ## About these MIDI files
 
-New arrangements, shared here by their arranger for the Piano Player and this library.
+New arrangements by Marc Nongmaithem, shared here for the Piano Player and this library.
 
 - **Minuets Anh. 114 and 116** play in **C major**, not the G major of the Notebook, in 3/4 at 120 beats a minute. The cello carries the tune, with tremolo and pizzicato strings, piano, bass and a light drum part; Anh. 114 adds a nylon-string guitar, and Anh. 116 opens with a four-bar introduction.
 - **Minuet Anh. 132** and **A Short Story** are for cello and piano. A Short Story plays in C major at 114 beats a minute.
@@ -30,5 +30,5 @@ The minuet is a dance in **three beats to the bar**, in two halves that each rep
 
 ## Sources and licences
 
-- All 7 files: arranged and shared by the Meghalaya Philharmonic Society. Licence: shared here with the arranger's permission (not an open licence).
+- All 7 files: arranged by Marc Nongmaithem. Licence: shared here with the arranger's permission (not an open licence).
 - The original works are in the public domain. Album cover and notes: CC BY-SA 4.0, by the Meghalaya Philharmonic Society. Portraits: Bach and Beethoven as elsewhere in this library; Bréval from a stipple engraving by Thérèse Éléonore Lingée after Jean-Michel Moreau, about 1790 (public domain).
