@@ -106,8 +106,12 @@ function gotEvent(ev) {
   else if (m.k === 'who') {
     const was = R.roster.get(from);
     // someone new, or someone who just started playing: say who we are now, so they needn't wait for our next hello
-    if ((!was || was.p !== (m.p === 1)) && Date.now() - (R.helloAt || 0) > 1500) { R.helloAt = Date.now(); setTimeout(announce, 300 + Math.random() * 700) }
-    R.roster.set(from, { n: String(m.n || 'Listener').slice(0, 32), c: /^#[0-9a-f]{6}$/i.test(m.c) ? m.c : COLORS[0], seen: at, p: m.p === 1 });
+    // In a big room only some of us answer a newcomer (players always do), or one join would bring a flood of hellos.
+    const answer = amPlayer() || m.p === 1 || Math.random() < 15 / Math.max(15, R.roster.size);
+    if ((!was || was.p !== (m.p === 1)) && answer && Date.now() - (R.helloAt || 0) > 1500) { R.helloAt = Date.now(); setTimeout(announce, 300 + Math.random() * 700) }
+    // i: seconds until their next hello (older pages send none and say hello every 10 s)
+    const gap = Math.min(300, Math.max(10, Number(m.i) || 10));
+    R.roster.set(from, { n: String(m.n || 'Listener').slice(0, 32), c: /^#[0-9a-f]{6}$/i.test(m.c) ? m.c : COLORS[0], seen: at, p: m.p === 1, life: Math.max(25000, gap * 2500) });
     rtcTick();
     render();
   } else if (m.k === 'bye') { R.roster.delete(from); render() }
@@ -115,7 +119,16 @@ function gotEvent(ev) {
   else if (m.k === 'play') onPlay(from, m, atM, false);
   else if (m.k === 'rtc') onRtc(from, m);
 }
-function announce() { if (R.mode) live({ k: 'who', n: R.name, c: R.color, p: amPlayer() ? 1 : 0 }) }
+// Hellos: everyone in the room hears everyone's hello, so the more people, the less often each of us says it.
+// About two hellos a second for the whole room at most (10 s each with up to 20 people, 100 s each with 200).
+// Players keep 10 s, since play-along needs to know quickly who is still there.
+const helloGap = () => amPlayer() ? 10 : Math.min(120, Math.max(10, Math.round((R.roster.size + 1) / 2)));
+// Each hello also sets the time of the next one, so a change (starting to play, say) restarts the count.
+function announce() {
+  clearTimeout(R.helloT); if (!R.mode) return;
+  R.helloGap = helloGap(); live({ k: 'who', n: R.name, c: R.color, p: amPlayer() ? 1 : 0, i: R.helloGap });
+  R.helloT = setTimeout(announce, R.helloGap * 1000 * (0.85 + Math.random() * 0.3));
+}
 
 /* ---------- playing along: direct links between players (WebRTC) ---------- */
 // When the host lets people play along, everyone who plays (a MIDI keyboard picked) links straight to the other
@@ -190,7 +203,7 @@ function rtcTick() {
 const direct = pk => { const p = RTC.peers.get(pk); return !!(p && p.open) };
 function expire() {
   const now = Date.now(); let ch = false;
-  for (const [pk, w] of R.roster) if (now - w.seen > 25000) { R.roster.delete(pk); ch = true }
+  for (const [pk, w] of R.roster) if (now - w.seen > (w.life || 25000)) { R.roster.delete(pk); ch = true }
   if (ch) render();
 }
 
@@ -218,7 +231,7 @@ async function startHost(fresh) {
   ls('ppRoomHosting', '1');   // a reload opens the room again (see init)
   openRelays();
   subscribe('live', { kinds: [K_LIVE], '#t': [tag()], since: Math.floor(Date.now() / 1000) - 5 });
-  R.timers.push(setInterval(heartbeat, 2000), setInterval(announce, 10000), setInterval(expire, 5000), setInterval(storeState, 20000));
+  R.timers.push(setInterval(heartbeat, 2000), setInterval(expire, 5000), setInterval(storeState, 20000)); R.helloT = setTimeout(announce, 10000);
   keepAwake(true);
   try { await A.audio() } catch (e) { }
   note('Opening your room…'); render(); dialog();
@@ -231,7 +244,7 @@ async function join(code) {
   R.mode = 'guest'; R.code = code;
   openRelays();
   subscribe('room', { kinds: [K_STATE], '#d': [tag()] }, { kinds: [K_LIVE], '#t': [tag()], since: Math.floor(Date.now() / 1000) - 5 });
-  R.timers.push(setInterval(watch, 2000), setInterval(announce, 10000), setInterval(expire, 5000));
+  R.timers.push(setInterval(watch, 2000), setInterval(expire, 5000)); R.helloT = setTimeout(announce, 10000);
   note('Joining the room…'); render();
   if (ls('ppRoomTuned') === code) resumeTuneIn();
   setTimeout(() => { if (R.mode === 'guest') { announce(); if (R.msg === 'Joining the room…') note(relaysUp() ? '' : 'The relays are slow to answer. The room keeps trying.'); render() } }, 1500);
@@ -258,7 +271,7 @@ async function resumeTuneIn() {
 }
 async function leave(quiet) {
   if (!quiet) { ls('ppRoomTuned', ''); ls('ppRoomHosting', '') }
-  for (const t of R.timers) clearInterval(t); R.timers = []; clearTimeout(R.sendT);
+  for (const t of R.timers) clearInterval(t); R.timers = []; clearTimeout(R.sendT); clearTimeout(R.helloT);
   if (R.mode && relaysUp()) {
     if (R.mode === 'host') send(K_STATE, { v: 1, on: false, ts: Date.now(), name: R.roomName, host: R.name }, [['d', tag()], ['t', LIST_TAG]]);
     live({ k: 'bye' });
