@@ -355,7 +355,9 @@ function drawRoll(cv, kc) {
   const full = lv && lv.trail.length;   // keys played live: the whole keyboard, so none falls outside a piece's range
   const lo = s && !full ? Math.max(21, Math.min(...s.notes.map(n => n.n)) - 2) : lv ? 21 : 48, hi = s && !full ? Math.min(108, Math.max(...s.notes.map(n => n.n)) + 2) : lv ? 108 : 84;
   const rows = hi - lo + 1, rh = H / rows, x = t => (t - cur + back) / (back + ahead) * W;
-  g.fillStyle = cs.getPropertyValue('--line'); for (let n = lo; n <= hi; n++) if (n % 12 === 0) g.fillRect(0, H - (n - lo + 1) * rh, W, 1);
+  // Nothing to show yet (waiting for a room's host, or nothing playing): an empty roll, with no guide lines or play line.
+  const empty = !s && !lv;
+  g.fillStyle = cs.getPropertyValue('--line'); if (!empty) for (let n = lo; n <= hi; n++) if (n % 12 === 0) g.fillRect(0, H - (n - lo + 1) * rh, W, 1);
   const on = new Set();
   if (s) for (const n of s.notes) {
     if (n.t > cur + ahead) break; if (n.t + n.d < cur - back) continue;
@@ -374,7 +376,7 @@ function drawRoll(cv, kc) {
     }
     for (const [n, c] of lv.lit) lit.set(n + KEY(), c);
   }
-  g.globalAlpha = 1; g.fillStyle = cs.getPropertyValue('--link'); g.fillRect(x(cur), 0, 2, H);
+  g.globalAlpha = 1; g.fillStyle = cs.getPropertyValue('--link'); if (!empty) g.fillRect(x(cur), 0, 2, H);
   // the keyboard: lit keys are sounding now
   const k = kc.getContext('2d'), KW = kc.clientWidth, KH = kc.clientHeight; k.setTransform(d, 0, 0, d, 0, 0); k.clearRect(0, 0, KW, KH);
   const white = []; for (let n = 21; n <= 108; n++) if (![1, 3, 6, 8, 10].includes(n % 12)) white.push(n);
