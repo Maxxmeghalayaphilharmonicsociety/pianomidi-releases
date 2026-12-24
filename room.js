@@ -345,7 +345,9 @@ async function applyWhole(d, fl) {
   if (R.wholeKey !== key || !P.song) {
     if (R.loading === key) return;
     R.loading = key; stopLive();
-    try { await A.playBytes(R.files.get(fl.h), () => Math.max(0, expected())) } finally { R.loading = '' }
+    let ok = false;
+    try { ok = await A.playBytes(R.files.get(fl.h), () => Math.max(0, expected())) } finally { R.loading = '' }
+    if (ok === false) { R.files.delete(fl.h); (R.fbad ||= new Set()).add(fl.h); return }   // not a file we can play: don't try it again
     R.wholeKey = key; A.markNow && A.markNow();
     if (R.follow && R.state && !R.state.pl && P.playing) A.pause();
     return;
@@ -355,7 +357,7 @@ async function applyWhole(d, fl) {
 // Ask the relays for every piece of a file the box sent whole. They keep the pieces, so this also works for
 // a listener who tunes in after the file went out.
 function wantWhole(fl) {
-  if (R.files.has(fl.h) || (R.fparts[fl.h] && R.fparts[fl.h].asked)) return;
+  if (R.files.has(fl.h) || (R.fbad && R.fbad.has(fl.h)) || (R.fparts[fl.h] && R.fparts[fl.h].asked)) return;
   const n = Math.max(1, Math.min(16, fl.n | 0)), F = (R.fparts[fl.h] ||= { n, b: fl.b | 0, parts: [] });
   F.asked = true;
   subscribe('fl', { kinds: [K_STATE], '#d': [...Array(n).keys()].map(i => tag() + ':f:' + fl.h + ':' + i) });

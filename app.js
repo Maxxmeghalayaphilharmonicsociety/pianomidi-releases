@@ -539,8 +539,8 @@ async function playBytes(buf, pos = 0) {
     const song = prepare(new Midi(buf)); if (id !== P.loadId) return;
     P.song = song; $('#tDur').textContent = fmt(song.dur / P.speed); drawTracks();
     if (!(await readySound()) || id !== P.loadId) return;
-    say(''); startAt(typeof pos === 'function' ? pos() : pos); nowShow();
-  } catch (e) { if (id === P.loadId) say('Could not play this piece: ' + e.message) }
+    say(''); startAt(typeof pos === 'function' ? pos() : pos); nowShow(); return true;
+  } catch (e) { if (id === P.loadId) say('Could not play this piece: ' + (e && e.message || e)); return false }
 }
 function pause() { if (!P.playing) return; P.pos = songNow(); P.playing = false; clearTimeout(P.timer); silence(); setPP(); hooks.change('pause') }
 async function resume() {
