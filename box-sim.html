@@ -34,7 +34,8 @@ function send(kind, c, keep) {
 const W = { done: false };
 function sendPart(i, c) { const ev = finalizeEvent({ kind: 30078, created_at: Math.floor(Date.now() / 1000), tags: [['d', tag + ':f:' + W.h + ':' + i]], content: JSON.stringify(c) }, sk); const s = JSON.stringify(['EVENT', ev]); for (const w of socks) if (w.ok) { w.send(s); sent++ } }
 if (qs.has('whole')) (async () => {
-  const r = await fetch('https://raw.githubusercontent.com/Maxxmeghalayaphilharmonicsociety/pianomidi-releases/library/Bach/Keyboard/The%20Well-Tempered%20Clavier%20-%20Book%20I/' + encodeURIComponent('BWV 848 - Prelude and Fugue No. 3 in C-sharp major - Fugue.mid'));
+  const r = await fetch('https://raw.githubusercontent.com/Maxxmeghalayaphilharmonicsociety/pianomidi-releases/library/library/Bach/Keyboard/The%20Well-Tempered%20Clavier%20-%20Book%20I/' + encodeURIComponent('BWV 848 - Prelude and Fugue No. 3 in C-sharp major - Fugue.mid'));
+  if (!r.ok) { document.getElementById('s').textContent += ' · could not fetch the test file'; return }
   const b = new Uint8Array(await r.arrayBuffer());
   W.h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join('');
   W.b = b.length; W.n = Math.ceil(b.length / 8192);
