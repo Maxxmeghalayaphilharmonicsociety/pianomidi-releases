@@ -325,12 +325,10 @@ function keySpan(n) {
 }
 function drawLiveRoll(cv, kc, g, cs, W, H, lv) {
   const span = 4, now = performance.now() / 1000, y = t => H - (now - t) / span * H, lit = new Map();
-  g.fillStyle = cs.getPropertyValue('--line');
-  for (let n = 24; n <= 108; n += 12) { const [l] = keySpan(n); g.fillRect(l * W, 0, 1, H) }   // a faint line at each C
   for (const b of lv.trail) {
-    const y0 = y(b.t1 == null ? now : b.t1); if (y0 < 0) continue;
-    const y1 = Math.min(H, y(b.t0)), [l, w] = keySpan(b.n + KEY());
-    g.globalAlpha = .9; g.fillStyle = b.c; g.fillRect(l * W + 1, y0, Math.max(2, w * W - 2), Math.max(2, y1 - y0));
+    const y1 = Math.min(H, y(b.t1 ?? Math.min(now, b.t0 + 12))); if (y1 < 0) continue;   // the bar's end, below its start; a key whose release got lost ends by itself
+    const y0 = Math.max(0, y(b.t0)), [l, w] = keySpan(b.n + KEY());
+    g.globalAlpha = .9; g.fillStyle = b.c; g.fillRect(l * W + 1, Math.min(y0, H - 2), Math.max(2, w * W - 2), Math.max(2, y1 - y0));
   }
   g.globalAlpha = 1;
   for (const [n, c] of lv.lit) lit.set(n + KEY(), c);
@@ -355,9 +353,8 @@ function drawRoll(cv, kc) {
   const full = lv && lv.trail.length;   // keys played live: the whole keyboard, so none falls outside a piece's range
   const lo = s && !full ? Math.max(21, Math.min(...s.notes.map(n => n.n)) - 2) : lv ? 21 : 48, hi = s && !full ? Math.min(108, Math.max(...s.notes.map(n => n.n)) + 2) : lv ? 108 : 84;
   const rows = hi - lo + 1, rh = H / rows, x = t => (t - cur + back) / (back + ahead) * W;
-  // Nothing to show yet (waiting for a room's host, or nothing playing): an empty roll, with no guide lines or play line.
+  // Nothing to show yet (waiting for a room's host, or nothing playing): an empty roll, with no play line.
   const empty = !s && !lv;
-  g.fillStyle = cs.getPropertyValue('--line'); if (!empty) for (let n = lo; n <= hi; n++) if (n % 12 === 0) g.fillRect(0, H - (n - lo + 1) * rh, W, 1);
   const on = new Set();
   if (s) for (const n of s.notes) {
     if (n.t > cur + ahead) break; if (n.t + n.d < cur - back) continue;
