@@ -666,7 +666,7 @@ function nowCard() {
   if (bx) {
     const fo = String(bx.fo || ''), composer = fo.split('/')[0] || 'Piano Player';
     // st: the box sends this piece's notes to the room as it plays them (a picked file, in Performance)
-    const cover = coverOf('b:' + fo + (bx.st || bx.fl ? ':st' : ''), () => boxCover(fo, bx.st || bx.fl));
+    const cover = coverOf('c:' + fo + (bx.st || bx.fl ? ':st' : ''), () => boxCover(fo, bx.st || bx.fl));
     const how = bx.fl && R.files.has(bx.fl.h) ? 'The box sent this file to the room, so it plays here in step with the box.' : bx.st || bx.fl ? 'The box sends its notes as it plays, so you hear it a few seconds after the room.' : 'From the box\'s built-in library, so it plays on the box only and the room can\'t follow it.';
     return `<span class="rcv" aria-hidden="true">${cover}</span><div><span class="meta">Now playing on the Piano Player box</span>${line}
      <span class="rsub">${esc(fo)}${bx.cr ? ' · ' + esc(bx.cr) : ''}</span><span class="rcr">${how}</span></div>`;

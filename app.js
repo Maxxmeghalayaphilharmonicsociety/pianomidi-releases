@@ -60,6 +60,9 @@ function coverSvg(m) {
   o.push(`<text x="240" y="447" text-anchor="middle" style="${S};fill:var(--mute);font-size:10.5px;letter-spacing:1.4px;opacity:.85">MEGHALAYA PHILHARMONIC SOCIETY</text></svg>`);
   return o.join('')
 }
+// A drawn cover used in several places needs ids of its own in each: with two the same, the browser takes the
+// first, and when that one is hidden the other loses its shading and the portrait its oval.
+const cvOwn = h => { const n = ++cvN; return String(h || '').replace(/(id="|url\(#)([gc])\d+/g, (m, a, b) => a + b + n) };
 function cvFix(root) {
   for (const t of (root || document).querySelectorAll('svg.cover text[data-w]')) {
     t.removeAttribute('textLength'); const w = +t.dataset.w;
@@ -265,7 +268,7 @@ function route() {
 function nowShow() {
   const it = P.queue[P.qi]; const a = it && I.albums[it.a], t = a && a.tracks[it.k];
   const ri = !t && hooks.info();   // tuned in to a room that plays its keyboard or a box piece
-  if (ri) { $('#nowTitle').textContent = ri.title; $('#nowSub').textContent = ri.sub; $('#nowOpen').innerHTML = `<div class="cv" style="width:100%;height:100%">${ri.cover}</div>`; if ($('#np').open) npFill(); return }
+  if (ri) { $('#nowTitle').textContent = ri.title; $('#nowSub').textContent = ri.sub; $('#nowOpen').innerHTML = `<div class="cv" style="width:100%;height:100%">${cvOwn(ri.cover)}</div>`; if ($('#np').open) npFill(); return }
   $('#nowTitle').textContent = t ? t.t : 'Nothing playing';
   $('#nowSub').textContent = a ? `${a.album} · ${comp(a.composer).full || a.composer}` : 'Choose a piece from the library';
   $('#nowOpen').innerHTML = a ? `<div class="cv" style="width:100%;height:100%">${coverImg(a)}</div>` : '';
@@ -274,7 +277,7 @@ function nowShow() {
 function npFill() {
   const it = P.queue[P.qi]; const a = it && I.albums[it.a], t = a && a.tracks[it.k];
   const ri = !t && hooks.info();
-  if (ri) { $('#npCover').innerHTML = ri.cover; $('#npTitle').textContent = ri.title; $('#npSub').textContent = ri.sub; $('#npInfo').hidden = true; requestAnimationFrame(() => cvFix($('#np'))); return }
+  if (ri) { $('#npCover').innerHTML = cvOwn(ri.cover); $('#npTitle').textContent = ri.title; $('#npSub').textContent = ri.sub; $('#npInfo').hidden = true; requestAnimationFrame(() => cvFix($('#np'))); return }
   $('#npCover').innerHTML = a ? coverImg(a) : ''; $('#npTitle').textContent = t ? t.t : 'Nothing playing';
   $('#npSub').textContent = a ? `${a.album} · ${comp(a.composer).full || a.composer}` : '';
   $('#npInfo').hidden = true; requestAnimationFrame(() => cvFix($('#np')));
@@ -710,7 +713,7 @@ addEventListener('hashchange', () => { if (I) route() });
   const n = I.albums.reduce((s, a) => s + a.tracks.length, 0);
   $('#totals').textContent = `${n} MIDI pieces in ${I.albums.length} albums, ${I.composers.filter(c => I.albums.some(a => a.composer === c.name)).length} composers and collections`;
   drawTree(); route();
-  import('./room.js?v=22').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, playBytes, pause, stop, startAt, nudge, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, coverSvg, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
+  import('./room.js?v=23').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, playBytes, pause, stop, startAt, nudge, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, coverSvg, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
   await loadCredits();
   if (location.hash.startsWith('#a/')) route();
 })();
