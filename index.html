@@ -198,7 +198,9 @@ table.tracks{width:100%;border-collapse:collapse;margin-top:24px}
 #npX{justify-self:end}
 #npStage{height:100%;aspect-ratio:1;max-width:92vw;position:relative}
 #npStage .cv{width:100%;height:100%;border-radius:6px;overflow:hidden;box-shadow:0 10px 40px rgb(0 0 0/.6);outline:1px solid var(--cvGold);border:0;padding:0;background:none;display:block}
-#npInfo{position:absolute;inset:0;overflow:auto;background:rgb(34 9 15);border-radius:6px;padding:18px 22px;border:1px solid var(--cvGold);--ink:#f3e8d2;--soft:#c2ab88;--line:#4b2b2f;--link:#e6c072;color:var(--ink);text-align:left}
+#npInfo{position:absolute;inset:0;overflow:auto;background:rgb(34 9 15);border-radius:6px;padding:52px 22px 18px;border:1px solid var(--cvGold);--ink:#f3e8d2;--soft:#c2ab88;--line:#4b2b2f;--link:#e6c072;color:var(--ink);text-align:left}
+#npNX{position:absolute;top:10px;right:18px;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--cvGold);background:rgb(58 20 28);color:#f3e8d2;font:inherit;font-size:14px;cursor:pointer;box-shadow:0 2px 10px rgb(0 0 0/.5)}
+#npInfo[hidden]+#npNX{display:none}
 #npInfo h2,#npInfo h3{font-size:18px;margin:14px 0 6px;color:var(--cvGold2)}
 #npInfo p{margin:6px 0}
 #npText{text-align:center}
@@ -333,7 +335,7 @@ table.tracks{width:100%;border-collapse:collapse;margin-top:24px}
 <dialog id="np" aria-labelledby="npTitle">
  <div id="npIn">
   <button id="npX" class="icon" aria-label="Close the full screen">&#10005;</button>
-  <div id="npStage"><button class="cv" id="npCover" aria-label="Show the album notes"></button><div id="npInfo" tabindex="0" hidden></div></div>
+  <div id="npStage"><button class="cv" id="npCover" aria-label="Show the album notes"></button><div id="npInfo" tabindex="0" hidden></div><button id="npNX">&#10005; Close notes</button></div>
   <div id="npRoll" hidden><canvas id="npRollC" aria-label="Piano roll"></canvas><canvas id="npKeysC" aria-label="Keys sounding now"></canvas></div>
   <div id="npText"><h2 id="npTitle"></h2><p id="npSub"></p></div>
   <div id="npRoom" hidden></div>
@@ -342,6 +344,6 @@ table.tracks{width:100%;border-collapse:collapse;margin-top:24px}
 </dialog>
 <input id="sfFile" type="file" accept=".sf2" hidden>
 
-<script type="module" src="app.js?v=27"></script>
+<script type="module" src="app.js?v=28"></script>
 </body>
 </html>

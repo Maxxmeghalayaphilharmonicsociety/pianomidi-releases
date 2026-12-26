@@ -326,7 +326,7 @@ async function apply() {
   if (fresh() && fl && R.files.has(fl.h)) return applyWhole(d, fl);
   if (fl) wantWhole(fl);   // its notes still stream until every piece of the file is here
   const live = d && d.kb && !d.pl;
-  if (!fresh() || !d.tr || live) { if (P.playing) A.pause(); if (live && P.song && R.follow) { A.stop(); P.song = null; A.markNow(); A.nowShow && A.nowShow() } return }
+  if (!fresh() || !d.tr || live) { if (P.playing) A.pause(); if ((live || (fresh() && !d.tr && d.bx)) && P.song && R.follow) { A.stop(); P.song = null; A.markNow(); A.nowShow && A.nowShow() } return }
   const tk = trackOf(d);
   // Only pieces that are in the library and may be shared publicly are ever played.
   if (!tk || !A.open(tk.t)) { if (P.playing) A.pause(); A.say('The host is playing a piece that only plays on the Piano Player box.'); return }
@@ -596,17 +596,38 @@ function boxCover(fo, sent) {
   if (m) return A.coverSvg({ ...m, img: m.lib ? A.url(m.lib) : m.img || '' });
   return A.albumCover({ composer: at[0] || 'Piano Player', album: at.at(-1) || 'Piano Player', genre: sent ? 'From the box' : 'Built-in', tracks: [] });
 }
+// Cover, title and notes always come from the piece the room plays now, never from a piece left in the player.
+// fo: the box's own album, sent with a built-in piece that is also online, so one box album keeps one cover.
+let lastInfo = null;   // the box says "nothing playing" for about a second between two pieces: keep the album in view
 function roomInfo() {
+  const i = roomNow(), d = R.state;
+  if (R.mode !== 'guest' || !d || !d.on) { lastInfo = null; return i }
+  if (!d.tr && !d.bx && !d.kb && lastInfo && lastInfo.code === R.code && Date.now() - lastInfo.at < 4000) return lastInfo.i;
+  if (d.tr || d.bx) lastInfo = { i, at: Date.now(), code: R.code };
+  return i;
+}
+function roomNow() {
   if (!R.mode) return null;
-  const host = R.mode === 'host', d = R.state;
-  if (!host && !R.follow && A.P.song) return null;   // playing something of your own: the player shows that
-  const title = host ? (R.roomName || `${R.name}'s room`) : (d && d.name) || (d && d.host ? `${d.host}'s room` : 'Live room');
-  const bx = !host && d && d.on && fresh() && !d.tr && d.bx;
-  const sent = bx && (bx.st || bx.fl);
-  const cover = bx ? coverOf('b:' + (bx.fo || '') + (sent ? ':st' : ''), () => boxCover(bx.fo, sent))
-    : coverOf('r:' + title, () => A.albumCover({ composer: host ? R.name : (d && d.host) || 'Live room', album: title, genre: 'Live room', tracks: [] }));
-  const at = bx ? String(bx.fo || '').split('/').at(-1) : '';
-  return { notes: Object.hasOwn(BOX_COVERS, at) ? at : '', title: nowPlaying(), sub: `Live room · ${title}${bx && bx.fo ? ' · ' + bx.fo : ''}${bx && bx.cr ? ' · ' + bx.cr : ''}${!host && !R.follow ? ' · tap Join to listen' : ''}`, cover };
+  const host = R.mode === 'host', d = R.state, P = A.P, it = P.queue[P.qi];
+  if (host ? it : !R.follow && (it || P.song)) return null;   // playing something of your own: the player shows that
+  const on = !host && d && d.on && fresh();
+  if (!host && it && !on) return null;                        // the host is away: the piece stays in view, paused
+  const room = host ? (R.roomName || `${R.name}'s room`) : (d && d.name) || (d && d.host ? `${d.host}'s room` : 'Live room');
+  const tail = !host && !R.follow ? ' · tap Join to listen' : '', title = nowPlaying();
+  const live = on && d.kb && !d.pl, tr = on && !live && d.tr && typeof d.tr.p === 'string' ? d.tr : null, bx = on && !d.tr && d.bx;
+  const own = s => { const at = String(s || '').split('/').at(-1); return Object.hasOwn(BOX_COVERS, at) ? at : '' };
+  if (tr && !own(tr.fo)) {
+    const tk = trackOf(d); if (tk && it && it.a === tk.ai && it.k === tk.k) return null;   // the player has it already
+    const a = A.I.albums.find(x => x.path === tr.p), at = tr.p.split('/');
+    if (a) return { album: a, of: 'a:' + a.path, title, sub: `${a.album} · ${A.comp(a.composer).full || a.composer}${tail}`, cover: coverOf('a:' + a.path, () => A.coverImg(a)) };
+    return { of: 'p:' + tr.p, none: 'This album is no longer in the online library.', title, sub: `${at.at(-1)} · ${at[0]}${tail}`, cover: coverOf('p:' + tr.p, () => A.albumCover({ composer: at[0], album: at.at(-1), genre: at[1] || '', tracks: [] })) };
+  }
+  const fo = tr ? tr.fo : bx ? bx.fo : '', sub = `Live room · ${room}${fo ? ' · ' + fo : ''}${bx && bx.cr ? ' · ' + bx.cr : ''}${tail}`;
+  if (tr || bx) {
+    const sent = !tr && (bx.st || bx.fl), folder = own(fo);
+    return { folder, of: 'b:' + (fo || ''), none: folder ? '' : 'This piece comes from the host\'s own files, so it has no album notes.', title, sub, cover: coverOf('b:' + (fo || '') + (sent ? ':st' : ''), () => boxCover(fo, sent)) };
+  }
+  return { of: 'r:' + room, none: 'No album is playing in the room right now, so there are no notes to show.', title, sub, cover: coverOf('r:' + room, () => A.albumCover({ composer: host ? R.name : (d && d.host) || 'Live room', album: room, genre: 'Live room', tracks: [] })) };
 }
 function drawKeys() {
   R.raf = 0; const cv = $('#kb'); if (!cv || cv.hidden) return;
@@ -706,7 +727,7 @@ function render() {
   const bar = $('#roomBar'); if (!bar) return;
   pill();
   // the player at the bottom shows the room's keyboard or box piece while you are in (when no library piece plays)
-  const ri = roomInfo(), ik = ri ? ri.title + '|' + ri.sub : '';
+  const ri = roomInfo(), ik = ri ? ri.title + '|' + ri.sub + '|' + ri.of : '';
   if (ik !== infoKey) { infoKey = ik; if (A.nowShow) A.nowShow() }
   // tuned in, the player at the bottom and the full screen carry the room; the bar is for joining and hosting
   bar.hidden = R.mode !== 'host';
