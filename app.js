@@ -34,7 +34,7 @@ function cvLines(t, px, max) {
   for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), m = Math.max(cvW(a, px), cvW(b, px)); if (!best || m < best.m) best = { a, b, m } }
   return best ? [best.a, best.b] : [t]
 }
-function coverSvg(m, seal){const n=++cvN,id=s=>s+n,S='font-family:var(--cvSerif)';seal=seal||'seal.png';
+function coverSvg(m, seal){const n=++cvN,id=s=>s+n,S='font-family:var(--cvSerif)';seal=seal||'seal.png?v=2';
  const top=(m.full||'').toUpperCase()+(m.years?'  ·  '+m.years:'');
  let tp=cvFit(m.title||'',42,404,34),lines=[m.title||''];if(tp<=34){tp=cvFit(m.title||'',34,404,24);lines=cvLines(m.title||'',tp,404);if(lines.length>1)tp=Math.min(34,...lines.map(l=>cvFit(l,34,404,22)))}
  const two=lines.length>1,oy=two?186:196,ty=two?[308,344]:[326],ry=two?358:340;
@@ -47,7 +47,7 @@ function coverSvg(m, seal){const n=++cvN,id=s=>s+n,S='font-family:var(--cvSerif)
  `<g class="cvg"><rect width="480" height="480" fill="url(#${id('a')})"/><rect width="480" height="480" fill="url(#${id('b')})"/>`,
  `<rect x="16" y="16" width="448" height="448" rx="26" style="fill:var(--cvGlass);stroke:var(--gold);stroke-opacity:.55" stroke-width="1.2"/></g>`,
  `<g class="cvb" style="fill:none;stroke:var(--gold)"><rect x="14" y="14" width="452" height="452" stroke-width="2.4"/><rect x="21" y="21" width="438" height="438" stroke-width="1" style="stroke-opacity:.75"/></g>`,
- `<image href="${cvEsc(seal)}" x="218" y="26" width="44" height="44"/>`,
+ `<image href="${cvEsc(seal)}" x="215" y="22" width="50" height="54"/>`,
  `<text x="240" y="90" text-anchor="middle" data-w="420" style="${S};fill:var(--gold2);font-size:${cvFit(top,13,420,8.5,1.12)}px;letter-spacing:1px">${cvEsc(top)}</text>`,
  `<ellipse cx="240" cy="${oy}" rx="64" ry="77" style="fill:var(--cvBg);stroke:var(--gold)" stroke-width="2.4"/>`);
  if(m.img)o.push(`<image href="${cvEsc(m.img)}" x="180" y="${oy-73}" width="120" height="146" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id('c')})"/>`);

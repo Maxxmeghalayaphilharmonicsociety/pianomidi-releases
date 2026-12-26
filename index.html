@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Piano Player · Online library</title>
 <meta name="description" content="Free classical MIDI files for the Piano Player: browse every album, read the notes, and play the pieces in your browser, on a MIDI device or over RTP-MIDI.">
-<link rel="icon" href="seal.png">
+<link rel="icon" href="seal.png?v=2">
 <script>try{if(!localStorage.getItem("pp.console")){localStorage.setItem("pp.console",1);localStorage.setItem("pp.theme","dark")}document.documentElement.dataset.theme=localStorage.getItem("pp.theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <style>
 :root{--sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;--serif:var(--sans);
@@ -280,7 +280,7 @@ table.tracks{width:100%;border-collapse:collapse;margin-top:24px}
 <body>
 <header class="top">
  <button id="menu" class="icon" aria-label="Show the library tree" aria-expanded="false">&#9776;</button>
- <a href="#" id="homeLink" title="Home page"><img src="seal.png" alt="Home page" class="logo"></a>
+ <a href="#" id="homeLink" title="Home page"><img src="seal.png?v=2" alt="Home page" class="logo"></a>
  <div class="name"><h1><a href="#">Piano Player</a></h1><p id="totals">Online library</p></div>
  <label class="search"><span class="vh">Search the library</span><input id="q" type="search" placeholder="Search the library" autocomplete="off" spellcheck="false"></label>
  <button class="ghost" id="roomBtn" aria-haspopup="dialog">Live room</button>
@@ -340,6 +340,6 @@ table.tracks{width:100%;border-collapse:collapse;margin-top:24px}
 </dialog>
 <input id="sfFile" type="file" accept=".sf2" hidden>
 
-<script type="module" src="app.js?v=29"></script>
+<script type="module" src="app.js?v=30"></script>
 </body>
 </html>
