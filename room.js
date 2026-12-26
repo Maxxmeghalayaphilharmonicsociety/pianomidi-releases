@@ -10,6 +10,7 @@
 // so listeners only follow the host's own messages.
 import { generateSecretKey, getPublicKey, finalizeEvent, verifyEvent } from 'https://cdn.jsdelivr.net/npm/nostr-tools@2.26.1/lib/esm/pure.js/+esm';
 import * as nip44 from 'https://cdn.jsdelivr.net/npm/nostr-tools@2.26.1/lib/esm/nip44.js/+esm';
+import { BOX_COVERS } from './box-covers.js?v=1';
 
 const RELAYS = ['wss://nos.lol', 'wss://relay.damus.io', 'wss://relay.primal.net'];
 const K_STATE = 30078;      // the room's latest state, kept by the relays for late joiners
@@ -589,6 +590,12 @@ function liveKeys() {
 }
 // What the player at the bottom and the full screen show while you are in a room and no library piece plays:
 // the host's keyboard, or a piece from the box's own library.
+// A piece built into the box has the box's own cover; a file picked by the owner gets a plain one.
+function boxCover(fo, sent) {
+  const at = String(fo || '').split('/'), m = Object.hasOwn(BOX_COVERS, at.at(-1)) && BOX_COVERS[at.at(-1)];
+  if (m) return A.coverSvg({ ...m, img: m.lib ? A.url(m.lib) : m.img || '' });
+  return A.albumCover({ composer: at[0] || 'Piano Player', album: at.at(-1) || 'Piano Player', genre: sent ? 'From the box' : 'Built-in', tracks: [] });
+}
 function roomInfo() {
   if (!R.mode) return null;
   const host = R.mode === 'host', d = R.state;
@@ -596,7 +603,7 @@ function roomInfo() {
   const title = host ? (R.roomName || `${R.name}'s room`) : (d && d.name) || (d && d.host ? `${d.host}'s room` : 'Live room');
   const bx = !host && d && d.on && fresh() && !d.tr && d.bx;
   const sent = bx && (bx.st || bx.fl);
-  const cover = bx ? coverOf('b:' + (bx.fo || '') + (sent ? ':st' : ''), () => A.albumCover({ composer: String(bx.fo || '').split('/')[0] || 'Piano Player', album: String(bx.fo || '').split('/').pop() || 'Piano Player', genre: sent ? 'From the box' : 'Built-in', tracks: [] }))
+  const cover = bx ? coverOf('b:' + (bx.fo || '') + (sent ? ':st' : ''), () => boxCover(bx.fo, sent))
     : coverOf('r:' + title, () => A.albumCover({ composer: host ? R.name : (d && d.host) || 'Live room', album: title, genre: 'Live room', tracks: [] }));
   return { title: nowPlaying(), sub: `Live room · ${title}${bx && bx.fo ? ' · ' + bx.fo : ''}${bx && bx.cr ? ' · ' + bx.cr : ''}${!host && !R.follow ? ' · tap Join to listen' : ''}`, cover };
 }
@@ -659,7 +666,7 @@ function nowCard() {
   if (bx) {
     const fo = String(bx.fo || ''), composer = fo.split('/')[0] || 'Piano Player';
     // st: the box sends this piece's notes to the room as it plays them (a picked file, in Performance)
-    const cover = coverOf('b:' + fo + (bx.st || bx.fl ? ':st' : ''), () => A.albumCover({ composer, album: fo.split('/').pop() || fo, genre: bx.st || bx.fl ? 'From the box' : 'Built-in', tracks: [] }));
+    const cover = coverOf('b:' + fo + (bx.st || bx.fl ? ':st' : ''), () => boxCover(fo, bx.st || bx.fl));
     const how = bx.fl && R.files.has(bx.fl.h) ? 'The box sent this file to the room, so it plays here in step with the box.' : bx.st || bx.fl ? 'The box sends its notes as it plays, so you hear it a few seconds after the room.' : 'From the box\'s built-in library, so it plays on the box only and the room can\'t follow it.';
     return `<span class="rcv" aria-hidden="true">${cover}</span><div><span class="meta">Now playing on the Piano Player box</span>${line}
      <span class="rsub">${esc(fo)}${bx.cr ? ' · ' + esc(bx.cr) : ''}</span><span class="rcr">${how}</span></div>`;
