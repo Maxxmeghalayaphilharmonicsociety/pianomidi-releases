@@ -606,9 +606,12 @@ function roomInfo() {
   if (d.tr || d.bx) lastInfo = { i, at: Date.now(), code: R.code };
   return i;
 }
+// kept: after Tune out the room's piece stays in the player, and so does the cover it was shown with.
+let kept = null;
 function roomNow() {
-  if (!R.mode) return null;
   const host = R.mode === 'host', d = R.state, P = A.P, it = P.queue[P.qi];
+  if (kept && it === kept.it && !(R.mode && R.follow)) return kept.i;
+  if (!R.mode) return null;
   if (host ? it : !R.follow && (it || P.song)) return null;   // playing something of your own: the player shows that
   const on = !host && d && d.on && fresh();
   if (!host && it && !on) return null;                        // the host is away: the piece stays in view, paused
@@ -625,7 +628,9 @@ function roomNow() {
   const fo = tr ? tr.fo : bx ? bx.fo : '', sub = `Live room · ${room}${fo ? ' · ' + fo : ''}${bx && bx.cr ? ' · ' + bx.cr : ''}${tail}`;
   if (tr || bx) {
     const sent = !tr && (bx.st || bx.fl), folder = own(fo);
-    return { folder, of: 'b:' + (fo || ''), none: folder ? '' : 'This piece comes from the host\'s own files, so it has no album notes.', title, sub, cover: coverOf('b:' + (fo || '') + (sent ? ':st' : ''), () => boxCover(fo, sent)) };
+    const i = { folder, of: 'b:' + (fo || ''), none: folder ? '' : 'This piece comes from the host\'s own files, so it has no album notes.', title, sub, cover: coverOf('b:' + (fo || '') + (sent ? ':st' : ''), () => boxCover(fo, sent)) };
+    const tk = tr && trackOf(d); if (R.follow && tk && it && it.a === tk.ai && it.k === tk.k) kept = { it, i: { ...i, title: tk.t.t, sub: fo } };
+    return i;
   }
   return { of: 'r:' + room, none: 'No album is playing in the room right now, so there are no notes to show.', title, sub, cover: coverOf('r:' + room, () => A.albumCover({ composer: host ? R.name : (d && d.host) || 'Live room', album: room, genre: 'Live room', tracks: [] })) };
 }
@@ -638,8 +643,8 @@ function drawKeys() {
   const kw = w / whites.length, pos = {};
   whites.forEach((n, i) => pos[n] = i * kw);
   const col = n => { const c = R.lit.get(n); if (!c) return null; return c === R.pk ? R.color : (R.roster.get(c) || {}).c || COLORS[0] };
-  whites.forEach(n => { g.fillStyle = col(n) || '#f3e8d2'; g.fillRect(pos[n] + .5, 0, kw - 1, h) });
-  for (let n = 21; n <= 108; n++) if (BLACK.has(n % 12)) { g.fillStyle = col(n) || '#1a0d10'; g.fillRect(pos[n - 1] + kw * .65, 0, kw * .7, h * .62) }
+  whites.forEach(n => { g.fillStyle = col(n) || '#F3F1EA'; g.fillRect(pos[n] + .5, 0, kw - 1, h) });
+  for (let n = 21; n <= 108; n++) if (BLACK.has(n % 12)) { g.fillStyle = col(n) || '#14161D'; g.fillRect(pos[n - 1] + kw * .65, 0, kw * .7, h * .62) }
 }
 
 /* ---------- the room bar and the room window ---------- */
@@ -804,7 +809,6 @@ function dialog(show) {
   const inSel = `<select id="rIn" ${!host && !jam ? 'disabled' : ''}><option value="">Off</option>${ins.map(i => `<option value="${esc(i.id)}"${i.id === R.inId ? ' selected' : ''}>${esc(i.name || 'MIDI keyboard')}</option>`).join('')}<option value="scan">${acc ? (ins.length ? 'Look again for keyboards' : 'No keyboards found. Look again') : 'Find my MIDI keyboard…'}</option></select>`;
   let h;
   if (!R.mode) h = `<h2>Live room</h2>
-   <p>Play pieces from the library, or your own keyboard, and everyone with your room's link hears them in time with you, on this page's piano or on their own digital piano.</p>
    <label>Room name <input id="rTitle" maxlength="40" placeholder="${esc(R.name)}'s room" value="${esc(R.roomName)}"></label>
    <label>Your name <input id="rMe" maxlength="32" value="${esc(R.name)}"></label>
    <div class="row"><button class="b pri" data-room="start">Start my room</button></div>
@@ -812,24 +816,23 @@ function dialog(show) {
    <div class="row"><button class="b" data-room="browse">Look again</button></div>
    <label>Join a room <input id="rJoin" placeholder="Paste the room's link or code"></label>
    <div class="row"><button class="b" data-room="join">Join</button></div>
-   <p class="small">Rooms pass signed messages through free public Nostr relays (nos.lol, Damus and Primal). Only the piece, its position and keyboard notes go through them, never sound, and every open room is listed here, so anyone can listen. Listeners can only play along or send hearts when the host allows it. Pieces that may only play on the Piano Player box are never sent.</p>`;
+   <p class="small">Open rooms are public: anyone can listen. Only notes are sent, never sound, through public relays (nos.lol, Damus, Primal).</p>`;
   else if (host) h = `<h2>Your room is open</h2>
    <label>Link for listeners <span class="row"><input id="rLink" readonly value="${esc(link())}"><button class="b pri" data-room="copy">Copy</button>${navigator.share ? '<button class="b" data-room="share">Share</button>' : ''}</span></label>
    <label class="ck"><input type="checkbox" id="rShare" ${R.share ? 'checked' : ''}> Share what I play on this page</label>
    <label>Play live from my MIDI keyboard ${inSel}</label>
    <label class="ck"><input type="checkbox" id="rJam" ${R.jam ? 'checked' : ''}> Let listeners join in: play along on their keyboards and send hearts</label>
-   <p class="small">Anyone can find your room under Rooms open now and listen. They can only join in when this is on.</p>
+   <p class="small">Anyone can find your room and listen.</p>
    <label>Room name <input id="rTitle" maxlength="40" placeholder="${esc(R.name)}'s room" value="${esc(R.roomName)}"></label>
    <label>Your name <input id="rMe" maxlength="32" value="${esc(R.name)}"></label>
-   <p class="small">Listeners hear your keyboard about 1.5 seconds after you play, so the sound stays smooth for a performance. With joining in on, it is about a third of a second, and playing along works best taking turns.</p>
+   <p class="small">Listeners hear you about 1.5 seconds later, or a third of a second with joining in on.</p>
    <h3>In the room</h3><div class="rlist">${rosterHtml()}</div>
    <div class="row"><button class="b danger" data-room="close">Close the room</button><button class="b" data-room="newcode" title="Your next room gets a new link, and the old link stops working">New room link</button></div>`;
   else h = `<h2>${esc((d && d.name) || 'Live room')}</h2>
-   <p>Pick where the music plays under Sound at the bottom of the page: this page's piano, or your own digital piano through a USB or Bluetooth MIDI connection (Chrome or Edge on a computer, or Chrome on Android).</p>
    <label>Your name <input id="rMe" maxlength="32" value="${esc(R.name)}"></label>
    <label>Play along on my MIDI keyboard ${inSel}</label>
-   <p class="small">${window.ppInApp ? 'The Piano Player app keeps playing with the screen off. Leave it running (don\'t swipe it away) while you listen or play along.' : 'Keep this page open while you listen or play along. Phones pause pages that are hidden, so the Piano Player app is best on a phone: it keeps playing with the screen off.'}</p>
-   ${jam ? `<p class="small">Playing along links you directly to the other players${canRtc() ? '' : ' (not in this browser, so your notes go through the relays)'}, so your notes reach them in tens of milliseconds. They can see your internet address, as on any call.</p>` : '<p class="small">You can listen. The host has not opened the room for joining in, so playing along and hearts are off.</p>'}
+   <p class="small">${window.ppInApp ? 'Keeps playing with the screen off.' : 'Keep this page open. On a phone, the Piano Player app also plays with the screen off.'}</p>
+   ${jam ? `<p class="small">Playing along connects you directly to the other players${canRtc() ? '' : ' (not in this browser, so your notes go through the relays)'}. They can see your internet address, as on any call.</p>` : '<p class="small">Listening only. The host has not opened joining in.</p>'}
    <h3>In the room</h3><div class="rlist">${rosterHtml()}</div>
    <div class="row">${R.follow ? '<button class="b" data-room="out">Tune out</button>' : '<button class="b pri" data-room="in">▶ Join</button>'}<button class="b danger" data-room="leave">Leave the room</button></div>`;
   dl.innerHTML = `<form method="dialog" class="rd">${h}<div class="row end"><button class="b" value="done">Done</button></div><div class="small err" id="roomMsg2">${esc(R.msg)}</div></form>`;

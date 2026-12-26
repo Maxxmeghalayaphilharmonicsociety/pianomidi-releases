@@ -1,4 +1,4 @@
-// Online library page for the Meghalaya Philharmonic Society Piano Player.
+// Online library page for the Piano Player.
 // Everything is read live from the `library` branch of pianomidi-releases, the same data
 // the box reads, so a new album shows here as soon as it is pushed there.
 import { Midi } from 'https://cdn.jsdelivr.net/npm/@tonejs/midi@2.0.28/+esm';
@@ -34,35 +34,35 @@ function cvLines(t, px, max) {
   for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), m = Math.max(cvW(a, px), cvW(b, px)); if (!best || m < best.m) best = { a, b, m } }
   return best ? [best.a, best.b] : [t]
 }
-function coverSvg(m) {
-  const n = ++cvN, id = s => s + n, S = 'font-family:var(--cvSerif)', seal = 'seal.png';
-  const top = (m.full || '').toUpperCase() + (m.years ? '  ·  ' + m.years : '');
-  let tp = cvFit(m.title || '', 42, 404, 34), lines = [m.title || ''];
-  if (tp <= 34) { tp = cvFit(m.title || '', 34, 404, 24); lines = cvLines(m.title || '', tp, 404); if (lines.length > 1) tp = Math.min(34, ...lines.map(l => cvFit(l, 34, 404, 22))) }
-  const two = lines.length > 1, oy = two ? 186 : 196, ty = two ? [308, 344] : [326], ry = two ? 358 : 340;
-  const o = [];
-  o.push(`<svg class="cover" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${cvEsc(m.title)}">`,
-    `<defs><linearGradient id="${id('g')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--cvBg2)"/><stop offset="1" style="stop-color:var(--cvBg)"/></linearGradient>`,
-    `<clipPath id="${id('c')}"><ellipse cx="240" cy="${oy}" rx="60" ry="73"/></clipPath></defs>`,
-    `<rect width="480" height="480" fill="url(#${id('g')})"/>`,
-    `<g class="cvb" style="fill:none;stroke:var(--gold)"><rect x="14" y="14" width="452" height="452" stroke-width="2.4"/><rect x="21" y="21" width="438" height="438" stroke-width="1" style="stroke-opacity:.75"/></g>`,
-    `<image href="${cvEsc(seal)}" x="222" y="30" width="36" height="36"/>`,
-    `<text x="240" y="90" text-anchor="middle" data-w="420" style="${S};fill:var(--gold2);font-size:${cvFit(top, 13, 420, 8.5, 1.12)}px;letter-spacing:1px">${cvEsc(top)}</text>`,
-    `<ellipse cx="240" cy="${oy}" rx="64" ry="77" style="fill:var(--cvBg);stroke:var(--gold)" stroke-width="2.4"/>`);
-  if (m.img) o.push(`<image href="${cvEsc(m.img)}" x="180" y="${oy - 73}" width="120" height="146" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id('c')})"/>`);
-  else o.push(`<text x="240" y="${oy + 27}" text-anchor="middle" style="font-family:'DejaVu Sans','Segoe UI Symbol','Noto Sans Symbols 2','Apple Symbols',sans-serif;fill:var(--gold);font-size:76px">${CV_EM[m.em] || CV_EM.lyre}︎</text>`);
-  o.push(`<ellipse cx="240" cy="${oy}" rx="68.5" ry="81.5" style="fill:none;stroke:var(--gold);stroke-opacity:.5" stroke-width="1"/>`);
-  lines.forEach((l, i) => o.push(`<text x="240" y="${ty[i]}" text-anchor="middle" data-w="410" style="${S};fill:var(--ink);font-size:${tp}px;font-weight:700">${cvEsc(l)}</text>`));
-  o.push(`<line x1="190" y1="${ry}" x2="290" y2="${ry}" style="stroke:var(--gold)" stroke-width="1.2"/>`);
-  let y = ry + 26;
-  if (m.sub) { o.push(`<text x="240" y="${y}" text-anchor="middle" data-w="420" style="${S};fill:var(--mute);font-size:${cvFit(m.sub, 17, 416, 10)}px;font-style:italic">${cvEsc(m.sub)}</text>`); y += 26 }
-  if (m.cat) o.push(`<text x="240" y="${y}" text-anchor="middle" data-w="420" style="${S};fill:var(--mute);font-size:${cvFit(m.cat, 14, 416, 9)}px">${cvEsc(m.cat)}</text>`);
-  o.push(`<text x="240" y="447" text-anchor="middle" style="${S};fill:var(--mute);font-size:10.5px;letter-spacing:1.4px;opacity:.85">MEGHALAYA PHILHARMONIC SOCIETY</text></svg>`);
-  return o.join('')
+function coverSvg(m, seal){const n=++cvN,id=s=>s+n,S='font-family:var(--cvSerif)';seal=seal||'seal.png';
+ const top=(m.full||'').toUpperCase()+(m.years?'  ·  '+m.years:'');
+ let tp=cvFit(m.title||'',42,404,34),lines=[m.title||''];if(tp<=34){tp=cvFit(m.title||'',34,404,24);lines=cvLines(m.title||'',tp,404);if(lines.length>1)tp=Math.min(34,...lines.map(l=>cvFit(l,34,404,22)))}
+ const two=lines.length>1,oy=two?186:196,ty=two?[308,344]:[326],ry=two?358:340;
+ const o=[];o.push(`<svg class="cover" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${cvEsc(m.title)}">`,
+ `<defs><linearGradient id="${id('g')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--cvBg2)"/><stop offset="1" style="stop-color:var(--cvBg)"/></linearGradient>`,
+ `<radialGradient id="${id('a')}" cx=".15" cy="0" r=".9"><stop offset="0" style="stop-color:var(--gold);stop-opacity:.28"/><stop offset="1" style="stop-color:var(--gold);stop-opacity:0"/></radialGradient>`,
+ `<radialGradient id="${id('b')}" cx="1" cy=".75" r=".8"><stop offset="0" style="stop-color:#5a78c8;stop-opacity:.22"/><stop offset="1" style="stop-color:#5a78c8;stop-opacity:0"/></radialGradient>`,
+ `<clipPath id="${id('c')}"><ellipse cx="240" cy="${oy}" rx="60" ry="73"/></clipPath></defs>`,
+ `<rect width="480" height="480" fill="url(#${id('g')})"/>`,
+ `<g class="cvg"><rect width="480" height="480" fill="url(#${id('a')})"/><rect width="480" height="480" fill="url(#${id('b')})"/>`,
+ `<rect x="16" y="16" width="448" height="448" rx="26" style="fill:var(--cvGlass);stroke:var(--gold);stroke-opacity:.55" stroke-width="1.2"/></g>`,
+ `<g class="cvb" style="fill:none;stroke:var(--gold)"><rect x="14" y="14" width="452" height="452" stroke-width="2.4"/><rect x="21" y="21" width="438" height="438" stroke-width="1" style="stroke-opacity:.75"/></g>`,
+ `<image href="${cvEsc(seal)}" x="218" y="26" width="44" height="44"/>`,
+ `<text x="240" y="90" text-anchor="middle" data-w="420" style="${S};fill:var(--gold2);font-size:${cvFit(top,13,420,8.5,1.12)}px;letter-spacing:1px">${cvEsc(top)}</text>`,
+ `<ellipse cx="240" cy="${oy}" rx="64" ry="77" style="fill:var(--cvBg);stroke:var(--gold)" stroke-width="2.4"/>`);
+ if(m.img)o.push(`<image href="${cvEsc(m.img)}" x="180" y="${oy-73}" width="120" height="146" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id('c')})"/>`);
+ else o.push(`<text x="240" y="${oy+27}" text-anchor="middle" style="font-family:'DejaVu Sans','Segoe UI Symbol','Noto Sans Symbols 2','Apple Symbols',sans-serif;fill:var(--gold);font-size:76px">${CV_EM[m.em]||CV_EM.lyre}︎</text>`);
+ o.push(`<ellipse cx="240" cy="${oy}" rx="68.5" ry="81.5" style="fill:none;stroke:var(--gold);stroke-opacity:.5" stroke-width="1"/>`);
+ lines.forEach((l,i)=>o.push(`<text x="240" y="${ty[i]}" text-anchor="middle" data-w="410" style="${S};fill:var(--ink);font-size:${tp}px;font-weight:700">${cvEsc(l)}</text>`));
+ o.push(`<line x1="190" y1="${ry}" x2="290" y2="${ry}" style="stroke:var(--gold)" stroke-width="1.2"/>`);
+ let y=ry+26;if(m.sub){o.push(`<text x="240" y="${y}" text-anchor="middle" data-w="420" style="${S};fill:var(--mute);font-size:${cvFit(m.sub,17,416,10)}px;font-style:italic">${cvEsc(m.sub)}</text>`);y+=26}
+ if(m.cat)o.push(`<text x="240" y="${y}" text-anchor="middle" data-w="420" style="${S};fill:var(--mute);font-size:${cvFit(m.cat,14,416,9)}px">${cvEsc(m.cat)}</text>`);
+ o.push('</svg>');
+ return o.join('')
 }
 // A drawn cover used in several places needs ids of its own in each: with two the same, the browser takes the
 // first, and when that one is hidden the other loses its shading and the portrait its oval.
-const cvOwn = h => { const n = ++cvN; return String(h || '').replace(/(id="|url\(#)([gc])\d+/g, (m, a, b) => a + b + n) };
+const cvOwn = h => { const n = ++cvN; return String(h || '').replace(/(id="|url\(#)([gabc])\d+/g, (m, a, b) => a + b + n) };
 function cvFix(root) {
   for (const t of (root || document).querySelectorAll('svg.cover text[data-w]')) {
     t.removeAttribute('textLength'); const w = +t.dataset.w;
@@ -174,10 +174,9 @@ const closeTree = () => { $('#tree').classList.remove('open'); $('#menu').setAtt
 const tile = ([a, i]) => `<button data-a="${i}"><div class="cv">${coverImg(a)}</div><b>${esc(a.album)}</b><small>${esc(a.composer)} · ${pieces(a.tracks.length)}</small></button>`;
 
 function home() {
-  document.title = 'Online library · Meghalaya Philharmonic Society';
+  document.title = 'Piano Player · Online library';
   const n = I.albums.reduce((s, a) => s + a.tracks.length, 0);
-  const out = [`<div class="head"><h2>Online library</h2><p>${n} pieces in ${I.albums.length} albums</p></div>
-   <p class="intro">Classical MIDI files for the Meghalaya Philharmonic Society Piano Player, free to play and download. Play them here on General MIDI instruments or a grand piano, on your own SoundFont, or on a digital piano or MIDI device. The same library plays on the Piano Player box.</p>`];
+  const out = [`<div class="head"><h2>Online library</h2><p>${n} pieces in ${I.albums.length} albums</p></div>`];
   for (const [era, when] of ERAS) {
     const cs = I.composers.filter(c => c.era === era && I.albums.some(a => a.composer === c.name)); if (!cs.length) continue;
     out.push(`<section class="era"><h2>${esc(ERA_NAME[era] || era)}<small>${esc(when)}</small></h2>`);
@@ -348,8 +347,8 @@ function drawLiveRoll(cv, kc, g, cs, W, H, lv) {
   const d = devicePixelRatio || 1, k = kc.getContext('2d'), KW = kc.clientWidth, KH = kc.clientHeight; k.setTransform(d, 0, 0, d, 0, 0); k.clearRect(0, 0, KW, KH);
   const white = []; for (let n = 21; n <= 108; n++) if (![1, 3, 6, 8, 10].includes(n % 12)) white.push(n);
   const ww = KW / white.length;
-  white.forEach((n, i) => { k.fillStyle = lit.get(n) || '#fbf6ea'; k.fillRect(i * ww, 0, ww - 1, KH) });
-  white.forEach((n, i) => { const b = n + 1; if (b <= 108 && [1, 3, 6, 8, 10].includes(b % 12)) { k.fillStyle = lit.get(b) || '#241014'; k.fillRect(i * ww + ww * .65, 0, ww * .7, KH * .6) } });
+  white.forEach((n, i) => { k.fillStyle = lit.get(n) || '#F3F1EA'; k.fillRect(i * ww, 0, ww - 1, KH) });
+  white.forEach((n, i) => { const b = n + 1; if (b <= 108 && [1, 3, 6, 8, 10].includes(b % 12)) { k.fillStyle = lit.get(b) || '#14161D'; k.fillRect(i * ww + ww * .65, 0, ww * .7, KH * .6) } });
 }
 function drawRoll(cv, kc) {
   const d = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
@@ -391,8 +390,8 @@ function drawRoll(cv, kc) {
   const k = kc.getContext('2d'), KW = kc.clientWidth, KH = kc.clientHeight; k.setTransform(d, 0, 0, d, 0, 0); k.clearRect(0, 0, KW, KH);
   const white = []; for (let n = 21; n <= 108; n++) if (![1, 3, 6, 8, 10].includes(n % 12)) white.push(n);
   const ww = KW / white.length, gold = cs.getPropertyValue('--gold');
-  white.forEach((n, i) => { k.fillStyle = lit.get(n) || (on.has(n) ? gold : '#fbf6ea'); k.fillRect(i * ww, 0, ww - 1, KH) });
-  white.forEach((n, i) => { const b = n + 1; if (b <= 108 && [1, 3, 6, 8, 10].includes(b % 12)) { k.fillStyle = lit.get(b) || (on.has(b) ? gold : '#241014'); k.fillRect(i * ww + ww * .65, 0, ww * .7, KH * .6) } });
+  white.forEach((n, i) => { k.fillStyle = lit.get(n) || (on.has(n) ? gold : '#F3F1EA'); k.fillRect(i * ww, 0, ww - 1, KH) });
+  white.forEach((n, i) => { const b = n + 1; if (b <= 108 && [1, 3, 6, 8, 10].includes(b % 12)) { k.fillStyle = lit.get(b) || (on.has(b) ? gold : '#14161D'); k.fillRect(i * ww + ww * .65, 0, ww * .7, KH * .6) } });
 }
 
 /* ---------- player ---------- */
@@ -727,7 +726,7 @@ addEventListener('hashchange', () => { if (I) route() });
   const n = I.albums.reduce((s, a) => s + a.tracks.length, 0);
   $('#totals').textContent = `${n} MIDI pieces in ${I.albums.length} albums, ${I.composers.filter(c => I.albums.some(a => a.composer === c.name)).length} composers and collections`;
   drawTree(); route();
-  import('./room.js?v=25').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, playBytes, pause, stop, startAt, nudge, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, coverSvg, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
+  import('./room.js?v=26').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, playBytes, pause, stop, startAt, nudge, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, coverSvg, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
   await loadCredits();
   if (location.hash.startsWith('#a/')) route();
 })();

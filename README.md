@@ -1,6 +1,6 @@
 # Online library page
 
-Look and layout follow the owner's TobisLibrary player (midicurate repo): burgundy header with the society's logos, a library tree by period, composer and kind of music, album pages with notes, a player bar with queue, tracks (mute and solo) and piano roll, and a full-screen view. The logos in `assets/` were supplied by the owner; `assets/composers.json` holds short biographies written for the TobisLibrary player.
+Dark console look with gold accents and the JSB seal, as on the box and in the app; the layout follows the owner's TobisLibrary player: a library tree by period, composer and kind of music, album pages with notes, a player bar with queue, tracks (mute and solo) and piano roll, and a full-screen view. `assets/composers.json` holds short biographies written for the TobisLibrary player.
 
 The public web page for the Piano Player's online library. It is a static page (`index.html`, `app.js`, `seal.png`) that reads everything live from the `library` branch of this repository: `index.json`, `manifest.csv`, each album's `info.md` and the MIDI files. A new album pushed to `library` shows here at once; this branch never needs to change for that.
 
