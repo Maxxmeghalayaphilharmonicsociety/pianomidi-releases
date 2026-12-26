@@ -605,7 +605,8 @@ function roomInfo() {
   const sent = bx && (bx.st || bx.fl);
   const cover = bx ? coverOf('b:' + (bx.fo || '') + (sent ? ':st' : ''), () => boxCover(bx.fo, sent))
     : coverOf('r:' + title, () => A.albumCover({ composer: host ? R.name : (d && d.host) || 'Live room', album: title, genre: 'Live room', tracks: [] }));
-  return { title: nowPlaying(), sub: `Live room · ${title}${bx && bx.fo ? ' · ' + bx.fo : ''}${bx && bx.cr ? ' · ' + bx.cr : ''}${!host && !R.follow ? ' · tap Join to listen' : ''}`, cover };
+  const at = bx ? String(bx.fo || '').split('/').at(-1) : '';
+  return { notes: Object.hasOwn(BOX_COVERS, at) ? at : '', title: nowPlaying(), sub: `Live room · ${title}${bx && bx.fo ? ' · ' + bx.fo : ''}${bx && bx.cr ? ' · ' + bx.cr : ''}${!host && !R.follow ? ' · tap Join to listen' : ''}`, cover };
 }
 function drawKeys() {
   R.raf = 0; const cv = $('#kb'); if (!cv || cv.hidden) return;

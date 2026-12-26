@@ -277,16 +277,21 @@ function nowShow() {
 function npFill() {
   const it = P.queue[P.qi]; const a = it && I.albums[it.a], t = a && a.tracks[it.k];
   const ri = !t && hooks.info();
-  if (ri) { $('#npCover').innerHTML = cvOwn(ri.cover); $('#npTitle').textContent = ri.title; $('#npSub').textContent = ri.sub; $('#npInfo').hidden = true; requestAnimationFrame(() => cvFix($('#np'))); return }
+  if (ri) { $('#npCover').innerHTML = cvOwn(ri.cover); $('#npTitle').textContent = ri.title; $('#npSub').textContent = ri.sub; const box = $('#npInfo'); if (!ri.notes || box.dataset.of !== ri.notes) box.hidden = true; box.dataset.of = ri.notes || ''; requestAnimationFrame(() => cvFix($('#np'))); return }
   $('#npCover').innerHTML = a ? coverImg(a) : ''; $('#npTitle').textContent = t ? t.t : 'Nothing playing';
   $('#npSub').textContent = a ? `${a.album} · ${comp(a.composer).full || a.composer}` : '';
   $('#npInfo').hidden = true; requestAnimationFrame(() => cvFix($('#np')));
 }
+async function boxNotes(folder) {
+  const k = 'box:' + folder; if (NOTES.has(k)) return NOTES.get(k);
+  try { const r = await fetch('box-info/' + encodeURIComponent(folder) + '.md'), t = r.ok ? await r.text() : ''; if (t) NOTES.set(k, t); return t } catch (e) { return '' }
+}
 async function npNotes() {
   const box = $('#npInfo'); if (!box.hidden) { box.hidden = true; return }
-  const it = P.queue[P.qi], a = it && I.albums[it.a]; if (!a) return;
+  const it = P.queue[P.qi], a = it && I.albums[it.a], ri = !a && hooks.info(); if (!a && !ri) return;
   box.innerHTML = '<p>Loading the notes…</p>'; box.hidden = false; box.focus();
-  const t = await notesOf(a); box.innerHTML = t ? md(t) : '<p>This album has no notes.</p>';
+  // a piece built into the box: the box's own notes for that album
+  const t = a ? await notesOf(a) : ri.notes ? await boxNotes(ri.notes) : ''; box.innerHTML = t ? md(t) : '<p>This album has no notes.</p>';
 }
 let tab = '';
 function showTab(t) {
@@ -682,6 +687,8 @@ $('#moreBtn').onclick = () => $('#moreBtn').setAttribute('aria-pressed', String(
 $('#nowTitle').onclick = () => { const it = P.queue[P.qi]; if (it) go(albumHash(I.albums[it.a])) };
 $('#nowOpen').onclick = () => { if (P.queue[P.qi] || hooks.info()) openNP() };
 $('#npX').onclick = () => $('#np').close();
+// The notes lie over the cover: a click on them goes back to it, but not on a link or when words are being selected.
+$('#npInfo').onclick = e => { if (!e.target.closest('a') && !String(getSelection())) $('#npInfo').hidden = true };
 $('#npCover').onclick = async () => { const i = $('#np').dataset.a; if (i === undefined) return npNotes(); const box = $('#npInfo'); if (!box.hidden) { box.hidden = true; return } box.hidden = false; box.innerHTML = '<p>Loading the notes…</p>'; const t = await notesOf(I.albums[+i]); box.innerHTML = t ? md(t) : '<p>This album has no notes.</p>' };
 $('#out').onchange = e => setOutput(e.target.value);
 $('#sfFile').onchange = e => { const f = e.target.files[0]; if (f) loadSf2(f); e.target.value = '' };
@@ -713,7 +720,7 @@ addEventListener('hashchange', () => { if (I) route() });
   const n = I.albums.reduce((s, a) => s + a.tracks.length, 0);
   $('#totals').textContent = `${n} MIDI pieces in ${I.albums.length} albums, ${I.composers.filter(c => I.albums.some(a => a.composer === c.name)).length} composers and collections`;
   drawTree(); route();
-  import('./room.js?v=23').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, playBytes, pause, stop, startAt, nudge, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, coverSvg, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
+  import('./room.js?v=24').then(m => m.init({ P, I, hooks, open, comp, url, esc, say, playItem, playBytes, pause, stop, startAt, nudge, songNow, setSpeed, hostSound, audio, readySound, findMidi, markNow, showTime, GM, store, coverImg, albumCover, coverSvg, creditLine, showAlbum, nowShow, openNP })).catch(e => console.warn('Live room not available', e));
   await loadCredits();
   if (location.hash.startsWith('#a/')) route();
 })();
