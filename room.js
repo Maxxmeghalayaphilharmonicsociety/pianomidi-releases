@@ -11,6 +11,7 @@
 import { generateSecretKey, getPublicKey, finalizeEvent, verifyEvent } from 'https://cdn.jsdelivr.net/npm/nostr-tools@2.26.1/lib/esm/pure.js/+esm';
 import * as nip44 from 'https://cdn.jsdelivr.net/npm/nostr-tools@2.26.1/lib/esm/nip44.js/+esm';
 import { BOX_COVERS } from './box-covers.js?v=1';
+import { fromHex, sha256, verify } from './schnorr.js?v=1';
 
 const RELAYS = ['wss://nos.lol', 'wss://relay.damus.io', 'wss://relay.primal.net'];
 const K_STATE = 30078;      // the room's latest state, kept by the relays for late joiners
@@ -51,6 +52,36 @@ const tag = () => 'mps-pianoroom-' + R.code;
 const link = () => location.origin + location.pathname + '#room/' + R.code;
 const hostPk = () => R.mode === 'host' ? R.pk : R.hostPk;
 const esc = s => A.esc(s);
+
+/* ---------- a piano box needed to play ---------- */
+// Only a registered Piano Player box can host a room; everyone else listens. The lesson server holds the registered boxes'
+// public keys and whether live rooms ask for one; the owner registers boxes and switches that in the app. A box's room
+// says which box it is (bk) and carries that box's signature of the room's key (bs), firmware 2.3.68 or later. While the
+// owner hasn't switched it on, nothing is asked for and this page can host and play along as before.
+const REGISTRY = 'https://pianoroom-relay.pianoroom-relay.workers.dev/boxes';
+const BOX = { keys: new Set(), sure: new Set() };
+const boxOnly = () => BOX.keys.size > 0;
+async function loadBoxes() {
+  let o = null;
+  try {
+    o = await (await fetch(REGISTRY, { signal: AbortSignal.timeout(4000) })).json();
+    if (!Array.isArray(o.boxes)) throw new Error('no list');
+    localStorage.ppBoxes = JSON.stringify(o);
+  } catch (e) {        // out of reach: as it was last time
+    console.warn('registered boxes', e);
+    try { o = JSON.parse(localStorage.ppBoxes) } catch (_) { o = null }
+  }
+  BOX.keys = new Set(o && o.rooms ? o.boxes.filter(k => /^[0-9a-f]{64}$/.test(k)) : []);
+}
+// Whether the room with this key belongs to a registered box, as its state says.
+async function ofBox(pk, d) {
+  if (!boxOnly() || BOX.sure.has(pk)) return true;
+  if (!BOX.keys.has(d.bk) || !/^[0-9a-f]{128}$/.test(d.bs || '')) return false;
+  const ok = await verify(fromHex(d.bk), await sha256('pianobox-room:' + pk), fromHex(d.bs));
+  if (ok) BOX.sure.add(pk);
+  return ok;
+}
+const NO_BOX = 'This room isn\'t hosted by a registered Piano Player box, so it can\'t be played here.';
 
 /* ---------- relays: a small client for a few public Nostr relays ---------- */
 const NET = { socks: new Map(), subs: new Map(), seen: new Set() };
@@ -99,11 +130,11 @@ function gotEvent(ev) {
   if (!verifyEvent(ev)) return;
   let m; try { m = JSON.parse(ev.content) } catch (e) { return }
   if (!m || typeof m !== 'object') return;
-  if (ev.kind === K_STATE && m.k === 'fl') { if (R.mode === 'guest' && ev.pubkey.startsWith(R.code)) onWholePart(m); return }
-  if (ev.kind === K_STATE) { if (R.mode === 'guest' && ev.pubkey.startsWith(R.code)) onState(ev.pubkey, m, true, at); return }
+  if (ev.kind === K_STATE && m.k === 'fl') { if (R.mode === 'guest' && ev.pubkey.startsWith(R.code) && (!boxOnly() || BOX.sure.has(ev.pubkey))) onWholePart(m); return }
+  if (ev.kind === K_STATE) { if (R.mode === 'guest' && ev.pubkey.startsWith(R.code)) keptState(ev.pubkey, m, at); return }
   if (ev.kind !== K_LIVE || ev.pubkey === R.pk) return;
   const from = ev.pubkey;
-  if (m.k === 'st') { if (R.mode === 'guest' && from.startsWith(R.code)) onState(from, m, false, at) }
+  if (m.k === 'st') { if (R.mode === 'guest' && from.startsWith(R.code) && (!boxOnly() || BOX.sure.has(from))) onState(from, m, false, at) }
   else if (m.k === 'who') {
     const was = R.roster.get(from);
     // someone new, or someone who just started playing: say who we are now, so they needn't wait for our next hello
@@ -117,7 +148,7 @@ function gotEvent(ev) {
     render();
   } else if (m.k === 'bye') { R.roster.delete(from); render() }
   else if (m.k === 'heart') { if (typeof m.to === 'string' && (R.mode === 'host' ? R.jam : R.state && R.state.jam)) { R.hearts.set(m.to, (R.hearts.get(m.to) || 0) + 1); render(); floatHeart() } }
-  else if (m.k === 'play') onPlay(from, m, atM, false);
+  else if (m.k === 'play') { if (!boxOnly() || BOX.sure.has(from)) onPlay(from, m, atM, false) }
   else if (m.k === 'rtc') onRtc(from, m);
 }
 // Hellos: everyone in the room hears everyone's hello, so the more people, the less often each of us says it.
@@ -144,7 +175,7 @@ const rst = k => { RTC.st[k] = (RTC.st[k] || 0) + 1 };
 const DIRECT_BUF = 120;     // ms of buffer for notes that came over a direct link
 const jamOn = () => R.mode === 'host' ? R.jam : !!(R.state && R.state.jam);
 // A player: the host while people may play along (to hear them quickly), or anyone playing a MIDI keyboard then.
-const amPlayer = () => !!R.mode && jamOn() && (R.mode === 'host' || !!R.midiIn);
+const amPlayer = () => !boxOnly() && !!R.mode && jamOn() && (R.mode === 'host' || !!R.midiIn);
 const canRtc = () => typeof RTCPeerConnection !== 'undefined';
 function ckey(pk) { let k = RTC.keys.get(pk); if (!k) { k = nip44.v2.utils.getConversationKey(R.sk, pk); RTC.keys.set(pk, k) } return k }
 function sig(pk, o) { rst('sig'); try { live({ k: 'rtc', to: pk, x: nip44.v2.encrypt(JSON.stringify(o), ckey(pk)) }) } catch (e) { } }
@@ -225,6 +256,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 /* ---------- start, join, leave ---------- */
 async function startHost(fresh) {
+  if (boxOnly()) { ls('ppRoomHosting', ''); note('Only a Piano Player box can host a room.'); return }
   await leave(true);
   let sk = !fresh && ls('ppRoomSk');
   if (!sk || !/^[0-9a-f]{64}$/.test(sk)) { sk = hex(generateSecretKey()); ls('ppRoomSk', sk) }
@@ -287,6 +319,14 @@ async function leave(quiet) {
 }
 
 /* ---------- listener: follow the host ---------- */
+// The state the relays keep for late joiners; it alone says which box the room belongs to.
+async function keptState(from, d, at) {
+  const code = R.code;
+  if (!boxOnly() || BOX.sure.has(from)) return onState(from, d, true, at);
+  const ok = await ofBox(from, d);
+  if (R.mode !== 'guest' || R.code !== code) return;
+  if (ok) { if (R.msg === NO_BOX) note(''); onState(from, d, true, at) } else if (d.on) { note(NO_BOX); dialog() }
+}
 function onState(from, d, stored, at) {
   if (typeof d.ts !== 'number' || d.ts < R.lastTs) return;
   if (R.hostPk && from !== R.hostPk) return;          // one host per room
@@ -433,6 +473,7 @@ async function midiAccess() {
   return A.P.midi;
 }
 async function pickInput(id) {
+  if (boxOnly()) id = '';
   if (R.midiIn) R.midiIn.onmidimessage = null;
   R.midiIn = null; R.inId = '';
   if (!id) { if (R.mode === 'host') queueState(); announce(); rtcTick(); return }
@@ -470,6 +511,7 @@ function onPlay(from, m, at, viaRtc) {
   const isHost = from === hostPk();
   // the host's piece plays here from its whole file: notes still on their way for it are not wanted
   if (isHost && R.wholeKey && R.state && R.state.bx && R.state.bx.fl && R.wholeKey === 'fl:' + R.state.bx.fl.h) return;
+  if (!isHost && boxOnly()) return;
   if (!isHost && !(R.mode === 'host' ? R.jam : R.state && R.state.jam)) return;
   if (!Array.isArray(m.e) || m.e.length > 96 || typeof m.t !== 'number' || typeof m.f !== 'number') return;
   const pkey = viaRtc ? from + ':d' : from;
@@ -775,10 +817,13 @@ function browseRooms() {
       const ev = m[2];
       if (ev.kind !== K_STATE || ev.created_at < since || !verifyEvent(ev)) return;
       let d; try { d = JSON.parse(ev.content) } catch (x) { return }
-      const code = ev.pubkey.slice(0, CODE), old = LIST.rooms.get(code);
-      if (old && old.at >= ev.created_at) return;
-      LIST.rooms.set(code, { at: ev.created_at, d: d && typeof d === 'object' ? d : {} });
-      showList();
+      if (!d || typeof d !== 'object') return;
+      ofBox(ev.pubkey, d).then(ok => {
+        const code = ev.pubkey.slice(0, CODE), old = LIST.rooms.get(code);
+        if (!ok || (old && old.at >= ev.created_at)) return;
+        LIST.rooms.set(code, { at: ev.created_at, d });
+        showList();
+      });
     };
     ws.onerror = () => { clearTimeout(t); end() };
   }
@@ -809,10 +854,11 @@ function dialog(show) {
   const inSel = `<select id="rIn" ${!host && !jam ? 'disabled' : ''}><option value="">Off</option>${ins.map(i => `<option value="${esc(i.id)}"${i.id === R.inId ? ' selected' : ''}>${esc(i.name || 'MIDI keyboard')}</option>`).join('')}<option value="scan">${acc ? (ins.length ? 'Look again for keyboards' : 'No keyboards found. Look again') : 'Find my MIDI keyboard…'}</option></select>`;
   let h;
   if (!R.mode) h = `<h2>Live room</h2>
+   ${boxOnly() ? '<p>To go live you need a Piano Player box. Anyone can listen.</p>' : `
    <label>Room name <input id="rTitle" maxlength="40" placeholder="${esc(R.name)}'s room" value="${esc(R.roomName)}"></label>
    <label>Your name <input id="rMe" maxlength="32" value="${esc(R.name)}"></label>
    <div class="row"><button class="b pri" data-room="start">Start my room</button></div>
-   <hr><h3>Rooms open now</h3><div id="rList" class="rlist">${listHtml()}</div>
+   <hr>`}<h3>Rooms open now</h3><div id="rList" class="rlist">${listHtml()}</div>
    <div class="row"><button class="b" data-room="browse">Look again</button></div>
    <label>Join a room <input id="rJoin" placeholder="Paste the room's link or code"></label>
    <div class="row"><button class="b" data-room="join">Join</button></div>
@@ -830,9 +876,9 @@ function dialog(show) {
    <div class="row"><button class="b danger" data-room="close">Close the room</button><button class="b" data-room="newcode" title="Your next room gets a new link, and the old link stops working">New room link</button></div>`;
   else h = `<h2>${esc((d && d.name) || 'Live room')}</h2>
    <label>Your name <input id="rMe" maxlength="32" value="${esc(R.name)}"></label>
-   <label>Play along on my MIDI keyboard ${inSel}</label>
+   ${boxOnly() ? '' : `<label>Play along on my MIDI keyboard ${inSel}</label>`}
    <p class="small">${window.ppInApp ? 'Keeps playing with the screen off.' : 'Keep this page open. On a phone, the Piano Player app also plays with the screen off.'}</p>
-   ${jam ? `<p class="small">Playing along connects you directly to the other players${canRtc() ? '' : ' (not in this browser, so your notes go through the relays)'}. They can see your internet address, as on any call.</p>` : '<p class="small">Listening only. The host has not opened joining in.</p>'}
+   ${boxOnly() ? '' : jam ? `<p class="small">Playing along connects you directly to the other players${canRtc() ? '' : ' (not in this browser, so your notes go through the relays)'}. They can see your internet address, as on any call.</p>` : '<p class="small">Listening only. The host has not opened joining in.</p>'}
    <h3>In the room</h3><div class="rlist">${rosterHtml()}</div>
    <div class="row">${R.follow ? '<button class="b" data-room="out">Tune out</button>' : '<button class="b pri" data-room="in">▶ Join</button>'}<button class="b danger" data-room="leave">Leave the room</button></div>`;
   dl.innerHTML = `<form method="dialog" class="rd">${h}<div class="row end"><button class="b" value="done">Done</button></div><div class="small err" id="roomMsg2">${esc(R.msg)}</div></form>`;
@@ -891,8 +937,9 @@ function testHooks() {
 }
 
 /* ---------- start ---------- */
-export function init(api) {
+export async function init(api) {
   A = api;
+  await loadBoxes();
   A.hooks.change = () => { if (R.mode === 'host') { queueState(); render() } };
   A.hooks.ended = () => { };
   A.hooks.info = roomInfo;

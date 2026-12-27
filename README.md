@@ -21,4 +21,8 @@ Press **Live room** to open a room and share its link. Everyone who opens the li
 - While you host or are tuned in, the page keeps the screen awake (Screen Wake Lock), because phones slow down or pause pages once the screen turns off.
 - Late joiners start at the right place; listeners re-align if they drift more than 0.35 s. Keyboard notes are played with a 0.35 s buffer to smooth out the network.
 
+### A Piano Player box needed to play
+
+When the owner has switched it on in the app (Registered players, In live rooms) and at least one box is registered, only registered Piano Player boxes can host or perform; this page then only listens (no hosting, no play-along), and rooms of anything else are neither listed nor played. The list comes from the lesson server (`/boxes`): the boxes' public keys, 64 hex digits. A room's kept state carries the box's key (`bk`) and its BIP-340 signature of the SHA-256 of `pianobox-room:<the room's public key>` (`bs`); boxes send both from firmware 2.3.68 on, so install that before registering a box. `schnorr.js` checks the signature (the same file as in the lesson relay).
+
 Hosting: GitHub Pages from this branch (Settings › Pages › Deploy from a branch › `site` / root).
