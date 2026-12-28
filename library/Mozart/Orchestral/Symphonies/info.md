@@ -4,15 +4,15 @@ Born in Salzburg, he played for kings and queens as a child. From 1781 he lived 
 
 ## This album
 
-An early symphony in F and the "Little" G minor Symphony.
+The first two movements of the "Little" G minor Symphony, No. 25.
 
 ## How the music works
 
 The G minor symphony opens with restless off-beat notes and wide leaps. The minor key was rare for a symphony then.
 
-**Keys:** K. 130: F major; K. 183: G minor.
+**Keys:** K. 183: G minor.
 
-**Time signatures:** 4/4, 3/4, 2/4.
+**Time signatures:** 4/4, 2/4.
 
 ## Chord progressions
 
@@ -32,4 +32,4 @@ Count the off-beats aloud before you play.
 
 ---
 
-_Scores: Mutopia Project (mutopiaproject.org), typeset by Maurizio Tomasi, Stelios Samelis. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Stelios Samelis. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

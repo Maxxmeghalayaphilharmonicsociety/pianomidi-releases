@@ -2,7 +2,7 @@
 
 Free classical MIDI files for the Meghalaya Philharmonic Society Piano Player, and for anyone else who wants them.
 
-- 897 tracks in 103 albums: Bach, Vivaldi, Handel, Mozart, Haydn, Beethoven, Schubert, Chopin, Brahms, Tchaikovsky, Rachmaninoff and Debussy.
+- 884 tracks in 103 albums: Bach, Vivaldi, Handel, Mozart, Haydn, Beethoven, Schubert, Chopin, Brahms, Tchaikovsky, Rachmaninoff and Debussy.
 - Folders go `library/<Composer>/<Genre>/<Album>/`. Each album has a `cover.jpg`, an `info.md` with notes (the composer, how the music works, keys, chords, level, tips) and a `credits.md` with the typesetter and a link to each source score.
 - Every file was rendered from a [Mutopia Project](https://www.mutopiaproject.org/) LilyPond score, except the *Notebooks for Anna Magdalena Bach* album, sequenced by Lory Werths and shared with permission, and the *Cello Favourites* album (Arrangements), new ensemble arrangements by Marc Nongmaithem, shared with permission.
 - Each album also has a `playlist.m3u` (UTF-8, paths relative to the album folder, lengths in seconds), and `library/all.m3u` lists every piece.
@@ -20,10 +20,10 @@ Each file keeps the licence of the score it came from (see `manifest.csv` and ea
 
 | Licence | Files |
 |---|---|
-| CC0 1.0 | 530 |
+| CC0 1.0 | 518 |
 | CC BY-SA 4.0 | 314 |
 | CC BY 4.0 | 22 |
-| CC BY-SA 3.0 | 14 |
+| CC BY-SA 3.0 | 13 |
 | Public domain | 2 |
 | Shared with permission (Lory Werths) | 15 |
 | Shared with permission (Marc Nongmaithem, Cello Favourites) | 7 |

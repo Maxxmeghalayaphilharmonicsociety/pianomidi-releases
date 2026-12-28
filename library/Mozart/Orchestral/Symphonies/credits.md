@@ -6,6 +6,5 @@ Each file was made from a typeset score of the Mutopia Project (LilyPond source)
 
 ## Sources and licences
 
-- K. 130 Symphony nr. 18 in F major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=346), typeset by Maurizio Tomasi. Licence: CC0 1.0 (public domain dedication).
 - K. 183 Symphony No. 25 ( 1st Movement ): [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1380), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
 - K. 183 Symphony No. 25 ( 2nd Movement ): [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1381), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).

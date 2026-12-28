@@ -10,7 +10,7 @@ A mix of quintets, sonatas and divertimentos.
 
 Clear four-bar phrases, sonata form, and melodies passed between the players.
 
-**Keys:** K. 137: B-flat major; K. 250: D major; K. 379: G major; K. 407: E-flat major; K. 525: G major; K. 581: A major.
+**Keys:** K. 137: B-flat major; K. 379: G major; K. 407: E-flat major; K. 525: G major; K. 581: A major.
 
 **Time signatures:** 3/4, 4/4, 2/4, 3/8, 2/2.
 
@@ -20,7 +20,6 @@ How these pieces begin:
 
 - **K. 137 - Divertimento in B-flat major - 2 Allegro di molto** (B-flat major): Bb – Cm/Eb – F7 – Eb/G – Gm7 – Cm/Eb – F7 – Bb (I – ii – V7 – IV – vi7 – ii – V7 – I)
 - **K. 581 - Clarinet Quintet in A major - 3 Menuetto** (A major): A – E7 – A – E7 – A – F#m – Bm7/D – A/E (I – V7 – I – V7 – I – vi – ii7 – I)
-- **K. 250 - Serenade No. 7 in D major 'Haffner' - 6** (A major): Amaj7/E – Dmaj7 – E7/D – Amaj7 – Dmaj7/C# – E7/B – Bm7 – A (Imaj7 – IVmaj7 – V7 – Imaj7 – IVmaj7 – V7 – ii7 – I)
 
 ## Level for students
 

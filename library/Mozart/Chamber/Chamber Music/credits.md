@@ -7,7 +7,6 @@ Each file was made from a typeset score of the Mutopia Project (LilyPond source)
 ## Sources and licences
 
 - K. 137 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV137/DivertimentoK137/DivertimentoK137-lys). Licence: CC BY-SA 4.0.
-- K. 250 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV250/kv250/kv250-lys). Licence: CC0 1.0 (public domain dedication).
 - K. 379 Sonata for Violin and Piano K 379: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=571), typeset by Maurizio Tomasi. Licence: CC0 1.0 (public domain dedication).
 - K. 407 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV407/MozartHornQuintet/MozartHornQuintet-lys). Licence: CC BY-SA 3.0.
 - K. 525 Eine kleine Nachtmusik: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=900), typeset by Anonymous. Licence: CC0 1.0 (public domain dedication).
