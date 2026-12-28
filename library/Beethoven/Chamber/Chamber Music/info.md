@@ -1,26 +1,39 @@
-# Chamber Music
+# Ludwig van Beethoven (1770–1827)
 
-**Ludwig van Beethoven** (1770–1827) · Chamber
+Born in Bonn, he made his name in Vienna as a pianist. He began to lose his hearing before he was thirty, and wrote some of his greatest music when he could no longer hear it. He opened the way from the Classical to the Romantic age.
 
-## What's in this album
+## This album
 
-- **Op. 11 – Piano Trio**: 2 tracks (Clarinet, 'Cello and Piano)
-- **Op. 81b – Beethoven Sextet for 2 horns and 4 strings**: 3 tracks (Horn, 2 Bassoons, Bass, Continuo)
-- **WoO 29 – Marsch**: 1 track (Wind Ensemble)
-- **WoO 30 – Untitled**: 3 tracks (Full Score)
+A trio with clarinet, a horn sextet and small pieces.
 
-## Completeness
+## How the music works
 
-A selection of 4 works. Only works with a checked open-licence score are included.
+Cheerful Classical forms, with variations on a popular tune in the trio.
 
-## About these MIDI files
+**Keys:** Op. 11: B-flat major; Op. 81b: E-flat major; WoO 29: B-flat major; WoO 30: B-flat major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4, 2/2, 2/4, 6/8, 3/2.
 
-## Sources and licences
+## Chord progressions
 
-- Op. 11 Piano Trio: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1197), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 11 Piano Trio: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1198), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 81b Beethoven Sextet for 2 horns and 4 strings: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1722), typeset by Kit Wolf. Licence: CC BY-SA 4.0.
-- WoO 29 Marsch: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=991), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- WoO 30 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/BeethovenLv/WoO30/Drei_Equali/Drei_Equali-lys). Licence: CC BY-SA 3.0.
+How these pieces begin:
+
+- **Op. 81b - Sextet in E-flat major for two horns and strings - 3 Rondo. Allegro** (E-flat major): Eb/Bb – Abmaj7/G – Ebmaj7/Bb – Bb7 – Eb – Abmaj7/G – Bb7/Ab – Eb/Bb (I – IVmaj7 – Imaj7 – V7 – I – IVmaj7 – V7 – I)
+- **WoO 30 - Three Equali for four trombones - No. 3** (B-flat major): Bb – F/A – G – Cm – D – Gm – Eb – Ab7/C (I – V – VI – ii – III – vi – IV – bVII7)
+- **Op. 11 - Piano Trio No. 4 in B-flat major 'Gassenhauer' - 3 Theme and variations** (B-flat major): Bb – Eb – Bb – F7 – Bb – Eb – Bb – F7 (I – IV – I – V7 – I – IV – I – V7)
+
+## Level for students
+
+Advanced (Grade 7–8).
+
+## Interesting
+
+The theme of the trio's finale was a hit song that people whistled in the streets of Vienna.
+
+## Practice tip
+
+In the variations, name the chords of the theme. They stay the same.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Stelios Samelis, Kit Wolf. Licences: CC BY-SA 3.0, CC BY-SA 4.0, CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

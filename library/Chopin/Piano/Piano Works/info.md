@@ -1,21 +1,37 @@
-# Piano Works
+# Frédéric Chopin (1810–1849)
 
-**Frédéric Chopin** (1810–1849) · Piano
+Born near Warsaw, he left Poland at 20 and lived in Paris as a pianist and teacher. He wrote almost only for the piano and gave it a new, singing voice.
 
-## What's in this album
+## This album
 
-- **Op. 35 – Sonata 2 B minor**: 1 track (Piano)
-- **Op. 66 – Fantaisie-Impromptu**: 1 track (Piano)
+The Funeral March Sonata and the Fantaisie-Impromptu.
 
-## Completeness
+## How the music works
 
-A selection of 2 works. Only works with a checked open-licence score are included.
+The Fantaisie-Impromptu sets four notes against three. The slow march rests on two alternating chords.
 
-## About these MIDI files
+**Keys:** Op. 35: B-flat minor; Op. 66: C-sharp minor.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 2/2, 4/4.
 
-## Sources and licences
+## Chord progressions
 
-- Op. 35 Sonata 2 B minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1727), typeset by Roland Goretzki. Licence: CC0 1.0 (public domain dedication).
-- Op. 66 Fantaisie-Impromptu: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1693), typeset by Guy D. Lederfein. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **Op. 66 - Fantaisie-Impromptu in C-sharp minor** (C-sharp minor): G# – C#m – D#m7(b5) – G#7 – C#m – A#m7(b5)/C# – G#m/D# – D#7 (V – i – iiø7 – V7 – i – viø7 – v – II7)
+
+## Level for students
+
+Grade 8 to diploma.
+
+## Interesting
+
+Chopin did not want the Fantaisie-Impromptu printed. A friend published it after his death.
+
+## Practice tip
+
+For four against three, play each hand alone up to speed, then join them without counting.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Roland Goretzki, Guy D. Lederfein. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

@@ -1,25 +1,38 @@
-# Album for the Young
+# Pyotr Ilyich Tchaikovsky (1840–1893)
 
-**Pyotr Ilyich Tchaikovsky** (1840–1893) · Piano
+He gave up a post in the civil service for music. His ballets, symphonies and concertos made Russian music loved all over the world.
 
-Twenty-four easy pieces for children, Op. 39 (1878).
+## This album
 
-## What's in this album
+Pieces from the Album for the Young, written for children in 1878. (3 of 24 pieces are here.)
 
-- **Op. 39 – Old French Song**: 1 track (Piano)
-- **Op. 39 No. 1 – Morning Prayer**: 1 track (Piano)
-- **Op. 39 No. 5 – March of the Wooden Soldiers**: 1 track (Piano)
+## How the music works
 
-## Completeness
+Short song forms, clear melodies and full but simple chords.
 
-3 of 24 pieces are here. The rest have no open-licence score yet; they will be added when one is published.
+**Keys:** Op. 39 No. 1: G major; Op. 39 No. 5: D major; Op. 39 No. 16: G minor.
 
-## About these MIDI files
+**Time signatures:** 2/4, 3/4.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+## Chord progressions
 
-## Sources and licences
+How these pieces begin:
 
-- Op. 39 Old French Song: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2080), typeset by David McNamara. Licence: CC0 1.0 (public domain dedication).
-- Op. 39 No. 1 Morning Prayer: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2032), typeset by Rem Zolotykh. Licence: CC0 1.0 (public domain dedication).
-- Op. 39 No. 5 March of the Wooden Soldiers: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1806), typeset by Anonymous. Licence: CC0 1.0 (public domain dedication).
+- **Op. 39 No. 1 - Album for the Young - Morning Prayer** (G major): G – C/E – G – D – Em – Am/C – B – E7/G# (I – IV – I – V – vi – ii – III – VI7)
+- **Op. 39 No. 5 - Album for the Young - March of the Wooden Soldiers** (D major): D – Gmaj7/D – C#m7(b5)/E – D – Gmaj7/D – C#m7(b5)/E – D – A (I – IVmaj7 – viiø7 – I – IVmaj7 – viiø7 – I – V)
+
+## Level for students
+
+Early intermediate (Grade 2–5).
+
+## Interesting
+
+He dedicated it to his nephew Vladimir, whom he called "Bob".
+
+## Practice tip
+
+Sing each melody once before you play it.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Rem Zolotykh, Anonymous, David McNamara. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

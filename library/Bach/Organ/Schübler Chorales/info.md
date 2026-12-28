@@ -1,29 +1,37 @@
-# Schübler Chorales
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Organ
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-## What's in this album
+## This album
 
-- **BWV 645 – Wachet auf, ruft uns die Stimme**: 1 track (Organ)
-- **BWV 646 – Wo soll ich fliehen hin**: 1 track (Organ)
-- **BWV 647 – Wer nur den lieben Gott lässt walten**: 1 track (Organ)
-- **BWV 648 – Meine Seele erhebt den Herren**: 1 track (Organ)
-- **BWV 649 – Ach bleib bei uns, Herr Jesu Christ**: 1 track (Organ)
-- **BWV 650 – Kommst du nun, Jesu, vom Himmel herunter**: 1 track (Organ)
+Six organ chorales, most of them arranged from movements of Bach's own cantatas.
 
-## Completeness
+## How the music works
 
-6 of 6 chorales are here. The album is complete.
+A complete independent melody is set against the slow hymn tune, so two tunes sound together over the bass.
 
-## About these MIDI files
+**Keys:** BWV 645: E-flat major; BWV 646: E minor; BWV 647: C minor; BWV 648: D minor; BWV 649: B-flat major; BWV 650: G major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4, 6/8, 9/8.
 
-## Sources and licences
+## Chord progressions
 
-- BWV 645 Wachet auf, ruft uns die Stimme: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=601), typeset by Bart Golsteijn. Licence: CC BY-SA 4.0.
-- BWV 646 Wo soll ich fliehen hin: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=925), typeset by Pierre Pouillon. Licence: CC0 1.0 (public domain dedication).
-- BWV 647 Wer nur den lieben Gott lässt walten: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=728), typeset by Urs Metzger. Licence: CC0 1.0 (public domain dedication).
-- BWV 648 Meine Seele erhebt den Herren: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=742), typeset by Urs Metzger. Licence: CC0 1.0 (public domain dedication).
-- BWV 649 Ach bleib bei uns, Herr Jesu Christ: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1185), typeset by Urs Metzger. Licence: CC0 1.0 (public domain dedication).
-- BWV 650 Kommst du nun, Jesu, vom Himmel herunter: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=726), typeset by Urs Metzger. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **BWV 650 - Kommst du nun, Jesu, vom Himmel herunter** (G major): Em7/G – C – D7/A – Em7/G – D7/F# – G – Am – Bm/D (vi7 – IV – V7 – vi7 – V7 – I – ii – iii)
+
+## Level for students
+
+Advanced (Grade 7–8). "Wachet auf" is a favourite from about Grade 7.
+
+## Interesting
+
+They were printed by Schübler, a pupil of Bach, and so carry the publisher's name.
+
+## Practice tip
+
+In "Wachet auf", play the flowing melody alone until it feels like a song. Then add the hymn.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Bart Golsteijn, Pierre Pouillon, Urs Metzger. Licences: CC BY-SA 4.0, CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

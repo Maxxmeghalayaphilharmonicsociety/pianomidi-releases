@@ -1,22 +1,38 @@
-# Waltzes Op. 39
+# Johannes Brahms (1833–1897)
 
-**Johannes Brahms** (1833–1897) · Piano
+Born in Hamburg, he played in taverns as a boy. Robert Schumann announced him to the world at 20. He settled in Vienna and joined Romantic feeling with strict Classical form.
 
-Sixteen short waltzes (1865).
+## This album
 
-## What's in this album
+Two of the sixteen waltzes. (2 of 16 waltzes are here.)
 
-- **Op. 39 – Waltz**: 2 tracks (Piano)
+## How the music works
 
-## Completeness
+Two repeated halves with warm chords. The A flat waltz sways over a simple bass.
 
-2 of 16 waltzes are here. The rest have no open-licence score yet; they will be added when one is published.
+**Keys:** Op. 39 No. 10: G major; Op. 39 No. 15: A-flat major.
 
-## About these MIDI files
+**Time signatures:** 3/4.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+## Chord progressions
 
-## Sources and licences
+How these pieces begin:
 
-- Op. 39 Waltz: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2164), typeset by John Mamoun. Licence: CC0 1.0 (public domain dedication).
-- Op. 39 Waltz: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=794), typeset by Brian D. Rude. Licence: CC0 1.0 (public domain dedication).
+- **Op. 39 No. 10 - Waltz in G major** (G major): D7 – G/D – D7 – Em7/D – D7 – G7 – Cmaj7/G – Gm (V7 – I – V7 – vi7 – V7 – I7 – IVmaj7 – i)
+- **Op. 39 No. 15 - Waltz in A-flat major** (A-flat major): Ab – Db/Ab – Ab – Fm – Ab – Fm – Ab – Cm/Eb (I – IV – I – vi – I – vi – I – iii)
+
+## Level for students
+
+Intermediate to upper intermediate (Grade 5–7).
+
+## Interesting
+
+Brahms admired Johann Strauss, the Waltz King, and the two were friends.
+
+## Practice tip
+
+Bring out the top notes and lift the hand after each phrase.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by John Mamoun, Brian D. Rude. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

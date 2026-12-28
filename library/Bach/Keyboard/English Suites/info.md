@@ -1,26 +1,37 @@
-# English Suites
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Keyboard
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-Six keyboard suites, each opening with a large prelude.
+## This album
 
-## What's in this album
+Dances from the First and the Second English Suite: four Bourrées and a Gigue. (2 of 6 suites are here.)
 
-- **BWV 806 – English Suite No.1 in A major**: 2 tracks (Harpsichord, Piano, Clavichord)
-- **BWV 807 – English Suite No.2 in A minor**: 3 tracks (Harpsichord, Piano, Clavichord)
+## How the music works
 
-## Completeness
+Each Bourrée has two repeated halves and comes as a pair: play the first, the second, then the first again. The Gigue runs in quick groups of three.
 
-2 of 6 suites are here. The rest have no open-licence score yet; they will be added when one is published.
+**Keys:** BWV 806: A major; BWV 807: A minor.
 
-## About these MIDI files
+**Time signatures:** 2/2, 6/8.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+## Chord progressions
 
-## Sources and licences
+How these pieces begin:
 
-- BWV 806 English Suite No.1 in A major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=85), typeset by Allen Garvin. Licence: CC0 1.0 (public domain dedication).
-- BWV 806 English Suite No.1 in A major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=86), typeset by Allen Garvin. Licence: CC0 1.0 (public domain dedication).
-- BWV 807 English Suite No.2 in A minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=82), typeset by Allen Garvin. Licence: CC0 1.0 (public domain dedication).
-- BWV 807 English Suite No.2 in A minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=83), typeset by Allen Garvin. Licence: CC0 1.0 (public domain dedication).
-- BWV 807 English Suite No.2 in A minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=84), typeset by Allen Garvin. Licence: CC0 1.0 (public domain dedication).
+- **BWV 807 - English Suite No. 2 in A minor - Bourrée II** (A major): A – D/A – A – Bm7/A – E7/G# – C#m7/E – A – D/A (I – IV – I – ii7 – V7 – iii7 – I – IV)
+
+## Level for students
+
+The Bourrées suit Grade 6–7, the Gigue Grade 7–8.
+
+## Interesting
+
+Nobody knows for certain why they are called "English".
+
+## Practice tip
+
+Learn the two outer voices alone first. Keep the Bourrées light, with two beats in the bar.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Allen Garvin. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

@@ -1,33 +1,39 @@
-# String Quartets
+# Wolfgang Amadeus Mozart (1756–1791)
 
-**Wolfgang Amadeus Mozart** (1756–1791) · Chamber
+Born in Salzburg, he played for kings and queens as a child. From 1781 he lived in Vienna as a free artist. He wrote more than 600 works in every form of his time and died at 35.
 
-## What's in this album
+## This album
 
-- **K. 158 – Fünftes Quartett**: 3 tracks (String Quartet)
-- **K. 387 – Untitled**: 4 tracks (scoring as in the score)
-- **K. 421 – Untitled**: 4 tracks (Cello)
-- **K. 428 – Untitled**: 4 tracks (Cello)
-- **K. 458 – Untitled**: 4 tracks (Cello)
-- **K. 464 – Untitled**: 4 tracks (Cello)
-- **K. 465 – Untitled**: 4 tracks (Cello)
-- **K. 546 – Adagio e Fuga in do minore**: 2 tracks (String Quartet)
+String quartets from early Italian-style works to the great quartets dedicated to Haydn.
 
-## Completeness
+## How the music works
 
-A selection of 8 works. Only works with a checked open-licence score are included.
+Four equal voices. Sonata form first, then a slow movement, a minuet and a lively finale.
 
-## About these MIDI files
+**Keys:** K. 158: F major; K. 387: G major; K. 421: D minor; K. 428: E-flat major; K. 458: B-flat major; K. 464: A major; K. 465: C major; K. 546: C minor.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 3/4, 4/4, 6/8, 2/4, 2/2.
 
-## Sources and licences
+## Chord progressions
 
-- K. 158 Fünftes Quartett: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=711), typeset by Geoffrey Lehr. Licence: CC BY-SA 4.0.
-- K. 387 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV387/k387/k387-lys). Licence: CC0 1.0 (public domain dedication).
-- K. 421 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV421/k421/k421-lys). Licence: CC0 1.0 (public domain dedication).
-- K. 428 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV428/k428/k428-lys). Licence: CC0 1.0 (public domain dedication).
-- K. 458 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV458/k458/k458-lys). Licence: CC0 1.0 (public domain dedication).
-- K. 464 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV464/k464/k464-lys). Licence: CC0 1.0 (public domain dedication).
-- K. 465 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV465/k465/k465-lys). Licence: CC0 1.0 (public domain dedication).
-- K. 546 Adagio e Fuga in do minore: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=852), typeset by Carlo Stemberger. Licence: CC BY-SA 4.0.
+How these pieces begin:
+
+- **K. 158 - String Quartet No. 5 in F major - 1** (F major): F – D7/F# – Gm – Edim – F – Dm/A – Bb – F/C (I – VI7 – ii – vii° – I – vi – IV – I)
+- **K. 421 - String Quartet No. 15 in D minor - 1 Allegro moderato** (D minor): Dm – Dm7/C – Bb – Dm/A – Gm7 – Gdim7 – A7 – Gm7/D (i – i7 – VI – i – iv7 – iv°7 – V7 – iv7)
+- **K. 428 - String Quartet No. 16 in E-flat major - 4 Allegro vivace** (E-flat major): Eb – Ab – Bb7 – Eb/G – Ab – Bb7 – Eb – Bb7 (I – IV – V7 – I – IV – V7 – I – V7)
+
+## Level for students
+
+Advanced to diploma.
+
+## Interesting
+
+Mozart called the six "Haydn" quartets the fruit of long and hard work.
+
+## Practice tip
+
+Follow the viola for once. Much of the harmony's colour is there.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Geoffrey Lehr, Carlo Stemberger. Licences: CC BY-SA 4.0, CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

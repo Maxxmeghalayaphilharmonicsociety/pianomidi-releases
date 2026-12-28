@@ -1,23 +1,38 @@
-# Deux Arabesques
+# Claude Debussy (1862–1918)
 
-**Claude Debussy** (1862–1918) · Piano
+A French composer who freed harmony from the old rules. His music works with colour, light and suggestion, as painters of his time did.
 
-Two early arabesques (1888–1891).
+## This album
 
-## What's in this album
+Two early pieces of about 1890.
 
-- **L. 66 – Première Arabesque**: 1 track (Piano)
-- **L. 66 – Deuxième Arabesque**: 1 track (Piano)
+## How the music works
 
-## Completeness
+Flowing curves, three notes against two, and soft chords that slide without strict resolution.
 
-2 of 2 arabesques are here. The album is complete.
+**Keys:** L. 66 No. 1: E major; L. 66 No. 2: G major.
 
-## About these MIDI files
+**Time signatures:** 4/4.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+## Chord progressions
 
-## Sources and licences
+How these pieces begin:
 
-- L. 66 Première Arabesque: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1777), typeset by Keith OHara. Licence: CC0 1.0 (public domain dedication).
-- L. 66 Deuxième Arabesque: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1994), typeset by Knute Snortum. Licence: CC BY-SA 4.0.
+- **L. 66 No. 1 - Première Arabesque in E major** (E major): F#m7/C# – G#m/B – D#m7(b5)/A – E/G# – F#m – F#m7/E – D#m7(b5) – F#m7/C# (ii7 – iii – viiø7 – I – ii – ii7 – viiø7 – ii7)
+- **L. 66 No. 2 - Deuxième Arabesque in G major** (G major): D7/C – Bm – D7/A – G – Am7/C – G – Am7/C – G/B (V7 – iii – V7 – I – ii7 – I – ii7 – I)
+
+## Level for students
+
+Advanced (Grade 7–8).
+
+## Interesting
+
+An arabesque is a decorative line of leaves and curves, as in art.
+
+## Practice tip
+
+Count two against three slowly: "together, right, left, right".
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Keith OHara, Knute Snortum. Licences: CC BY-SA 4.0, CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

@@ -1,21 +1,37 @@
-# Waltzes
+# Frédéric Chopin (1810–1849)
 
-**Frédéric Chopin** (1810–1849) · Piano
+Born near Warsaw, he left Poland at 20 and lived in Paris as a pianist and teacher. He wrote almost only for the piano and gave it a new, singing voice.
 
-## What's in this album
+## This album
 
-- **Op. 64 – Valse**: 1 track (Piano)
-- **Op. 69 No. 2 – Walzer Nr. 10 B minor**: 1 track (Piano)
+Two waltzes, among them the "Minute" Waltz. (2 of 19 waltzes are here.)
 
-## Completeness
+## How the music works
 
-2 of 19 waltzes are here. The rest have no open-licence score yet; they will be added when one is published.
+A clear "one-two-three" left hand under a quick, graceful line. The middle part sings.
 
-## About these MIDI files
+**Keys:** Op. 64 No. 1: D-flat major; Op. 69 No. 2: B minor.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 3/4.
 
-## Sources and licences
+## Chord progressions
 
-- Op. 64 Valse: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=483), typeset by Magnus Lewis-Smith. Licence: CC0 1.0 (public domain dedication).
-- Op. 69 No. 2 Walzer Nr. 10 B minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=511), typeset by Roland Goretzki. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **Op. 69 No. 2 - Waltz No. 10 in B minor** (B minor): Bm/F# – F#7/C# – Bm – G#dim7 – G#dim – C#m7(b5)/G – F#7 – G/B (i – V7 – i – vi°7 – vi° – iiø7 – V7 – VI)
+
+## Level for students
+
+Upper intermediate to advanced (Grade 6–8).
+
+## Interesting
+
+"Minute" means tiny here. Few people can play it in sixty seconds, and nobody should try.
+
+## Practice tip
+
+Practise the left hand's jumps alone, without looking.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Magnus Lewis-Smith, Roland Goretzki. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

@@ -1,19 +1,37 @@
-# Violin and Cello Sonatas
+# Ludwig van Beethoven (1770–1827)
 
-**Ludwig van Beethoven** (1770–1827) · Chamber
+Born in Bonn, he made his name in Vienna as a pianist. He began to lose his hearing before he was thirty, and wrote some of his greatest music when he could no longer hear it. He opened the way from the Classical to the Romantic age.
 
-## What's in this album
+## This album
 
-- **Op. 66 – Variations**: 1 track (Cello and Piano)
+Variations for cello and piano on a tune from Mozart's "Magic Flute".
 
-## Completeness
+## How the music works
 
-A selection of 1 work. Only works with a checked open-licence score are included.
+A theme with twelve variations. The harmony stays, and the character changes each time.
 
-## About these MIDI files
+**Keys:** F major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 2/4.
 
-## Sources and licences
+## Chord progressions
 
-- Op. 66 Variations: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1008), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **Op. 66 - Twelve Variations on 'Ein Mädchen oder Weibchen' for cello and piano** (F major): F – Fmaj7/E – C7/E – Fmaj7/A – Gm7/Bb – C7 – F – C (I – Imaj7 – V7 – Imaj7 – ii7 – V7 – I – V)
+
+## Level for students
+
+Upper intermediate to advanced (Grade 7–8).
+
+## Interesting
+
+The tune is Papageno's wish for a girl or a little wife.
+
+## Practice tip
+
+Learn the theme by heart and hum it under each variation.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Stelios Samelis. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

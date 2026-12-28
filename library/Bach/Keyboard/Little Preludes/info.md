@@ -1,51 +1,39 @@
-# Little Preludes
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Keyboard
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-## What's in this album
+## This album
 
-- **BWV 924 – 9 Little Preludes**: 1 track (Clavier)
-- **BWV 924a – 9 Little Preludes**: 1 track (Clavier)
-- **BWV 924a – Prelude**: 1 track (Harpsichord, Piano)
-- **BWV 926 – Praeludium 2**: 1 track (Harpsichord, Piano, Clavichord)
-- **BWV 928 – Praeludium 10**: 1 track (Harpsichord, Piano, Clavichord)
-- **BWV 928 – Petite Prélude No. 9**: 1 track (Harpsichord, Piano)
-- **BWV 933 – Praeludium Nr. 1**: 1 track (Clavier)
-- **BWV 934 – Praeludium Nr. 2**: 1 track (Clavier)
-- **BWV 935 – Praeludium Nr. 3**: 1 track (Clavier)
-- **BWV 936 – Praeludium Nr. 4**: 1 track (Clavier)
-- **BWV 937 – Praeludium Nr. 5**: 1 track (Clavier)
-- **BWV 938 – Praeludium Nr. 6**: 1 track (Clavier)
-- **BWV 939 – Praeludium Nr. 1**: 1 track (Clavier)
-- **BWV 940 – Praeludium Nr. 2**: 1 track (Clavier)
-- **BWV 941 – Praeludium Nr. 3**: 1 track (Clavier)
-- **BWV 942 – Praeludium Nr. 4**: 1 track (Clavier)
-- **BWV 943 – Praeludium C major**: 1 track (Clavier)
+Short preludes for beginners, some from the notebook for Wilhelm Friedemann Bach.
 
-## Completeness
+## How the music works
 
-A selection of 17 works. Only works with a checked open-licence score are included.
+One figure for each piece, clear chords and simple moves to the dominant and back.
 
-## About these MIDI files
+**Keys:** 17 works in 8 keys. Most used: C major (6), D minor (3), F major (2), E minor (2).
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4, 3/4, 3/8, 2/4, 9/8.
 
-## Sources and licences
+## Chord progressions
 
-- BWV 924 9 Little Preludes: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=978), typeset by JD Erickson. Licence: CC BY-SA 4.0.
-- BWV 924a 9 Little Preludes: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=983), typeset by JD Erickson. Licence: CC BY-SA 4.0.
-- BWV 924a Prelude: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1028), typeset by jeff covey. Licence: CC BY-SA 4.0.
-- BWV 926 Praeludium 2: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=69), typeset by Allen Garvin. Licence: CC0 1.0 (public domain dedication).
-- BWV 928 Praeludium 10: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=63), typeset by Allen Garvin. Licence: CC0 1.0 (public domain dedication).
-- BWV 928 Petite Prélude No. 9: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=493), typeset by Andreas Scherer. Licence: CC0 1.0 (public domain dedication).
-- BWV 933 Praeludium Nr. 1: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1537), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 934 Praeludium Nr. 2: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1572), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 935 Praeludium Nr. 3: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1573), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 936 Praeludium Nr. 4: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1576), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 937 Praeludium Nr. 5: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1591), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 938 Praeludium Nr. 6: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1592), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 939 Praeludium Nr. 1: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1593), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 940 Praeludium Nr. 2: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1594), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 941 Praeludium Nr. 3: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1595), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 942 Praeludium Nr. 4: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1599), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 943 Praeludium C major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1533), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
+How these pieces begin:
+
+- **BWV 924 - Little Prelude in C major** (C major): C – G – Dm – Am – Em – Fmaj7/A – G7/B – C (I – V – ii – vi – iii – IVmaj7 – V7 – I)
+- **BWV 935 - Six Little Preludes - No. 3 in D minor** (D minor): Dm – Em7 – Dm/F – Gm – C7 – F – Ebmaj7/G – Dm7/F (i – ii7 – i – iv – VII7 – III – bIImaj7 – i7)
+- **BWV 924a - Little Prelude in C major** (C major): C – G7 – Am – Em – Fmaj7/A – G7/B – C – D7/F# (I – V7 – vi – iii – IVmaj7 – V7 – I – II7)
+
+## Level for students
+
+Late beginner to intermediate (Grade 2–5).
+
+## Interesting
+
+Friedemann was nine when his father began his notebook in 1720.
+
+## Practice tip
+
+The best place to begin with Bach. Name the chord in every bar.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by JD Erickson, jeff covey, Allen Garvin, Andreas Scherer, Hajo Dezelski. Licences: CC BY-SA 4.0, CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

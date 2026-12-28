@@ -1,21 +1,38 @@
-# Piano Pieces
+# Johannes Brahms (1833–1897)
 
-**Johannes Brahms** (1833–1897) · Piano
+Born in Hamburg, he played in taverns as a boy. Robert Schumann announced him to the world at 20. He settled in Vienna and joined Romantic feeling with strict Classical form.
 
-## What's in this album
+## This album
 
-- **Op. 40 – Untitled**: 1 track (Piano)
-- **Op. 118 No. 2 – 2. Intermezzo**: 1 track (Piano)
+The Intermezzo in A major, Op. 118 No. 2, and a piece arranged from the Horn Trio.
 
-## Completeness
+## How the music works
 
-A selection of 2 works. Only works with a checked open-licence score are included.
+The Intermezzo grows from three notes, turned upside down later on. The melody often hides in the middle voice.
 
-## About these MIDI files
+**Keys:** Op. 40: E-flat major; Op. 118 No. 2: A major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 2/4, 3/4.
 
-## Sources and licences
+## Chord progressions
 
-- Op. 40 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/BrahmsJ/O40/BrahmsHornTrio/BrahmsHornTrio-lys). Licence: CC0 1.0 (public domain dedication).
-- Op. 118 No. 2 2. Intermezzo: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=535), typeset by Aron Fay. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **Op. 40 - Horn Trio in E-flat major** (E-flat major): Bb – C – Bb7/Ab – Cm7 – Eb – Bb – Bb7 – Cm7/Bb (V – VI – V7 – vi7 – I – V – V7 – vi7)
+- **Op. 118 No. 2 - Intermezzo in A major** (A major): Amaj7 – D/A – E7/D – A/C# – Bm – A/E – E – C#m7(b5)/E (Imaj7 – IV – V7 – I – ii – I – V – iiiø7)
+
+## Level for students
+
+Advanced (Grade 8).
+
+## Interesting
+
+Op. 118 was written in 1893 for Clara Schumann.
+
+## Practice tip
+
+Look for the melody in the middle section. It passes from voice to voice.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Aron Fay. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

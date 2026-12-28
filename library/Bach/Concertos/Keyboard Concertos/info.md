@@ -1,19 +1,37 @@
-# Keyboard Concertos
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Concertos
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-## What's in this album
+## This album
 
-- **BWV 1056R – Keyboard Concerto in F minor**: 1 track (scoring as in the score)
+A concerto rebuilt from the Harpsichord Concerto in F minor.
 
-## Completeness
+## How the music works
 
-A selection of 1 work. Only works with a checked open-licence score are included.
+A short, steady returning theme with solo answers, all in one mood.
 
-## About these MIDI files
+**Keys:** G minor.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4.
 
-## Sources and licences
+## Chord progressions
 
-- BWV 1056R Keyboard Concerto in F minor: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/BachJS/BWV1056R/BWV1056R-Schreck/BWV1056R-Schreck-lys). Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **BWV 1056R - Violin Concerto in G minor (reconstruction) - 2 Largo** (B-flat major): Bb – F/A – Gm – Eb/G – F7 – Bbmaj7 – Gm7 – C/E (I – V – vi – IV – V7 – Imaj7 – vi7 – II)
+
+## Level for students
+
+Advanced (Grade 7–8).
+
+## Interesting
+
+The "R" in the number means reconstruction: an older, lost version is guessed from the one we have.
+
+## Practice tip
+
+Practise the solo runs in groups of four and land on each first note.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org). Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

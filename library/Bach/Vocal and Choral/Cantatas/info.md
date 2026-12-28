@@ -1,19 +1,35 @@
-# Cantatas
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Vocal and Choral
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-## What's in this album
+## This album
 
-- **BWV 16 – Geliebter Jesu - From Cantata No. 16**: 1 track (Oboe da Caccia or English Horn or Viola, Tenore, Basso Continuo)
+Music from the New Year cantata BWV 16.
 
-## Completeness
+## How the music works
 
-A selection of 1 work. Only works with a checked open-licence score are included.
+A clear four-part texture with a cadence at the end of each line.
 
-## About these MIDI files
+**Keys:** F major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 3/4.
 
-## Sources and licences
+## Chord progressions
 
-- BWV 16 Geliebter Jesu - From Cantata No. 16: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1695), typeset by Ben Stewart. Licence: CC BY 4.0.
+The openings here are woven from separate lines, and the notes alone do not prove one clear progression. So none is printed.
+
+## Level for students
+
+Keyboard Grade 4–5. Choir: intermediate.
+
+## Interesting
+
+It was written for New Year's Day 1726.
+
+## Practice tip
+
+Play soprano and bass first, then add the middle voices.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Ben Stewart. Licences: CC BY 4.0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

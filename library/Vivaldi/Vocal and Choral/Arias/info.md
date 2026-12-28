@@ -1,27 +1,37 @@
-# Arias
+# Antonio Vivaldi (1678–1741)
 
-**Antonio Vivaldi** (1678–1741) · Vocal and Choral
+A Venetian violinist and priest, called "the Red Priest" for his hair. He taught at the Pietà, a home for girls with a famous orchestra, and wrote about 500 concertos. Bach learned from them. He died poor in Vienna and was forgotten until the 20th century.
 
-## What's in this album
+## This album
 
-- **RV 690 – Quell'alma superba**: 1 track (Voice (Tenor), Bassoon, String Ensemble, Basso Continuo)
-- **RV 725 – Del destin non vi lagnate**: 1 track (Voice (Tenor), String Ensemble, Basso Continuo)
-- **RV 725 – Mentre dormi amor**: 1 track (Voice (Soprano), Horn, String Ensemble, Basso Continuo)
-- **RV 725 – Siam navi all'onde algenti**: 1 track (Voice (Soprano), String Ensemble, Basso Continuo)
-- **RV 725 – Sta piangendo la tortorella**: 1 track (Voice (Soprano), Horns, String Ensemble, Basso Continuo)
+Arias for solo voice and strings.
 
-## Completeness
+## How the music works
 
-A selection of 5 works. Only works with a checked open-licence score are included.
+A main part, a contrast, and the main part again with decorations. Short bass patterns repeat.
 
-## About these MIDI files
+**Keys:** RV 690: B-flat major; RV 725: G minor; RV 725: F major; RV 725: C major; RV 725: F major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4, 2/4.
 
-## Sources and licences
+## Chord progressions
 
-- RV 690 Quell'alma superba: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=938), typeset by Björn Sothmann. Licence: CC BY-SA 4.0.
-- RV 725 Del destin non vi lagnate: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=933), typeset by Björn Sothmann. Licence: CC BY-SA 4.0.
-- RV 725 Mentre dormi amor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1181), typeset by Björn Sothmann. Licence: CC BY-SA 4.0.
-- RV 725 Siam navi all'onde algenti: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1178), typeset by Björn Sothmann. Licence: CC BY-SA 4.0.
-- RV 725 Sta piangendo la tortorella: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1177), typeset by Björn Sothmann. Licence: CC BY-SA 4.0.
+How these pieces begin:
+
+- **RV 725 - Siam navi all'onde algenti** (C major): C – G7/B – Am – G – C – G/B – Am – Gmaj7 (I – V7 – vi – V – I – V – vi – Vmaj7)
+
+## Level for students
+
+Advanced singers (Grade 7–8).
+
+## Interesting
+
+Vivaldi taught at a home for girls in Venice whose choir and orchestra were famous all over Europe.
+
+## Practice tip
+
+Sing the melody plain the first time. Add ornaments only when it returns.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Björn Sothmann. Licences: CC BY-SA 4.0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

@@ -1,29 +1,39 @@
-# Piano Pieces
+# Wolfgang Amadeus Mozart (1756–1791)
 
-**Wolfgang Amadeus Mozart** (1756–1791) · Piano
+Born in Salzburg, he played for kings and queens as a child. From 1781 he lived in Vienna as a free artist. He wrote more than 600 works in every form of his time and died at 35.
 
-## What's in this album
+## This album
 
-- **K. 2 – Menuett N°2 fûr das Pianoforte Kôch Verz N°2**: 1 track (Pianoforte)
-- **K. 331 – Rondo Alla Turca**: 1 track (Piano)
-- **K. 397 – Fantasy in D minor**: 1 track (Piano)
-- **K. 453a – Marche Funebre**: 1 track (Piano)
-- **K. 574 – Gigue in G Major**: 1 track (Piano)
-- **K. 594 – Fantasia**: 1 track (Piano Duet)
+Pieces from a childhood minuet to late works, with the Fantasia in D minor.
 
-## Completeness
+## How the music works
 
-A selection of 6 works. Only works with a checked open-licence score are included.
+The Fantasia moves from broken chords to a sad aria and a bright ending in the major.
 
-## About these MIDI files
+**Keys:** K. 2: F major; K. 331: A major; K. 397: D minor; K. 453a: C minor; K. 574: G major; K. 594: F minor.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 3/4, 2/2, 2/4, 6/8.
 
-## Sources and licences
+## Chord progressions
 
-- K. 2 Menuett N°2 fûr das Pianoforte Kôch Verz N°2: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1770), typeset by Nicolas Morant. Licence: CC0 1.0 (public domain dedication).
-- K. 331 Rondo Alla Turca: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=108), typeset by Rune Zedeler and Chris Sawer. Licence: CC0 1.0 (public domain dedication).
-- K. 397 Fantasy in D minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2034), typeset by Andrés Necochea. Licence: CC0 1.0 (public domain dedication).
-- K. 453a Marche Funebre: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=446), typeset by Maurizio Tomasi. Licence: CC0 1.0 (public domain dedication).
-- K. 574 Gigue in G Major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=239), typeset by Maurizio Tomasi. Licence: CC0 1.0 (public domain dedication).
-- K. 594 Fantasia: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=570), typeset by Felix.Braun@mail.McGill.ca. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **K. 331 - Piano Sonata No. 11 in A major - 3 Rondo alla turca** (A major): Amaj7/G# – Am – Em – C – G – C – G – Am (Imaj7 – i – v – bIII – bVII – bIII – bVII – i)
+- **K. 397 - Fantasy in D minor** (D minor): Dm – Gm/D – D7/C – Gm/Bb – F/A – Eb/G – Fm7(b5)/G# – A (i – iv – I7 – iv – III – bII – iiiø7 – V)
+- **K. 594 - Adagio and Allegro in F minor for mechanical organ** (F minor): Fm – C7/E – Ebdim7 – Gbdim – Dm – Bb/F – Edim/Bb – Db7 (i – V7 – vii°7 – bii° – vi – IV – vii° – VI7)
+
+## Level for students
+
+From Grade 1–2 (Minuet K. 2) to Grade 7–8.
+
+## Interesting
+
+Mozart was about six when he wrote the Minuet K. 2. The Fantasia was left unfinished, and the last bars were added by someone else.
+
+## Practice tip
+
+In the Fantasia, treat the rests as part of the music.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Nicolas Morant, Rune Zedeler and Chris Sawer, Andrés Necochea, Maurizio Tomasi, Felix.Braun@mail.McGill.ca. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

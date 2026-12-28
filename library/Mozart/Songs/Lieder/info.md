@@ -1,31 +1,38 @@
-# Lieder
+# Wolfgang Amadeus Mozart (1756–1791)
 
-**Wolfgang Amadeus Mozart** (1756–1791) · Songs
+Born in Salzburg, he played for kings and queens as a child. From 1781 he lived in Vienna as a free artist. He wrote more than 600 works in every form of his time and died at 35.
 
-## What's in this album
+## This album
 
-- **K. 349 – Die Zufriedenheit**: 1 track (Voice and Piano)
-- **K. 517 – Die Alte**: 1 track (Voice and Piano)
-- **K. 518 – Die Verschweigung**: 1 track (Voice and Piano)
-- **K. 519 – Das Lied der Trennung**: 1 track (Voice and Piano)
-- **K. 520 – Als Luise die Briefe ihres ungetreuen Liebhabers verbrannte**: 1 track (Voice and Piano)
-- **K. 523 – Abendempfindung**: 1 track (Voice and Piano)
-- **K. 527 – Notte e giorno**: 1 track (Voice (Bass), Piano)
+Songs for voice and piano.
 
-## Completeness
+## How the music works
 
-A selection of 7 works. Only works with a checked open-licence score are included.
+Mostly short verses with a simple piano part. Some follow the story like a tiny opera scene.
 
-## About these MIDI files
+**Keys:** K. 349: G major; K. 517: E minor; K. 518: F major; K. 519: F minor; K. 520: C minor; K. 523: F major; K. 527: F major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4, 6/8, 2/4.
 
-## Sources and licences
+## Chord progressions
 
-- K. 349 Die Zufriedenheit: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=311), typeset by Erik Sandberg. Licence: CC0 1.0 (public domain dedication).
-- K. 517 Die Alte: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=343), typeset by Maurizio Tomasi. Licence: CC0 1.0 (public domain dedication).
-- K. 518 Die Verschweigung: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=641), typeset by Maurizio Tomasi. Licence: CC0 1.0 (public domain dedication).
-- K. 519 Das Lied der Trennung: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=642), typeset by Maurizio Tomasi. Licence: CC0 1.0 (public domain dedication).
-- K. 520 Als Luise die Briefe ihres ungetreuen Liebhabers verbrannte: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=500), typeset by Maurizio Tomasi. Licence: CC0 1.0 (public domain dedication).
-- K. 523 Abendempfindung: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=501), typeset by Maurizio Tomasi. Licence: CC0 1.0 (public domain dedication).
-- K. 527 Notte e giorno: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2244), typeset by Anonymous. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **K. 349 - Die Zufriedenheit** (G major): G – Am7/G – G – D – E7/B – Am – D7/C – G (I – ii7 – I – V – VI7 – ii – V7 – I)
+- **K. 519 - Das Lied der Trennung** (F minor): Fm – Dbmaj7/F – G7/B – Bbm7(b5)/Ab – Fm – C – Dbmaj7/F – C7/E (i – VImaj7 – II7 – ivø7 – i – V – VImaj7 – V7)
+
+## Level for students
+
+Intermediate singers (Grade 4–7).
+
+## Interesting
+
+"Die Alte" is sung by a grumpy old lady, and the score asks for a nasal voice.
+
+## Practice tip
+
+Read the text as an actor would before you sing.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Erik Sandberg, Maurizio Tomasi, Anonymous. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

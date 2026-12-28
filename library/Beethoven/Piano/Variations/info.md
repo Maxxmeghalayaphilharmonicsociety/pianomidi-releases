@@ -1,19 +1,35 @@
-# Variations
+# Ludwig van Beethoven (1770–1827)
 
-**Ludwig van Beethoven** (1770–1827) · Piano
+Born in Bonn, he made his name in Vienna as a pianist. He began to lose his hearing before he was thirty, and wrote some of his greatest music when he could no longer hear it. He opened the way from the Classical to the Romantic age.
 
-## What's in this album
+## This album
 
-- **Op. 76 – Six Variations**: 1 track (Piano)
+Six variations in D major on a march-like theme of his own.
 
-## Completeness
+## How the music works
 
-A selection of 1 work. Only works with a checked open-licence score are included.
+The theme's bass and harmony stay while the figures get quicker.
 
-## About these MIDI files
+**Keys:** D major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 2/4.
 
-## Sources and licences
+## Chord progressions
 
-- Op. 76 Six Variations: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=934), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
+The openings here are woven from separate lines, and the notes alone do not prove one clear progression. So none is printed.
+
+## Level for students
+
+Upper intermediate to advanced (Grade 7–8).
+
+## Interesting
+
+He used the theme again in "The Ruins of Athens". It is the famous Turkish March.
+
+## Practice tip
+
+Keep the pulse of the theme in every variation.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Stelios Samelis. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

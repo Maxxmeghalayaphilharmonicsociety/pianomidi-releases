@@ -1,27 +1,37 @@
-# Keyboard Works
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Keyboard
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-## What's in this album
+## This album
 
-- **BWV 944 – Fantasia**: 1 track (Clavier)
-- **BWV 944 – Fuge A-moll**: 1 track (Clavier)
-- **BWV 952 – Fugue in C major**: 1 track (Harpsichord, Piano, Clavichord)
-- **BWV 971 – Italian Concerto in F major**: 3 tracks (Piano)
-- **BWV 994 – Applicatio**: 1 track (Harpsichord, Piano, Clavichord)
+Four separate pieces, with the Italian Concerto as the main work.
 
-## Completeness
+## How the music works
 
-A selection of 5 works. Only works with a checked open-licence score are included.
+The Italian Concerto lets one player be orchestra and soloist. Its slow movement is a long decorated melody over a steady bass.
 
-## About these MIDI files
+**Keys:** BWV 944: A minor; BWV 952: C major; BWV 971: F major; BWV 994: C major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4, 3/4, 2/4, 2/2.
 
-## Sources and licences
+## Chord progressions
 
-- BWV 944 Fantasia: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1601), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 944 Fuge A-moll: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1606), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 952 Fugue in C major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=254), typeset by Jacob Lee. Licence: CC0 1.0 (public domain dedication).
-- BWV 971 Italian Concerto in F major: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/BachJS/BWV971/piano/piano-lys). Licence: CC BY-SA 3.0.
-- BWV 994 Applicatio: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=66), typeset by Allen Garvin. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **BWV 944 - Fantasia and Fugue in A minor - 1 Fantasia** (A minor): Am – Bm7(b5)/A – E7/G# – Bm7/A – Am – Bm7(b5) – Bdim7 – Am/C (i – iiø7 – V7 – ii7 – i – iiø7 – ii°7 – i)
+
+## Level for students
+
+Italian Concerto: Grade 8 to diploma. The Applicatio: Grade 2–3.
+
+## Interesting
+
+The little Applicatio has Bach's own fingering, which is very rare.
+
+## Practice tip
+
+Practise the left hand of the slow movement until it is completely calm.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Hajo Dezelski, Jacob Lee, Allen Garvin. Licences: CC BY-SA 3.0, CC BY-SA 4.0, CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

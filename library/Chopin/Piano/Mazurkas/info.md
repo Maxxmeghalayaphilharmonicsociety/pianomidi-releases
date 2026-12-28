@@ -1,21 +1,35 @@
-# Mazurkas
+# Frédéric Chopin (1810–1849)
 
-**Frédéric Chopin** (1810–1849) · Piano
+Born near Warsaw, he left Poland at 20 and lived in Paris as a pianist and teacher. He wrote almost only for the piano and gave it a new, singing voice.
 
-## What's in this album
+## This album
 
-- **Op. 6 No. 1 – Mazurka**: 1 track (Piano)
-- **Op. 33 No. 1 – Mazurka**: 1 track (Piano)
+Two mazurkas, stylised Polish dances. (2 of 58 mazurkas are here.)
 
-## Completeness
+## How the music works
 
-2 of 58 mazurkas are here. The rest have no open-licence score yet; they will be added when one is published.
+Three beats with the weight often on beat two or three. Folk scales give an unusual colour.
 
-## About these MIDI files
+**Keys:** Op. 6 No. 1: F-sharp minor; Op. 33 No. 1: G-sharp minor.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 3/4.
 
-## Sources and licences
+## Chord progressions
 
-- Op. 6 No. 1 Mazurka: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1687), typeset by Ryan Prince. Licence: CC BY 4.0.
-- Op. 33 No. 1 Mazurka: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1682), typeset by Ryan Prince. Licence: CC BY 4.0.
+The openings here are woven from separate lines, and the notes alone do not prove one clear progression. So none is printed.
+
+## Level for students
+
+Upper intermediate (Grade 6–7).
+
+## Interesting
+
+Chopin wrote mazurkas all his life. They were his link with Poland.
+
+## Practice tip
+
+Tap the accents on beats two and three before you play.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Ryan Prince. Licences: CC BY 4.0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

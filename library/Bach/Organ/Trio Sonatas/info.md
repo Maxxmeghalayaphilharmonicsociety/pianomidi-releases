@@ -1,21 +1,38 @@
-# Trio Sonatas
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Organ
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-## What's in this album
+## This album
 
-- **BWV 528 – Trio Sonata No.4 in E minor**: 3 tracks (Organ)
-- **BWV 529 – Trio Sonata No.5 in C major**: 3 tracks (Organ)
+Sonatas No. 4 in E minor and No. 5 in C major for organ: the right hand, the left hand and the feet each play an independent voice. (2 of 6 sonatas are here.)
 
-## Completeness
+## How the music works
 
-2 of 6 sonatas are here. The rest have no open-licence score yet; they will be added when one is published.
+True three-part writing. The hands imitate and swap material over a moving bass. Fast outer movements frame a singing slow one.
 
-## About these MIDI files
+**Keys:** BWV 528: E minor; BWV 529: C major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4, 3/8, 3/4, 6/8, 2/4.
 
-## Sources and licences
+## Chord progressions
 
-- BWV 528 Trio Sonata No.4 in E minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=780), typeset by Felix Braun. Licence: CC0 1.0 (public domain dedication).
-- BWV 529 Trio Sonata No.5 in C major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=703), typeset by Urs Metzger. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **BWV 528 - Trio Sonata No. 4 in E minor - 3 Un poc'allegro** (E minor): Em – E7 – A7/G – F#m7(b5)/E – B7/D# – Em/G – F#7 – B7 (i – I7 – IV7 – iiø7 – V7 – i – II7 – V7)
+- **BWV 529 - Trio Sonata No. 5 in C major - 1** (C major): Cmaj7 – C/E – Dm7/C – Cmaj7 – C/E – Am/C – Dm7 – Bdim/D (Imaj7 – I – ii7 – Imaj7 – I – vi – ii7 – vii°)
+
+## Level for students
+
+Diploma level. Among the hardest tests of independence for organists.
+
+## Interesting
+
+They are said to have been collected for Bach's eldest son, Wilhelm Friedemann, to practise.
+
+## Practice tip
+
+Practise in pairs: right hand and feet, left hand and feet, then both hands. Put all three together last.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Felix Braun, Urs Metzger. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

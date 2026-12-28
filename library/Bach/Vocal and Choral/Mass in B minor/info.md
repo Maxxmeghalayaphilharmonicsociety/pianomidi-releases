@@ -1,19 +1,37 @@
-# Mass in B minor
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Vocal and Choral
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-## What's in this album
+## This album
 
-- **BWV 232 – Mass in B minor**: 1 track (Score)
+Music from the Mass in B minor, Bach's last great choral work.
 
-## Completeness
+## How the music works
 
-A selection of 1 work. Only works with a checked open-licence score are included.
+Old church counterpoint beside modern arias and trumpet choruses.
 
-## About these MIDI files
+**Keys:** B minor.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 3/4.
 
-## Sources and licences
+## Chord progressions
 
-- BWV 232 Mass in B minor: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/BachJS/BWV232/BachBMinorMass/BachBMinorMass-lys). Licence: CC BY-SA 3.0.
+How these pieces begin:
+
+- **BWV 232 - Mass in B minor** (B minor): D – C#dim – D – A7/C# – F#m7/C# – Bm7/D – E7/D – A7 (III – ii° – III – VII7 – v7 – i7 – IV7 – VII7)
+
+## Level for students
+
+Diploma level for choirs. Study and listening.
+
+## Interesting
+
+As far as we know, Bach never heard the whole work.
+
+## Practice tip
+
+Follow one voice only, from the first bar to the last.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org). Licences: CC BY-SA 3.0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

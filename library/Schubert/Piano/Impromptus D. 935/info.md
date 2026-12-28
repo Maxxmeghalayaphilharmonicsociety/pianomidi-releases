@@ -1,26 +1,38 @@
-# Impromptus D. 935
+# Franz Schubert (1797–1828)
 
-**Franz Schubert** (1797–1828) · Piano
+A Viennese schoolteacher's son who wrote more than 600 songs and much piano, chamber and orchestral music. Few people outside his circle of friends knew him. He died at 31.
 
-Four impromptus (1827), published after Schubert's death.
+## This album
 
-## What's in this album
+Three of the four Impromptus of the second set. No. 1 is here in two editions.
 
-- **D. 935 – Impromptu in F minor**: 2 tracks (Piano)
-- **D. 935 – Impromptu in A-flat major**: 1 track (Piano)
-- **D. 935 – Impromptu in B major**: 1 track (Piano)
+## How the music works
 
-## Completeness
+No. 2 is a calm dance in A flat. No. 3 is a theme with variations.
 
-4 of 4 impromptus are here. The album is complete.
+**Keys:** D. 935 No. 1: F minor; D. 935 No. 1: F minor; D. 935 No. 2: A-flat major; D. 935 No. 3: B-flat major.
 
-## About these MIDI files
+**Time signatures:** 4/4, 3/8, 3/4, 2/2.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+## Chord progressions
 
-## Sources and licences
+How these pieces begin:
 
-- D. 935 Impromptu in F minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1194), typeset by Ph. Raynaud. Licence: CC0 1.0 (public domain dedication).
-- D. 935 Impromptu in F minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1689), typeset by Simon Otten. Licence: CC0 1.0 (public domain dedication).
-- D. 935 Impromptu in A-flat major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1195), typeset by Ph. Raynaud. Licence: CC0 1.0 (public domain dedication).
-- D. 935 Impromptu in B major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1721), typeset by Simon Otten. Licence: CC0 1.0 (public domain dedication).
+- **D. 935 No. 1 - Impromptu in F minor (second edition)** (F minor): Dbmaj7 – Ddim7 – C/G – Gm7(b5)/F – C7/Bb – Dbmaj7/F – Ddim7 – C (VImaj7 – vi°7 – V – iiø7 – V7 – VImaj7 – vi°7 – V)
+- **D. 935 No. 3 - Impromptu in B-flat major (Rosamunde variations)** (B-flat major): Bb – F7/C – Bb – Cm7/Eb – Cmaj7/E – F – Bb/F – F7/C (I – V7 – I – ii7 – IImaj7 – V – I – V7)
+
+## Level for students
+
+Grade 6–7 (No. 2) to diploma (No. 1).
+
+## Interesting
+
+Robert Schumann thought that the set was really a sonata in disguise.
+
+## Practice tip
+
+In No. 2, bring out the top note of each chord.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Ph. Raynaud, Simon Otten. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

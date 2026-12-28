@@ -1,31 +1,35 @@
-# Twelve Horn Duos
+# Wolfgang Amadeus Mozart (1756–1791)
 
-**Wolfgang Amadeus Mozart** (1756–1791) · Chamber
+Born in Salzburg, he played for kings and queens as a child. From 1781 he lived in Vienna as a free artist. He wrote more than 600 works in every form of his time and died at 35.
 
-## What's in this album
+## This album
 
-- **K. 487 – Untitled**: 11 tracks (scoring as in the score)
-- **K. 487 – 12 duets**: 1 track (Horn Duet)
+Twelve small duets, written in 1786.
 
-## Completeness
+## How the music works
 
-12 of 12 duos are here. The album is complete.
+Two equal parts, short dances and many horn calls in thirds and sixths.
 
-## About these MIDI files
+**Keys:** F major (5), C major (5), E minor, G major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 3/4, 2/4, 2/2, 4/4.
 
-## Sources and licences
+## Chord progressions
 
-- K. 487 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV487/no1/no1-lys). Licence: CC0 1.0 (public domain dedication).
-- K. 487 Untitled: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=391). Licence: CC0 1.0 (public domain dedication).
-- K. 487 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV487/no3/no3-lys). Licence: CC0 1.0 (public domain dedication).
-- K. 487 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV487/no4/no4-lys). Licence: CC0 1.0 (public domain dedication).
-- K. 487 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV487/no5/no5-lys). Licence: CC0 1.0 (public domain dedication).
-- K. 487 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV487/no6/no6-lys). Licence: CC0 1.0 (public domain dedication).
-- K. 487 Untitled: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=396). Licence: CC0 1.0 (public domain dedication).
-- K. 487 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV487/no9/no9-lys). Licence: CC0 1.0 (public domain dedication).
-- K. 487 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV487/no10/no10-lys). Licence: CC0 1.0 (public domain dedication).
-- K. 487 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV487/no11/no11-lys). Licence: CC0 1.0 (public domain dedication).
-- K. 487 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV487/no12/no12-lys). Licence: CC0 1.0 (public domain dedication).
-- K. 487 12 duets: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=397), typeset by Han-Wen Nienhuys. Licence: CC0 1.0 (public domain dedication).
+The openings here are woven from separate lines, and the notes alone do not prove one clear progression. So none is printed.
+
+## Level for students
+
+Intermediate to advanced (Grade 5–8).
+
+## Interesting
+
+On one of the pages Mozart noted that he wrote them while playing skittles.
+
+## Practice tip
+
+Tune every third and sixth slowly before playing in time.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Han-Wen Nienhuys. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

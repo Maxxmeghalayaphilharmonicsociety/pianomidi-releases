@@ -1,21 +1,39 @@
-# Violin Concertos
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Concertos
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-## What's in this album
+## This album
 
-- **BWV 1042 – Violin Concerto in E major**: 3 tracks (Violin and String Orchestra: Two Violins, Viola, 'Cello)
-- **BWV 1043 – Concerto for Two Violins in D minor**: 3 tracks (Violin Duet and String Orchestra: Two Violins, Viola, 'Cello)
+The Violin Concerto in E major and the Concerto for Two Violins in D minor. (2 of 3 concertos are here.)
 
-## Completeness
+## How the music works
 
-2 of 3 concertos are here. The rest have no open-licence score yet; they will be added when one is published.
+Fast, slow, fast. The slow movements often sit on a repeating bass pattern, while the solo line sings freely above.
 
-## About these MIDI files
+**Keys:** BWV 1042: E major; BWV 1043: D minor.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 3/4, 2/2, 3/8, 4/4, 12/8.
 
-## Sources and licences
+## Chord progressions
 
-- BWV 1042 Violin Concerto in E major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=29), typeset by David Chan. Licence: CC0 1.0 (public domain dedication).
-- BWV 1043 Concerto for Two Violins in D minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=3), typeset by David Chan. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **BWV 1042 - Violin Concerto in E major - 1** (E major): E – B – F#m7/E – G#m – C#7 – F#m – B7 – E (I – V – ii7 – iii – VI7 – ii – V7 – I)
+- **BWV 1043 - Concerto for Two Violins in D minor - 1 Vivace** (D minor): Bbmaj7/D – A7/G – D7/C – Am7/G – Em7/G – Gm – A7/E – Gm7/F (VImaj7 – V7 – I7 – v7 – ii7 – iv – V7 – iv7)
+- **BWV 1042 - Violin Concerto in E major - 2** (C-sharp minor): C#m – G#7/B# – C#m – F#m7 – D#m7/F# – G#7/F# – Amaj7/E – D#m7(b5) (i – V7 – i – iv7 – ii7 – V7 – VImaj7 – iiø7)
+
+## Level for students
+
+Advanced (Grade 7–8 and above).
+
+## Interesting
+
+Bach later arranged these concertos for harpsichord.
+
+## Practice tip
+
+In the Double Concerto, learn both solo parts. They constantly answer and copy each other.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by David Chan. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

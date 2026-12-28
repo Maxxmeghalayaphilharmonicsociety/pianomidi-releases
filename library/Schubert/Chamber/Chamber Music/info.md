@@ -1,19 +1,35 @@
-# Chamber Music
+# Franz Schubert (1797–1828)
 
-**Franz Schubert** (1797–1828) · Chamber
+A Viennese schoolteacher's son who wrote more than 600 songs and much piano, chamber and orchestral music. Few people outside his circle of friends knew him. He died at 31.
 
-## What's in this album
+## This album
 
-- **D. 703 – Streichquartett No. 12 “Quartettsatz” in C minor**: 1 track (String Quartet)
+The "Quartettsatz", a single movement for string quartet in C minor.
 
-## Completeness
+## How the music works
 
-A selection of 1 work. Only works with a checked open-licence score are included.
+Nervous repeated notes against a long singing theme in A flat.
 
-## About these MIDI files
+**Keys:** C minor.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 6/8.
 
-## Sources and licences
+## Chord progressions
 
-- D. 703 Streichquartett No. 12 “Quartettsatz” in C minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1196), typeset by Ph. Raynaud. Licence: CC0 1.0 (public domain dedication).
+The openings here are woven from separate lines, and the notes alone do not prove one clear progression. So none is printed.
+
+## Level for students
+
+Diploma level.
+
+## Interesting
+
+It was meant to open a full quartet. Schubert stopped after some bars of a second movement.
+
+## Practice tip
+
+Keep the repeated notes very soft, so that the melody can float.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Ph. Raynaud. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

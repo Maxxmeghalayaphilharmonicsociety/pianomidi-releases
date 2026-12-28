@@ -1,21 +1,37 @@
-# Ballades
+# Frédéric Chopin (1810–1849)
 
-**Frédéric Chopin** (1810–1849) · Piano
+Born near Warsaw, he left Poland at 20 and lived in Paris as a pianist and teacher. He wrote almost only for the piano and gave it a new, singing voice.
 
-## What's in this album
+## This album
 
-- **Op. 23 – Première Ballade**: 1 track (Piano)
-- **Op. 52 – Ballade No. 4**: 1 track (Piano)
+The First and Fourth Ballades. (2 of 4 ballades are here.)
 
-## Completeness
+## How the music works
 
-2 of 4 ballades are here. The rest have no open-licence score yet; they will be added when one is published.
+Long stories in 6/4 or 6/8. Themes return in new light and grow to a stormy ending. The First opens on an unexpected chord.
 
-## About these MIDI files
+**Keys:** Op. 23: G minor; Op. 52: F minor.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4, 6/8.
 
-## Sources and licences
+## Chord progressions
 
-- Op. 23 Première Ballade: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1959), typeset by Javier Ruiz-Alma. Licence: CC BY-SA 4.0.
-- Op. 52 Ballade No. 4: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=422), typeset by Bruce J Keeler. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **Op. 52 - Ballade No. 4 in F minor** (F minor): C/G – Dbmaj7 – Bbdim7 – Dbmaj7/Ab – Bbdim7 – Dbmaj7/Ab – Ab/C – Eb7/G (V – VImaj7 – iv°7 – VImaj7 – iv°7 – VImaj7 – III – VII7)
+
+## Level for students
+
+Diploma level.
+
+## Interesting
+
+Schumann called the First one of his favourite works by Chopin.
+
+## Practice tip
+
+Learn the endings first, slowly. They need the most time.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Javier Ruiz-Alma, Bruce J Keeler. Licences: CC BY-SA 4.0, CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

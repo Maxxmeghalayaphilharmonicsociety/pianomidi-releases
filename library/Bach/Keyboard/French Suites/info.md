@@ -1,25 +1,39 @@
-# French Suites
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Keyboard
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-Six keyboard suites in a lighter, galant manner (about 1722–1725).
+## This album
 
-## What's in this album
+The Third French Suite in B minor, with single dances from the Fifth in G major and the Sixth in E major. (3 of 6 suites are here.)
 
-- **BWV 814 – French Suite No.3 in B minor**: 6 tracks (scoring as in the score)
-- **BWV 816 – French Suite No.5 in G major**: 1 track (Harpsichord, Piano)
-- **BWV 817 – French Suite No.6 in E major**: 1 track (Harpsichord, Clavichord, Piano)
+## How the music works
 
-## Completeness
+No preludes. Light two- and three-part writing, with dances in two repeated halves.
 
-3 of 6 suites are here. The rest have no open-licence score yet; they will be added when one is published.
+**Keys:** BWV 814: B minor; BWV 816: G major; BWV 817: E major.
 
-## About these MIDI files
+**Time signatures:** 3/4, 4/4, 6/4, 2/2, 3/8.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+## Chord progressions
 
-## Sources and licences
+How these pieces begin:
 
-- BWV 814 French Suite No.3 in B minor: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/BachJS/BWV814/french-suite-3/french-suite-3-lys), typeset by Knute Snortum and Joel Mayes. Licence: CC BY-SA 4.0.
-- BWV 816 French Suite No.5 in G major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=99), typeset by Joel Mayes. Licence: CC0 1.0 (public domain dedication).
-- BWV 817 French Suite No.6 in E major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1935), typeset by Javier Ruiz-Alma. Licence: CC BY 4.0.
+- **BWV 814 - French Suite No. 3 in B minor - 3** (B minor): Bm – F#/A# – Bm – F#/A# – Bm – Em – A – Gmaj7/D (i – V – i – V – i – iv – VII – VImaj7)
+- **BWV 817 - French Suite No. 6 in E major - Polonaise** (E major): Emaj7/D# – A/C# – E/B – B7/A – G#m7 – E7/G# – A – C#m7/G# (Imaj7 – IV – I – V7 – iii7 – I7 – IV – vi7)
+- **BWV 814 - French Suite No. 3 in B minor - 6** (B minor): Bm/F# – Em7 – A7 – Dmaj7 – Bm7/A – Em7 – Dmaj7/A – E7/G# (i – iv7 – VII7 – IIImaj7 – i7 – iv7 – IIImaj7 – IV7)
+
+## Level for students
+
+Intermediate to advanced (Grade 5–8). The Polonaise in E is a good start.
+
+## Interesting
+
+The title "French" is not Bach's own.
+
+## Practice tip
+
+Begin with the Polonaise, then the Allemande in G, and leave the fast dances for last.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Knute Snortum and Joel Mayes, Joel Mayes, Javier Ruiz-Alma. Licences: CC BY 4.0, CC BY-SA 4.0, CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

@@ -1,19 +1,35 @@
-# Preludes and Fugues
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Keyboard
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-## What's in this album
+## This album
 
-- **BWV 895 – Preludio con Fuga**: 2 tracks (Harpsichord, Piano)
+A small prelude and fugue in A minor, an early work.
 
-## Completeness
+## How the music works
 
-A selection of 1 work. Only works with a checked open-licence score are included.
+Free runs and chords, then a short fugue.
 
-## About these MIDI files
+**Keys:** A minor.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4.
 
-## Sources and licences
+## Chord progressions
 
-- BWV 895 Preludio con Fuga: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=492), typeset by Andreas Scherer. Licence: CC0 1.0 (public domain dedication).
+The openings here are woven from separate lines, and the notes alone do not prove one clear progression. So none is printed.
+
+## Level for students
+
+Intermediate (Grade 5–6).
+
+## Interesting
+
+A useful step between the Little Preludes and the Well-Tempered Clavier.
+
+## Practice tip
+
+Play the prelude freely and the fugue in strict time.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Andreas Scherer. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

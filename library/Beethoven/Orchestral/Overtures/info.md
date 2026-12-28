@@ -1,19 +1,35 @@
-# Overtures
+# Ludwig van Beethoven (1770–1827)
 
-**Ludwig van Beethoven** (1770–1827) · Orchestral
+Born in Bonn, he made his name in Vienna as a pianist. He began to lose his hearing before he was thirty, and wrote some of his greatest music when he could no longer hear it. He opened the way from the Classical to the Romantic age.
 
-## What's in this album
+## This album
 
-- **Op. 72b – Aria - 'Hat man nicht auch Gold beineben'**: 1 track (Voice (Bass) and piano)
+An overture for his only opera, "Fidelio".
 
-## Completeness
+## How the music works
 
-A selection of 1 work. Only works with a checked open-licence score are included.
+A slow introduction, then a fast sonata form that grows to a triumphant ending.
 
-## About these MIDI files
+**Keys:** B-flat major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 2/4.
 
-## Sources and licences
+## Chord progressions
 
-- Op. 72b Aria - 'Hat man nicht auch Gold beineben': [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2227), typeset by Alexander Brock. Licence: CC BY-SA 4.0.
+The openings here are woven from separate lines, and the notes alone do not prove one clear progression. So none is printed.
+
+## Level for students
+
+Advanced orchestras. Study and listening.
+
+## Interesting
+
+He wrote four overtures for this one opera.
+
+## Practice tip
+
+Follow the long build-up and note when each instrument joins.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Alexander Brock. Licences: CC BY-SA 4.0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

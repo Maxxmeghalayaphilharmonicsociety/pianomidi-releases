@@ -1,19 +1,37 @@
-# Vocal Works
+# Ludwig van Beethoven (1770–1827)
 
-**Ludwig van Beethoven** (1770–1827) · Vocal and Choral
+Born in Bonn, he made his name in Vienna as a pianist. He began to lose his hearing before he was thirty, and wrote some of his greatest music when he could no longer hear it. He opened the way from the Classical to the Romantic age.
 
-## What's in this album
+## This album
 
-- **Ode to Joy**: 1 track (Voice (SATB))
+Music from the finale of the Ninth Symphony.
 
-## Completeness
+## How the music works
 
-A selection of 1 work. Only works with a checked open-licence score are included.
+The "Ode to Joy" tune moves mostly by step within five notes. That is why everyone can sing it.
 
-## About these MIDI files
+**Keys:** G major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4.
 
-## Sources and licences
+## Chord progressions
 
-- Ode to Joy: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=528), typeset by Peter Chubb. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **Op. 125 - Symphony No. 9 - Ode to Joy (choral theme)** (G major): G – Am7/G – Em7/G – Am7/E – G – D – G/B – D/A (I – ii7 – vi7 – ii7 – I – V – I – V)
+
+## Level for students
+
+From beginner level (melody alone, Grade 1).
+
+## Interesting
+
+Beethoven was almost completely deaf at the first performance in 1824. A singer had to turn him round to see the applause.
+
+## Practice tip
+
+Play the tune in several keys. It is a perfect first exercise in changing key.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Peter Chubb. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

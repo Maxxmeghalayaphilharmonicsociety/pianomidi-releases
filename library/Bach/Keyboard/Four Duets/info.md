@@ -1,25 +1,35 @@
-# Four Duets
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Keyboard
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-## What's in this album
+## This album
 
-- **BWV 802 – Duetto I**: 1 track (Harpsichord)
-- **BWV 803 – Duetto II**: 1 track (Harpsichord, Organ, Piano)
-- **BWV 804 – Duetto III**: 1 track (Harpsichord)
-- **BWV 805 – Duetto IV**: 1 track (Harpsichord)
+Four strict pieces in two voices from the third part of the Clavier-Übung.
 
-## Completeness
+## How the music works
 
-4 of 4 duets are here. The album is complete.
+Two equal lines with bold half steps, close imitation and themes that work above or below each other.
 
-## About these MIDI files
+**Keys:** BWV 802: E minor; BWV 803: F major; BWV 804: G major; BWV 805: A minor.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 3/8, 2/4, 12/8, 2/2.
 
-## Sources and licences
+## Chord progressions
 
-- BWV 802 Duetto I: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1596), typeset by H. Gillis. Licence: CC BY-SA 4.0.
-- BWV 803 Duetto II: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=360), typeset by Vit Reichel. Licence: CC0 1.0 (public domain dedication).
-- BWV 804 Duetto III: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1597), typeset by H. Gillis. Licence: CC0 1.0 (public domain dedication).
-- BWV 805 Duetto IV: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1598), typeset by H. Gillis. Licence: CC0 1.0 (public domain dedication).
+The openings here are woven from separate lines, and the notes alone do not prove one clear progression. So none is printed.
+
+## Level for students
+
+Advanced (Grade 7–8). Harder than they look.
+
+## Interesting
+
+They rise step by step in key: E minor, F major, G major, A minor.
+
+## Practice tip
+
+Play them slowly and listen to the clashes. They are meant to be there.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by H. Gillis, Vit Reichel. Licences: CC BY-SA 4.0, CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

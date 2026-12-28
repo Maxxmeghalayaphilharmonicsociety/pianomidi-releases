@@ -1,25 +1,38 @@
-# Piano Pieces
+# Ludwig van Beethoven (1770–1827)
 
-**Ludwig van Beethoven** (1770–1827) · Piano
+Born in Bonn, he made his name in Vienna as a pianist. He began to lose his hearing before he was thirty, and wrote some of his greatest music when he could no longer hear it. He opened the way from the Classical to the Romantic age.
 
-## What's in this album
+## This album
 
-- **Op. 129 – Rondo A Capriccio**: 1 track (Piano)
-- **WoO 55 – Prelude 55**: 1 track (Piano)
-- **WoO 59 – Für Elise**: 1 track (Piano)
-- **WoO 82 – Menuett 82**: 1 track (Piano)
+Short pieces, with the "Rage over a Lost Penny" and "Für Elise".
 
-## Completeness
+## How the music works
 
-A selection of 4 works. Only works with a checked open-licence score are included.
+"Für Elise" is a rondo: the main tune returns between two contrasting parts, in A minor.
 
-## About these MIDI files
+**Keys:** Op. 129: G major; WoO 55: F minor; WoO 59: A minor; WoO 82: E-flat major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 2/4, 3/2, 3/8, 3/4.
 
-## Sources and licences
+## Chord progressions
 
-- Op. 129 Rondo A Capriccio: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=498), typeset by Magnus Lewis-Smith. Licence: CC0 1.0 (public domain dedication).
-- WoO 55 Prelude 55: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=939), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- WoO 59 Für Elise: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=931), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- WoO 82 Menuett 82: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=904), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **Op. 129 - Rondo a capriccio in G major 'Rage over a Lost Penny'** (G major): G – D7 – G – Gmaj7 – Em/G – B7 – Em – A7 (I – V7 – I – Imaj7 – vi – III7 – vi – II7)
+- **WoO 55 - Prelude in F minor** (F minor): Fm – Ddim/F – Edim – Dbdim/E – F7/Eb – Bbm/Db – Ddim7 – C7 (i – vi° – vii° – vi° – I7 – iv – vi°7 – V7)
+
+## Level for students
+
+"Für Elise": Grade 5 (the first part from Grade 3). The "Rage": Grade 8.
+
+## Interesting
+
+"Für Elise" was published only in 1867, forty years after his death. Nobody knows for certain who Elise was.
+
+## Practice tip
+
+Use little pedal in the first part, and keep the left hand very light.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Magnus Lewis-Smith, Stelios Samelis. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

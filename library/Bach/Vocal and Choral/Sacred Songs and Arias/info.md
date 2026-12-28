@@ -1,33 +1,35 @@
-# Sacred Songs and Arias
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Vocal and Choral
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-## What's in this album
+## This album
 
-- **BWV 454 – Ermuntre dich, mein schwacher Geist**: 1 track (Piano)
-- **BWV 462 – Gott, wie gross ist deine Güte**: 1 track (Piano)
-- **BWV 508 – Aria**: 1 track (Trumpet)
-- **BWV 510 – Chorale setting 'Gib dich zufrieden und sei stille' in F major**: 1 track (Piano)
-- **BWV 511 – Chorale setting 'Gib dich zufrieden und sei stille' in D minor**: 1 track (Piano)
-- **BWV 512 – Chorale setting 'Gib dich zufrieden und sei stille' in E minor**: 1 track (Piano)
-- **BWV 515 – Aria**: 1 track (Harpsichord, Piano, Clavichord)
-- **BWV 516 – Aria “Warum betrübst du dich”**: 1 track (Piano)
+Songs for one voice and bass, from a songbook of 1736 and from the notebook for Anna Magdalena Bach.
 
-## Completeness
+## How the music works
 
-A selection of 8 works. Only works with a checked open-licence score are included.
+A melody and a bass line only. The player fills in the chords.
 
-## About these MIDI files
+**Keys:** BWV 454: F major; BWV 462: B-flat major; BWV 508: C major; BWV 510: F major; BWV 511: G minor; BWV 512: E minor; BWV 515: D minor; BWV 516: F minor.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4, 3/4, 2/2.
 
-## Sources and licences
+## Chord progressions
 
-- BWV 454 Ermuntre dich, mein schwacher Geist: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2106), typeset by David McNamara. Licence: CC0 1.0 (public domain dedication).
-- BWV 462 Gott, wie gross ist deine Güte: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2009), typeset by David McNamara. Licence: CC0 1.0 (public domain dedication).
-- BWV 508 Aria: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=257), typeset by Shamim Mohamed. Licence: CC0 1.0 (public domain dedication).
-- BWV 510 Chorale setting 'Gib dich zufrieden und sei stille' in F major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1006), typeset by Steven McDougall. Licence: CC0 1.0 (public domain dedication).
-- BWV 511 Chorale setting 'Gib dich zufrieden und sei stille' in D minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1009), typeset by Steven McDougall. Licence: CC0 1.0 (public domain dedication).
-- BWV 512 Chorale setting 'Gib dich zufrieden und sei stille' in E minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1010), typeset by Steven McDougall. Licence: CC0 1.0 (public domain dedication).
-- BWV 515 Aria: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=78), typeset by Allen Garvin. Licence: CC0 1.0 (public domain dedication).
-- BWV 516 Aria “Warum betrübst du dich”: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1622), typeset by Steven McDougall. Licence: CC0 1.0 (public domain dedication).
+The openings here are woven from separate lines, and the notes alone do not prove one clear progression. So none is printed.
+
+## Level for students
+
+Beginner to intermediate (Grade 2–5), for voice and keyboard.
+
+## Interesting
+
+Only a few of the melodies are thought to be Bach's own. "Bist du bei mir" is by Stölzel.
+
+## Practice tip
+
+Practise adding simple chords between melody and bass.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by David McNamara, Shamim Mohamed, Steven McDougall, Allen Garvin. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

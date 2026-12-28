@@ -1,25 +1,39 @@
-# Piano Pieces
+# Franz Schubert (1797–1828)
 
-**Franz Schubert** (1797–1828) · Piano
+A Viennese schoolteacher's son who wrote more than 600 songs and much piano, chamber and orchestral music. Few people outside his circle of friends knew him. He died at 31.
 
-## What's in this album
+## This album
 
-- **D. 733 – Trois Marches militaires**: 3 tracks (Piano)
-- **D. 817 – Ungarische Melodie**: 1 track (Piano)
-- **D. 943 – Untitled**: 1 track (Piano)
+Marches and dances, partly for four hands, with the "Hungarian Melody".
 
-## Completeness
+## How the music works
 
-A selection of 3 works. Only works with a checked open-licence score are included.
+Strong march rhythms with singing middle parts. Listen for sudden changes from major to minor.
 
-## About these MIDI files
+**Keys:** D. 733 No. 1: D major; D. 733 No. 2: G major; D. 733 No. 3: E-flat major; D. 817: B minor; D. 943: E major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 2/4, 4/4, 2/2.
 
-## Sources and licences
+## Chord progressions
 
-- D. 733 Trois Marches militaires: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1545), typeset by Ph. Raynaud. Licence: CC0 1.0 (public domain dedication).
-- D. 733 Trois Marches militaires: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1546), typeset by Ph. Raynaud. Licence: CC0 1.0 (public domain dedication).
-- D. 733 Trois Marches militaires: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1547), typeset by Ph. Raynaud. Licence: CC0 1.0 (public domain dedication).
-- D. 817 Ungarische Melodie: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=758), typeset by Felix Braun. Licence: CC0 1.0 (public domain dedication).
-- D. 943 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/SchubertF/D943/SchubertAufDemStrom/SchubertAufDemStrom-lys). Licence: CC BY-SA 3.0.
+How these pieces begin:
+
+- **D. 733 No. 2 - Marche militaire in G major** (G major): G – D7 – G – D – G – Em – F#dim/A – Em/B (I – V7 – I – V – I – vi – vii° – vi)
+- **D. 733 No. 3 - Marche militaire in E-flat major** (E-flat major): Bb – Bb7 – Eb – Bb7 – Eb – Bb7 – Eb – Bb7 (V – V7 – I – V7 – I – V7 – I – V7)
+- **D. 817 - Hungarian Melody in B minor** (B minor): Bm – F#7 – Bm – Em7/G – D – F#m/C# – C#7 – F#m (i – V7 – i – iv7 – III – v – II7 – v)
+
+## Level for students
+
+Intermediate to advanced (Grade 5–8).
+
+## Interesting
+
+The first of the three Military Marches is one of the best-known duets ever written.
+
+## Practice tip
+
+Practise duets with a metronome, and let the lower player lead the beat.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Ph. Raynaud, Felix Braun. Licences: CC BY-SA 3.0, CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

@@ -1,7 +1,11 @@
-# Christmas Carols
+# Christmas music (15th–19th century)
 
-## What's in this album
-Favourite carols in their four-part hymn-book harmony, as a church organist or a family round the piano would play them. Short hymn tunes play two or three verses. Bach's organ settings of Christmas chorales are in the companion album, Christmas Chorales and Anthems, and in Bach › Organ › Orgelbüchlein (BWV 603–612).
+Carols and hymns from many countries and centuries, sung in churches, streets and homes.
+
+## This album
+
+The best-known carols.
+
 - **Silent Night (Stille Nacht)** (Franz Xaver Gruber, 1818): first sung at Oberndorf near Salzburg, words by Joseph Mohr.
 - **O Come, All Ye Faithful (Adeste Fideles)** (John Francis Wade, c. 1744): the Latin carol that became a Christmas-morning favourite.
 - **The First Noel** (traditional English): printed in the 1820s and 1830s; its refrain sings "Noel" four times.
@@ -18,20 +22,37 @@ Favourite carols in their four-part hymn-book harmony, as a church organist or a
 - **From Heaven Above (Vom Himmel hoch)** (Martin Luther, 1539): Luther's Christmas hymn for his children.
 - **Nuż my dziś krześcijani** (traditional Polish): a lively Polish carol, "Let us Christians today...".
 
-## Music theory
-Most of these are **hymn tunes in four parts** (soprano, alto, tenor and bass): the melody is on top, the bass moves in steps and leaps that define the chords, and the inner voices fill in the harmony. Each phrase ends with a **cadence**, often perfect (V–I) at the end of a verse and imperfect (ending on V) halfway. *It Came Upon the Midnight Clear* and *Silent Night* are in compound time (6/8), which gives them their swaying feel.
+## How the music works
 
-## Proficiency needed (on piano)
+Four-line tunes with home, dominant and subdominant chords.
+
+**Keys:** 15 works in 8 keys. Most used: F major (4), B-flat major (3), A major (2), D major (2).
+
+**Time signatures:** 4/4, 6/8, 3/4, 2/4, 2/2.
+
+## Chord progressions
+
+How these pieces begin:
+
+- **Silent Night** (B-flat major): Bb – F7 – Bb – Eb – Bb – Eb – Bb – F7 (I – V7 – I – IV – I – IV – I – V7)
+- **Joy to the World** (D major): D – A – D – G – A – D – A – A7 (I – V – I – IV – V – I – V – V7)
+- **O Come All Ye Faithful** (A major): A – E – A – E/G# – A – D – A/E – E (I – V – I – V – I – IV – I – V)
+
+## Level for students
+
+Beginner to intermediate (Grade 1–4).
+
 - Away in a Manger, Silent Night, Good King Wenceslas: Grade 3–4.
 - The other hymn-tune carols: Grade 4–5 (four voices in two hands).
 
-## Recommended easy and popular pieces
-- ★ **Silent Night**, the best-known carol of all.
-- ★ **Away in a Manger**, slow and simple to follow.
-- **Joy to the World** and **O Come, All Ye Faithful**, to sing along.
+## Interesting
 
-*Performance note:* scores from the Mutopia Project (CC0, typeset by Steve Dunlop, Matt Corks, James Kilfiger and Till Rettig), with touch added by Piano Player.
+"Silent Night" was first sung in an Austrian village in 1818, with a guitar.
+
+## Practice tip
+
+Play the tune with single bass notes first, then full chords.
 
 ---
-**Level guide:** grades follow the usual 1–8 piano exam scale (ABRSM/Trinity style).
-Grades 1–3 = beginner · 4–5 = early intermediate · 6–7 = intermediate–advanced · 8 and diploma = advanced.
+
+_Scores from the Mutopia Project (CC0, typeset by Steve Dunlop, Matt Corks, James Kilfiger and Till Rettig), with touch added by Piano Player. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

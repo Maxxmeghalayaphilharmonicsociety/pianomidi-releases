@@ -1,29 +1,37 @@
-# Cello Suites
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Chamber
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-Six suites for unaccompanied cello (about 1720), each a prelude followed by dances.
+## This album
 
-## What's in this album
+Suite No. 2 in D minor and Suite No. 6 in D major, for cello alone: a prelude and a set of dances in each. (2 of 6 suites are here.)
 
-- **BWV 1008 – Cello Suite No.2 in D minor**: 7 tracks (scoring as in the score)
-- **BWV 1012 – Cello Suite No.6 in D major**: 7 tracks (Cello)
+## How the music works
 
-## Completeness
+Broken chords imply full harmony from a single line. Each dance has two repeated halves.
 
-2 of 6 suites are here. The rest have no open-licence score yet; they will be added when one is published.
+**Keys:** BWV 1008: D minor; BWV 1012: D major.
 
-## About these MIDI files
+**Time signatures:** 3/4, 4/4, 3/8, 12/8, 3/2, 6/8.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+## Chord progressions
 
-## Sources and licences
+How these pieces begin:
 
-- BWV 1008 Cello Suite No.2 in D minor: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/BachJS/BWV1008/bwv1008/bwv1008-lys). Licence: CC BY-SA 4.0.
-- BWV 1012 Cello Suite No.6 in D major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1494), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 1012 Cello Suite No.6 in D major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1503), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 1012 Cello Suite No.6 in D major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1504), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 1012 Cello Suite No.6 in D major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1505), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 1012 Cello Suite No.6 in D major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1506), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 1012 Cello Suite No.6 in D major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1507), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 1012 Cello Suite No.6 in D major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1508), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
+- **BWV 1012 - Cello Suite No. 6 in D major - 4 Sarabande** (D major): D – C#dim/G – Bm/F# – D/A – C#dim/E – D/A – Em/G – Bm/F# (I – vii° – vi – I – vii° – I – ii – vi)
+
+## Level for students
+
+From Grade 7–8 (Suite No. 2) to diploma (Suite No. 6).
+
+## Interesting
+
+The Sixth was written for an instrument with five strings. Pablo Casals made the suites famous in the 20th century.
+
+## Practice tip
+
+Block each bar into one chord and say its name, then play as written.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Hajo Dezelski. Licences: CC BY-SA 4.0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

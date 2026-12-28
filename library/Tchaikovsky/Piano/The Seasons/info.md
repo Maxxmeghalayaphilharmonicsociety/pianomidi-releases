@@ -1,25 +1,38 @@
-# The Seasons
+# Pyotr Ilyich Tchaikovsky (1840–1893)
 
-**Pyotr Ilyich Tchaikovsky** (1840–1893) · Piano
+He gave up a post in the civil service for music. His ballets, symphonies and concertos made Russian music loved all over the world.
 
-Twelve character pieces, one for each month (1876).
+## This album
 
-## What's in this album
+Three months from The Seasons, a cycle with one piece for each month. (3 of 12 months are here.)
 
-- **Op. 37 No. 1 – The Seasons - January**: 1 track (Piano)
-- **Op. 37 No. 2 – The Seasons - February**: 1 track (Piano)
-- **Op. 37 No. 8 – Август - Жатва**: 1 track (Piano)
+## How the music works
 
-## Completeness
+Three-part song forms with warm inner voices.
 
-3 of 12 months are here. The rest have no open-licence score yet; they will be added when one is published.
+**Keys:** Op. 37a No. 1: E major; Op. 37a No. 2: D major; Op. 37a No. 8: B minor.
 
-## About these MIDI files
+**Time signatures:** 3/4, 2/4, 6/8.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+## Chord progressions
 
-## Sources and licences
+How these pieces begin:
 
-- Op. 37 No. 1 The Seasons - January: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1171), typeset by Till Rettig. Licence: CC0 1.0 (public domain dedication).
-- Op. 37 No. 2 The Seasons - February: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1398), typeset by Till Rettig. Licence: CC0 1.0 (public domain dedication).
-- Op. 37 No. 8 Август - Жатва: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=803), typeset by Till Rettig. Licence: CC0 1.0 (public domain dedication).
+- **Op. 37a No. 1 - The Seasons - January: By the Fireside** (E major): F#m – E7/D – A/C# – E/G# – A – F#/A# – Bm – B7/F# (ii – I7 – IV – I – IV – II – v – V7)
+- **Op. 37a No. 2 - The Seasons - February: Carnival** (D major): D – Em7(b5)/D – D – Em7(b5)/D – D7/C – Em7(b5)/G – A/E – D (I – iiø7 – I – iiø7 – I7 – iiø7 – V – I)
+
+## Level for students
+
+Upper intermediate to advanced (Grade 6–8).
+
+## Interesting
+
+A magazine printed one piece each month in 1876, each with a few lines of poetry.
+
+## Practice tip
+
+Listen to the inner voices. They often answer the melody.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Till Rettig. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

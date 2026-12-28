@@ -1,57 +1,39 @@
-# Aylesford Pieces
+# George Frideric Handel (1685–1759)
 
-**George Frideric Handel** (1685–1759) · Keyboard
+Born in Halle only a few weeks before Bach. He learned opera in Italy and became a star in London. The two men never met.
 
-Short keyboard pieces collected in the Aylesford manuscripts.
+## This album
 
-## What's in this album
+Short dances and pieces from the Aylesford manuscripts.
 
-- **Ouvertüre**: 1 track (Harpsichord, Piano)
-- **Entrée**: 1 track (Harpsichord, Piano)
-- **Gavotte**: 1 track (Harpsichord, Piano)
-- **Toccata**: 1 track (Harpsichord, Piano)
-- **Fuga**: 1 track (Harpsichord, Piano)
-- **Impertinence**: 1 track (Harpsichord, Piano)
-- **Concerto**: 1 track (Harpsichord, Piano)
-- **Preludio**: 1 track (Harpsichord, Piano)
-- **Menuet I**: 2 tracks (Harpsichord, Piano)
-- **Menuet II (Trio)**: 2 tracks (Harpsichord, Piano)
-- **Allegro**: 1 track (Harpsichord, Piano)
-- **Menuet**: 1 track (Harpsichord, Piano)
-- **Air**: 1 track (Harpsichord, Piano)
-- **Air mit Variationen**: 1 track (Harpsichord, Piano)
-- **Allemande**: 1 track (Harpsichord, Piano)
-- **Passepied (et Menuet)**: 1 track (Harpsichord, Piano)
-- **Menuet (Trio)**: 1 track (Harpsichord, Piano)
-- **Sonatina**: 1 track (Harpsichord, Piano)
+## How the music works
 
-## Completeness
+Two or three light voices, two repeated halves and clear cadences.
 
-A selection of 18 works. Only works with a checked open-licence score are included.
+**Keys:** G minor (4), G major (3), D minor (3), A minor (3), D major (2), F major (2).
 
-## About these MIDI files
+**Time signatures:** 4/4, 3/4, 3/8.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+## Chord progressions
 
-## Sources and licences
+How these pieces begin:
 
-- Ouvertüre: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=149), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Entrée: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=150), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Gavotte: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=151), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Toccata: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=152), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Fuga: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=153), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Impertinence: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=154), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Concerto: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=155), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Preludio: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=156), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Menuet I: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=157), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Menuet I: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=163), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Menuet II (Trio): [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=158), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Menuet II (Trio): [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=164), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Allegro: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=160), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Menuet: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=161), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Air: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=162), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Air mit Variationen: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=165), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Allemande: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=166), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Passepied (et Menuet): [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=167), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Menuet (Trio): [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=168), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Sonatina: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=169), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
+- **Aylesford Pieces - 01 Ouvertüre** (G minor): Gm7 – Eb – Gm – D/F# – Gm – D7 – Gm – F/A (i7 – VI – i – V – i – V7 – i – VII)
+- **Aylesford Pieces - 11 Allegro** (D minor): Dm/A – Fmaj7/A – Dm/A – C#dim/E – Dm – Gm – C7 – F (i – IIImaj7 – i – vii° – i – iv – VII7 – III)
+- **Aylesford Pieces - 18 Passepied (et Menuet)** (A major): Amaj7/G# – E7/D – F#m7 – Emaj7/B – Dmaj7/F# – Amaj7 – E7/D – Amaj7/C# (Imaj7 – V7 – vi7 – Vmaj7 – IVmaj7 – Imaj7 – V7 – Imaj7)
+
+## Level for students
+
+Early intermediate (Grade 2–5).
+
+## Interesting
+
+Handel used some of these small pieces for teaching, and later reused the ideas in larger works.
+
+## Practice tip
+
+Good first Baroque pieces. Detach the quarter notes slightly.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Bas Wassink. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

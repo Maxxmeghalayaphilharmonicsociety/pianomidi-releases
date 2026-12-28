@@ -1,25 +1,39 @@
-# Songs and Choral Works
+# Joseph Haydn (1732–1809)
 
-**Joseph Haydn** (1732–1809) · Vocal and Choral
+The son of a wheelwright, he served the princes Esterházy for almost thirty years. There he shaped the string quartet and the symphony as we know them. He was a friend of Mozart and a teacher of Beethoven.
 
-## What's in this album
+## This album
 
-- **Austria**: 1 track (scoring as in the score)
-- **Das Lied der Deutschen**: 1 track (Choir (SATB))
-- **Der Greis**: 1 track (Choir (SATB))
-- **Tantum Ergo Sacramentum**: 1 track (Voice (SATB))
+A song, part-songs and a "Tantum ergo".
 
-## Completeness
+## How the music works
 
-A selection of 4 works. Only works with a checked open-licence score are included.
+Simple chords and clear phrases. In the part-songs, the voices play with the words.
 
-## About these MIDI files
+**Keys:** Hob. XXVc:5 - Der Greis: A major; Hob. XXVIa:43 - Das Lied der Deutschen (Kaiserhymne melody): G major; Hob. XXVIa:43 - Gott erhalte Franz den Kaiser ('Austria', hymn tune): D major; Tantum ergo: C major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4, 4/2, 3/4.
 
-## Sources and licences
+## Chord progressions
 
-- Austria: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=522), typeset by Peter Chubb. Licence: CC0 1.0 (public domain dedication).
-- Das Lied der Deutschen: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=638), typeset by Klaus Rettinghaus. Licence: CC BY 4.0.
-- Der Greis: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=986), typeset by Klaus Rettinghaus. Licence: CC BY 4.0.
-- Tantum Ergo Sacramentum: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1322), typeset by Gorgio Vicario. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **Hob. XXVIa:43 - Das Lied der Deutschen (Kaiserhymne melody)** (G major): G – D7 – G – D7 – G – C – G/B – D7/F# (I – V7 – I – V7 – I – IV – I – V7)
+- **Tantum ergo** (C major): C – F/C – Cmaj7 – F/C – C – G/D – C/E – F (I – IV – Imaj7 – IV – I – V – I – IV)
+- **Hob. XXVIa:43 - Gott erhalte Franz den Kaiser ('Austria', hymn tune)** (D major): D – A – A7 – D/A – A7 – D – G – D/F# (I – V – V7 – I – V7 – I – IV – I)
+
+## Level for students
+
+Intermediate choirs and singers.
+
+## Interesting
+
+The melody Hob. XXVIa:43 is the Emperor's Hymn, which he used again in the "Emperor" Quartet.
+
+## Practice tip
+
+Play the hymn in four parts. Each line is worth singing.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Klaus Rettinghaus, Peter Chubb, Gorgio Vicario. Licences: CC BY 4.0, CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

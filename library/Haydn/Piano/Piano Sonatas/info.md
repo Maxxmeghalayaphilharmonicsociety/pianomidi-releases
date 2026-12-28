@@ -1,25 +1,35 @@
-# Piano Sonatas
+# Joseph Haydn (1732–1809)
 
-**Joseph Haydn** (1732–1809) · Piano
+The son of a wheelwright, he served the princes Esterházy for almost thirty years. There he shaped the string quartet and the symphony as we know them. He was a friend of Mozart and a teacher of Beethoven.
 
-## What's in this album
+## This album
 
-- **Hob. XVI:27 – Sonata I**: 3 tracks (Harpsichord, Piano)
-- **Hob. XVI:28 – Sonata II**: 3 tracks (Harpsichord, Piano)
+Two piano sonatas from the 1770s. (2 of 62 sonatas are here.)
 
-## Completeness
+## How the music works
 
-2 of 62 sonatas are here. The rest have no open-licence score yet; they will be added when one is published.
+Small themes, sudden rests and humour. Sonata form in the outer movements, a minuet in the middle.
 
-## About these MIDI files
+**Keys:** Hob. XVI:27 - Piano Sonata in G major: G major; Hob. XVI:28 - Piano Sonata in E-flat major: E-flat major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 2/4, 3/4.
 
-## Sources and licences
+## Chord progressions
 
-- Hob. XVI:27 Sonata I: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=185), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Hob. XVI:27 Sonata I: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=186), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Hob. XVI:27 Sonata I: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=187), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Hob. XVI:28 Sonata II: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=210), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Hob. XVI:28 Sonata II: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=211), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
-- Hob. XVI:28 Sonata II: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=212), typeset by Bas Wassink. Licence: CC0 1.0 (public domain dedication).
+The openings here are woven from separate lines, and the notes alone do not prove one clear progression. So none is printed.
+
+## Level for students
+
+Upper intermediate (Grade 6–7).
+
+## Interesting
+
+Haydn served one princely family for almost thirty years. He said that being cut off from the world made him original.
+
+## Practice tip
+
+Count the rests exactly. The jokes depend on them.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Bas Wassink. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

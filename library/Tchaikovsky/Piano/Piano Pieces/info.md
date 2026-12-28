@@ -1,19 +1,37 @@
-# Piano Pieces
+# Pyotr Ilyich Tchaikovsky (1840–1893)
 
-**Pyotr Ilyich Tchaikovsky** (1840–1893) · Piano
+He gave up a post in the civil service for music. His ballets, symphonies and concertos made Russian music loved all over the world.
 
-## What's in this album
+## This album
 
-- **Op. 59 – Doumka**: 1 track (Piano)
+The Dumka, a Russian village scene for piano.
 
-## Completeness
+## How the music works
 
-A selection of 1 work. Only works with a checked open-licence score are included.
+Slow and sad at first, then dances and brilliant variations, and back to the sadness.
 
-## About these MIDI files
+**Keys:** C minor.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4.
 
-## Sources and licences
+## Chord progressions
 
-- Op. 59 Doumka: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=341), typeset by Vassily Checkin. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **Op. 59 - Dumka (Russian rustic scene) in C minor** (C minor): Cm – Fm/C – Cm – Gm – Cm/Eb – Bb/D – Cm/Eb – Fm/Ab (i – iv – i – v – i – VII – i – iv)
+
+## Level for students
+
+Diploma level.
+
+## Interesting
+
+"Dumka" is a kind of Slavic lament.
+
+## Practice tip
+
+Keep the opening simple. The fireworks come later.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Vassily Checkin. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

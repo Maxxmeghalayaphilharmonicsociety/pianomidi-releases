@@ -1,25 +1,38 @@
-# Sacred and Secular Choral Works
+# Wolfgang Amadeus Mozart (1756–1791)
 
-**Wolfgang Amadeus Mozart** (1756–1791) · Vocal and Choral
+Born in Salzburg, he played for kings and queens as a child. From 1781 he lived in Vienna as a free artist. He wrote more than 600 works in every form of his time and died at 35.
 
-## What's in this album
+## This album
 
-- **K. 560b – O du eselhafter Martin (Jakob)**: 2 tracks (Voice)
-- **K. 622 – Clarinet concerto**: 1 track (Orchestra: Flute, Bassoon, Horn, Violin, Alto, Cello, DoubleBass)
-- **Ave, verum corpus**: 1 track (Choir (TTBB))
-- **Abendruhe**: 1 track (Voice (SATB))
+The "Ave verum corpus", canons and a movement from the Clarinet Concerto.
 
-## Completeness
+## How the music works
 
-A selection of 4 works. Only works with a checked open-licence score are included.
+The "Ave verum" is only 46 bars long. It moves in calm chords, with a few surprising half steps.
 
-## About these MIDI files
+**Keys:** K. 560b: G major; K. 618: G major; K. 622: A major; K. Anh. C 9.10 - Abendruhe (attributed): B-flat major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4.
 
-## Sources and licences
+## Chord progressions
 
-- K. 560b O du eselhafter Martin (Jakob): [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=240), typeset by Maurizio Tomasi. Licence: CC0 1.0 (public domain dedication).
-- K. 622 Clarinet concerto: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1635), typeset by M. Leménager. Licence: CC0 1.0 (public domain dedication).
-- Ave, verum corpus: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1708), typeset by Klaus Rettinghaus. Licence: CC BY 4.0.
-- Abendruhe: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1685), typeset by Dieter Leber. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **K. 618 - Ave verum corpus** (G major): G – A7/G – Am7/G – D7/F# – Bm/F# – D7/F# – G – D (I – II7 – ii7 – V7 – iii – V7 – I – V)
+- **K. Anh. C 9.10 - Abendruhe (attributed)** (B-flat major): Bb/F – F7/C – Bb – F/A – F7/A – Bb – F7/C – Bb (I – V7 – I – V – V7 – I – V7 – I)
+
+## Level for students
+
+Choirs from intermediate level. The Clarinet Concerto is Grade 8 and above.
+
+## Interesting
+
+Mozart wrote the "Ave verum" in the last year of his life for a small-town church.
+
+## Practice tip
+
+Play the "Ave verum" in four parts, very slowly, and name each chord.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Maurizio Tomasi, Klaus Rettinghaus, M. Leménager, Dieter Leber. Licences: CC BY 4.0, CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

@@ -1,23 +1,35 @@
-# Fugues
+# Wolfgang Amadeus Mozart (1756–1791)
 
-**Wolfgang Amadeus Mozart** (1756–1791) · Piano
+Born in Salzburg, he played for kings and queens as a child. From 1781 he lived in Vienna as a free artist. He wrote more than 600 works in every form of his time and died at 35.
 
-## What's in this album
+## This album
 
-- **K. 153 – Fugue in E-flat Major-375f**: 1 track (Piano)
-- **K. 154 – Fugue in G Minor-385k**: 1 track (Piano)
-- **K. 401 – Fugue in G Minor-375e**: 1 track (Piano)
+Three fugues for keyboard.
 
-## Completeness
+## How the music works
 
-A selection of 3 works. Only works with a checked open-licence score are included.
+Strict imitation in Bach's manner, with Mozart's clear harmony.
 
-## About these MIDI files
+**Keys:** K. 153: E-flat major; K. 154: G minor; K. 401: G minor.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4.
 
-## Sources and licences
+## Chord progressions
 
-- K. 153 Fugue in E-flat Major-375f: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=424), typeset by Maurizio Tomasi. Licence: CC0 1.0 (public domain dedication).
-- K. 154 Fugue in G Minor-385k: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=425), typeset by Maurizio Tomasi. Licence: CC0 1.0 (public domain dedication).
-- K. 401 Fugue in G Minor-375e: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=423), typeset by Maurizio Tomasi. Licence: CC0 1.0 (public domain dedication).
+The openings here are woven from separate lines, and the notes alone do not prove one clear progression. So none is printed.
+
+## Level for students
+
+Advanced (Grade 7–8).
+
+## Interesting
+
+Mozart studied Bach and Handel in Vienna in the early 1780s. His wife Constanze loved fugues.
+
+## Practice tip
+
+Mark each entry of the theme and keep the other voices softer.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Maurizio Tomasi. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

@@ -1,23 +1,37 @@
-# Concertos and Romances
+# Ludwig van Beethoven (1770–1827)
 
-**Ludwig van Beethoven** (1770–1827) · Concertos
+Born in Bonn, he made his name in Vienna as a pianist. He began to lose his hearing before he was thirty, and wrote some of his greatest music when he could no longer hear it. He opened the way from the Classical to the Romantic age.
 
-## What's in this album
+## This album
 
-- **Op. 37 – Piano Concerto No. 3 in C Minor**: 1 track (Piano and Orchestra)
-- **Op. 40 – Romanze**: 1 track (Violin, Orchestra)
-- **Op. 50 – Romanze**: 1 track (Violin, Orchestra)
+The Third Piano Concerto and two Romances for violin.
 
-## Completeness
+## How the music works
 
-A selection of 3 works. Only works with a checked open-licence score are included.
+The concerto is in C minor, with its slow movement in distant E major. The Romances let one song return between contrasting parts.
 
-## About these MIDI files
+**Keys:** Op. 37: C minor; Op. 40: G major; Op. 50: F major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4.
 
-## Sources and licences
+## Chord progressions
 
-- Op. 37 Piano Concerto No. 3 in C Minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=899), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 40 Romanze: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=944), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 50 Romanze: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=911), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **Op. 50 - Romance No. 2 in F major for violin and orchestra** (F major): F – Gm/Bb – F/C – C – C7/Bb – F/A – C/E – F (I – ii – I – V – V7 – I – V – I)
+
+## Level for students
+
+Romances: Grade 7–8. Concerto: diploma.
+
+## Interesting
+
+At the first performance Beethoven played the piano part almost from memory. The pages were nearly empty.
+
+## Practice tip
+
+In the Romances, make each return of the song a little different.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Stelios Samelis. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

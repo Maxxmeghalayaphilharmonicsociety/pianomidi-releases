@@ -1,30 +1,38 @@
-# The Well-Tempered Clavier, Book II
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Keyboard
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-The second cycle through all 24 keys (about 1742), longer and more varied than Book I.
+## This album
 
-## What's in this album
+A second set of preludes and fugues, from about 1740. (4 of 24 preludes and fugues are here.)
 
-- **BWV 870 – Prelude and Fugue No.1 in C major**: 2 tracks (Harpsichord, Piano)
-- **BWV 871 – Prelude and Fugue No.2 in C minor**: 2 tracks (Harpsichord, Piano)
-- **BWV 875 – Prelude and Fugue No.6 in D minor**: 1 track (Harpsichord, Piano)
-- **BWV 878 – Prelude and Fugue No.9 in E major**: 2 tracks (Harpsichord, Piano)
+## How the music works
 
-## Completeness
+Longer and more varied than Book 1. Many preludes have two repeated halves and point towards later sonata form.
 
-4 of 24 preludes and fugues are here. The rest have no open-licence score yet; they will be added when one is published.
+**Keys:** BWV 870: C major; BWV 871: C minor; BWV 875: D minor; BWV 878: E major.
 
-## About these MIDI files
+**Time signatures:** 4/4, 2/4, 3/4, 2/1.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+## Chord progressions
 
-## Sources and licences
+How these pieces begin:
 
-- BWV 870 Prelude and Fugue No.1 in C major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=209), typeset by Jarle Fagerheim. Licence: CC0 1.0 (public domain dedication).
-- BWV 870 Prelude and Fugue No.1 in C major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2223), typeset by Urs Metzger. Licence: CC0 1.0 (public domain dedication).
-- BWV 871 Prelude and Fugue No.2 in C minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=9), typeset by Felix Braun. Licence: CC0 1.0 (public domain dedication).
-- BWV 871 Prelude and Fugue No.2 in C minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=316), typeset by Jesse Mehrbach. Licence: CC0 1.0 (public domain dedication).
-- BWV 875 Prelude and Fugue No.6 in D minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=974), typeset by Gwenaël Joret. Licence: CC0 1.0 (public domain dedication).
-- BWV 878 Prelude and Fugue No.9 in E major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1328), typeset by Gérard Gréco. Licence: CC BY-SA 4.0.
-- BWV 878 Prelude and Fugue No.9 in E major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1865), typeset by Kris Van Bruwaene. Licence: CC BY-SA 4.0.
+- **BWV 870 - Prelude and Fugue No. 1 in C major - Prelude** (C major): C – F/C – C – Fmaj7 – G7/F – Am7/E – Dm7 – G7 (I – IV – I – IVmaj7 – V7 – vi7 – ii7 – V7)
+- **BWV 871 - Prelude and Fugue No. 2 in C minor - Prelude** (C minor): C – Fm7 – Cm/Eb – Bdim/D – Cm – Fm7/Eb – Cm – Bdim (I – iv7 – i – vii° – i – iv7 – i – vii°)
+
+## Level for students
+
+Upper intermediate to diploma (Grade 6 and above).
+
+## Interesting
+
+Beethoven played the "48" as a boy, and Chopin warmed up with them.
+
+## Practice tip
+
+The preludes in C minor and D minor are a good first choice. Learn each hand alone, in groups of one bar.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Urs Metzger, Jarle Fagerheim, Jesse Mehrbach, Felix Braun, Gwenaël Joret, Kris Van Bruwaene, Gérard Gréco. Licences: CC BY-SA 4.0, CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

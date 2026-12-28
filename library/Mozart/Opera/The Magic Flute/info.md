@@ -1,35 +1,39 @@
-# The Magic Flute
+# Wolfgang Amadeus Mozart (1756–1791)
 
-**Wolfgang Amadeus Mozart** (1756–1791) · Opera
+Born in Salzburg, he played for kings and queens as a child. From 1781 he lived in Vienna as a free artist. He wrote more than 600 works in every form of his time and died at 35.
 
-Mozart's last opera (1791), a German Singspiel of fairy tale and Masonic ideals.
+## This album
 
-## What's in this album
+Numbers from the opera of 1791.
 
-- **K. 620 – 01 Overture**: 4 tracks (Voice, Orchestra)
-- **K. 620 – 04 Aria (Queen of the Night) - O zittre nicht, mein lieber Sohn**: 3 tracks (Voice, Orchestra)
-- **K. 620 – 07 Duet (Pamina, Papageno) - Bei Männern, welche Liebe fühlen**: 1 track (Voice, Orchestra)
-- **K. 620 – 09 March of the Priests**: 1 track (Voice, Orchestra)
-- **K. 620 – 13 Aria (Monostatos) - Alles fühlt der Liebe Freuden**: 1 track (Voice, Orchestra)
-- **K. 620 – 14 Aria (Queen of the Night) - Der Hölle Rache**: 1 track (Voice, Orchestra)
-- **K. 620 – 17 Aria (Pamina) - Ach, ich fühl's**: 1 track (Voice, Orchestra)
-- **K. 620 – 15 Aria (Sarastro) - In diesen heil'gen Hallen (arr. voice and piano)**: 1 track (Voice, Piano)
+## How the music works
 
-## Completeness
+Simple song forms for the bird-catcher, brilliant runs for the Queen of the Night, solemn chords in E flat for the priests.
 
-A selection of 8 works. Only works with a checked open-licence score are included.
+**Keys:** B-flat major (4), E-flat major (3), G minor (2), F major, C major, D minor.
 
-## About these MIDI files
+**Time signatures:** 2/2, 4/4, 6/8, 2/4, 3/4.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+## Chord progressions
 
-## Sources and licences
+How these pieces begin:
 
-- K. 620 01 Overture: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV620/magicflute-00-overture). Licence: CC0 1.0 (public domain dedication).
-- K. 620 04 Aria (Queen of the Night) - O zittre nicht, mein lieber Sohn: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=249), typeset by Deborah Lowrey. Licence: CC0 1.0 (public domain dedication).
-- K. 620 07 Duet (Pamina, Papageno) - Bei Männern, welche Liebe fühlen: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=259), typeset by Deborah Lowrey. Licence: CC0 1.0 (public domain dedication).
-- K. 620 09 March of the Priests: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV620/magicflute-09-march). Licence: CC0 1.0 (public domain dedication).
-- K. 620 13 Aria (Monostatos) - Alles fühlt der Liebe Freuden: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=251), typeset by Deborah Lowrey. Licence: CC0 1.0 (public domain dedication).
-- K. 620 14 Aria (Queen of the Night) - Der Hölle Rache: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=266), typeset by Deborah Lowrey. Licence: CC0 1.0 (public domain dedication).
-- K. 620 17 Aria (Pamina) - Ach, ich fühl's: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=252), typeset by Deborah Lowrey. Licence: CC0 1.0 (public domain dedication).
-- K. 620 15 Aria (Sarastro) - In diesen heil'gen Hallen (arr. voice and piano): [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2234), typeset by Alexander Brock. Licence: CC BY-SA 4.0.
+- **K. 620 - The Magic Flute - No. 7 Duet: Bei Männern, welche Liebe fühlen** (E-flat major): Eb – Bb – Eb/Bb – Bb7/D – Ebmaj7/G – Bb – Eb/G – Bb7/D (I – V – I – V7 – Imaj7 – V – I – V7)
+- **K. 620 - The Magic Flute - No. 14 Aria: Der Hölle Rache** (D minor): Dm/F – Em7/D – Dm – Edim7 – Dm/F – Eb/G – F#dim/A – Gm/Bb (i – ii7 – i – ii°7 – i – bII – iii° – iv)
+- **K. 620 - The Magic Flute - Overture 1 Adagio** (E-flat major): Eb – Cm – Eb/G – Fm7/Ab – Eb7/Bb – Ab/C – Eb/Bb – Fm7/Ab (I – vi – I – ii7 – I7 – IV – I – ii7)
+
+## Level for students
+
+From easy songs (Grade 3–4) to diploma for the Queen's arias.
+
+## Interesting
+
+The Queen's second aria climbs to a very high F.
+
+## Practice tip
+
+Choose Papageno's songs first. They are close to folk songs.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Deborah Lowrey, Alexander Brock. Licences: CC BY-SA 4.0, CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

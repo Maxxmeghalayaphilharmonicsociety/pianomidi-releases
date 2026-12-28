@@ -1,19 +1,38 @@
-# Eine kleine Nachtmusik
+# Wolfgang Amadeus Mozart (1756–1791)
 
-**Wolfgang Amadeus Mozart** (1756–1791) · Serenades and Orchestral Works
+Born in Salzburg, he played for kings and queens as a child. From 1781 he lived in Vienna as a free artist. He wrote more than 600 works in every form of his time and died at 35.
 
-## What's in this album
+## This album
 
-- **K. 525 – Serenade No.13 in G major**: 4 tracks (String orchestra)
+The serenade for strings of 1787, his most famous instrumental work.
 
-## Completeness
+## How the music works
 
-A selection of 1 work. Only works with a checked open-licence score are included.
+The first theme is simply the notes of the home chord. All four movements are short and perfectly balanced.
 
-## About these MIDI files
+**Keys:** G major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4, 3/4, 2/2.
 
-## Sources and licences
+## Chord progressions
 
-- K. 525 Serenade No.13 in G major: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV525/MozartWA-KV525/MozartWA-KV525-lys). Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **K. 525 - Serenade No. 13 in G major 'Eine kleine Nachtmusik' - 1 Allegro** (G major): G – F#dim/C – G/D – D7 – G – D7 – G – D7/A (I – vii° – I – V7 – I – V7 – I – V7)
+- **K. 525 - Serenade No. 13 in G major 'Eine kleine Nachtmusik' - 2 Romanze. Andante** (C major): C – Dm7/C – C – F/A – Em7/B – Dm7/C – C/G – G (I – ii7 – I – IV – iii7 – ii7 – I – V)
+
+## Level for students
+
+Intermediate to advanced strings (Grade 6–7). Easy piano versions from Grade 2–3.
+
+## Interesting
+
+Mozart's own list has five movements. One is lost.
+
+## Practice tip
+
+Play the opening like a trumpet call: short, bright and together.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org). Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

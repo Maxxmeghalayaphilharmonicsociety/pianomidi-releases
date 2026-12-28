@@ -1,19 +1,37 @@
-# Suite bergamasque
+# Claude Debussy (1862–1918)
 
-**Claude Debussy** (1862–1918) · Piano
+A French composer who freed harmony from the old rules. His music works with colour, light and suggestion, as painters of his time did.
 
-## What's in this album
+## This album
 
-- **L. 75 – Suite Bergamasque – Clair de Lune**: 1 track (Piano)
+"Clair de lune" from the Suite bergamasque. (1 of 4 movements are here.)
 
-## Completeness
+## How the music works
 
-1 of 4 movements are here. The rest have no open-licence score yet; they will be added when one is published.
+D flat major in 9/8. Floating chords, long held bass notes, and a melody without heavy beats.
 
-## About these MIDI files
+**Keys:** C-sharp major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 9/8.
 
-## Sources and licences
+## Chord progressions
 
-- L. 75 Suite Bergamasque – Clair de Lune: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1778), typeset by Keith OHara. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **L. 75 - Suite bergamasque - 3 Clair de lune** (C-sharp major): C#/E# – F#dim7 – A#m7/E# – G#7/D# – D#m7/C# – G#7/B# – D#m7/A# – E#7/A (I – iv°7 – vi7 – V7 – ii7 – V7 – ii7 – III7)
+
+## Level for students
+
+Advanced (Grade 7–8).
+
+## Interesting
+
+The title, "moonlight", comes from a poem by Verlaine.
+
+## Practice tip
+
+Count the long notes exactly at first. The freedom comes later.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Keith OHara. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

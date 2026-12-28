@@ -1,19 +1,37 @@
-# Christmas Oratorio
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Vocal and Choral
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-## What's in this album
+## This album
 
-- **BWV 248 – Christmas Oratorio**: 1 track (Choir (SATB))
+Music from the Christmas Oratorio of 1734–35.
 
-## Completeness
+## How the music works
 
-A selection of 1 work. Only works with a checked open-licence score are included.
+Bright, simple harmony with an active bass.
 
-## About these MIDI files
+**Keys:** G major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4.
 
-## Sources and licences
+## Chord progressions
 
-- BWV 248 Christmas Oratorio: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1900), typeset by Joram Berger. Licence: CC BY-SA 4.0.
+How these pieces begin:
+
+- **BWV 248 - Christmas Oratorio** (G major): Gmaj7/F# – Cmaj7/E – D7 – Em7/G – D/F# – A7 – D – B7/Eb (Imaj7 – IVmaj7 – V7 – vi7 – V – II7 – V – III7)
+
+## Level for students
+
+Keyboard Grade 4–6.
+
+## Interesting
+
+The oratorio is really six cantatas, one for each feast day from Christmas to Epiphany.
+
+## Practice tip
+
+Excellent sight-reading for the season.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Joram Berger. Licences: CC BY-SA 4.0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

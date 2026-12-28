@@ -1,21 +1,37 @@
-# Flute Sonatas and Partita
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Chamber
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-## What's in this album
+## This album
 
-- **BWV 1013 – Partita for Solo Flute in A minor**: 4 tracks (Flute)
-- **BWV 1030 – Flute Sonata in B minor**: 3 tracks (Flute and Harpsichord)
+The Partita for flute alone and the great Sonata in B minor for flute and keyboard.
 
-## Completeness
+## How the music works
 
-A selection of 2 works. Only works with a checked open-licence score are included.
+In the Partita, one flute line carries melody and harmony together. In the Sonata, the keyboard's right hand is an equal partner.
 
-## About these MIDI files
+**Keys:** BWV 1013: A minor; BWV 1030: B minor.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4, 3/4, 2/4, 6/8, 2/2.
 
-## Sources and licences
+## Chord progressions
 
-- BWV 1013 Partita for Solo Flute in A minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1528), typeset by Jacob Shapiro. Licence: CC0 1.0 (public domain dedication).
-- BWV 1030 Flute Sonata in B minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=645), typeset by Urs Metzger. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **BWV 1030 - Flute Sonata in B minor - 2** (B minor): Bm7/F# – A7 – D – Cmaj7/G – B7 – Em7/D – A7/C# – E7/B (i7 – VII7 – III – bIImaj7 – I7 – iv7 – VII7 – IV7)
+
+## Level for students
+
+Advanced (Grade 8 to diploma).
+
+## Interesting
+
+The Partita leaves the player almost no place to breathe.
+
+## Practice tip
+
+Mark your breaths first, always after a chord note on the beat.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Jacob Shapiro, Urs Metzger. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

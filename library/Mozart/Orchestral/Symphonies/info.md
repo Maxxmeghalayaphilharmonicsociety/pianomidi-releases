@@ -1,23 +1,37 @@
-# Symphonies
+# Wolfgang Amadeus Mozart (1756–1791)
 
-**Wolfgang Amadeus Mozart** (1756–1791) · Orchestral
+Born in Salzburg, he played for kings and queens as a child. From 1781 he lived in Vienna as a free artist. He wrote more than 600 works in every form of his time and died at 35.
 
-## What's in this album
+## This album
 
-- **K. 130 – Symphony nr. 18 in F major**: 3 tracks (Orchestra: Flutes, Horns, Violins, Viola, Cello and Bass)
-- **K. 183 – Symphony No. 25 ( 1st Movement )**: 1 track (Orchestra: Oboes, Horns, Violins, Viola, 'Cello, Bass)
-- **K. 183 – Symphony No. 25 ( 2nd Movement )**: 1 track (Orchestra: Oboes, Horns, Violins, Viola, 'Cello, Bass)
+An early symphony in F and the "Little" G minor Symphony.
 
-## Completeness
+## How the music works
 
-A selection of 3 works. Only works with a checked open-licence score are included.
+The G minor symphony opens with restless off-beat notes and wide leaps. The minor key was rare for a symphony then.
 
-## About these MIDI files
+**Keys:** K. 130: F major; K. 183: G minor.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4, 3/4, 2/4.
 
-## Sources and licences
+## Chord progressions
 
-- K. 130 Symphony nr. 18 in F major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=346), typeset by Maurizio Tomasi. Licence: CC0 1.0 (public domain dedication).
-- K. 183 Symphony No. 25 ( 1st Movement ): [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1380), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- K. 183 Symphony No. 25 ( 2nd Movement ): [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1381), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **K. 183 - Symphony No. 25 in G minor - 2 Andante** (B-flat major): Gm7/D – Eb – Fm – Bb7 – Abmaj7/Eb – Bb7 – Cm7/G – Ab (vi7 – IV – v – I7 – bVIImaj7 – I7 – ii7 – bVII)
+
+## Level for students
+
+Advanced orchestras. Study and listening.
+
+## Interesting
+
+He wrote the G minor symphony at 17. The film "Amadeus" opens with it.
+
+## Practice tip
+
+Count the off-beats aloud before you play.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Maurizio Tomasi, Stelios Samelis. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

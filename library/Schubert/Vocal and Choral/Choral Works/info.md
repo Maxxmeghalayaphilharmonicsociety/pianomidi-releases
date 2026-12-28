@@ -1,19 +1,37 @@
-# Choral Works
+# Franz Schubert (1797–1828)
 
-**Franz Schubert** (1797–1828) · Vocal and Choral
+A Viennese schoolteacher's son who wrote more than 600 songs and much piano, chamber and orchestral music. Few people outside his circle of friends knew him. He died at 31.
 
-## What's in this album
+## This album
 
-- **D. 706 – Psalm 23**: 1 track (Choir SSAA, Piano)
+Psalm 23, "The Lord is my shepherd", for four voices and piano.
 
-## Completeness
+## How the music works
 
-A selection of 1 work. Only works with a checked open-licence score are included.
+Soft chords over rippling broken chords, with gentle moves to distant keys.
 
-## About these MIDI files
+**Keys:** A-flat major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 2/2.
 
-## Sources and licences
+## Chord progressions
 
-- D. 706 Psalm 23: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1135), typeset by Ph. Raynaud. Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **D. 706 - Psalm 23 (Gott ist mein Hirt)** (A-flat major): Ab – Fm7/Ab – Abmaj7 – Db/Ab – Ab – Eb7 – Fm/Ab – Ab (I – vi7 – Imaj7 – IV – I – V7 – vi – I)
+
+## Level for students
+
+Intermediate to advanced choirs.
+
+## Interesting
+
+It was written for the pupils of a singing teacher in Vienna, Anna Fröhlich.
+
+## Practice tip
+
+Keep the piano as smooth as water.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Ph. Raynaud. Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

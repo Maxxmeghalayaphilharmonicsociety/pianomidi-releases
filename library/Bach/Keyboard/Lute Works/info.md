@@ -1,39 +1,37 @@
-# Lute Works
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Keyboard
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-## What's in this album
+## This album
 
-- **BWV 996 – Bourrée in E Minor**: 1 track (Lute or Lute-Harpischord (Lautenwerk))
-- **BWV 997 – Preludio**: 1 track (Guitar)
-- **BWV 997 – Suite in C Minor for Lute (trans. to A minor)**: 5 tracks (Lute, Guitar)
-- **BWV 998 – Fuge**: 1 track (Clavier)
-- **BWV 999 – Prelude**: 1 track (Lute, Guitar)
-- **BWV 1006a – Lute Suite in E major**: 7 tracks (Piano)
+Suites and pieces for lute, today mostly played on the guitar.
 
-## Completeness
+## How the music works
 
-A selection of 6 works. Only works with a checked open-licence score are included.
+Thin, open texture where broken chords suggest several voices. BWV 998 joins a prelude, a fugue and an allegro in E flat.
 
-## About these MIDI files
+**Keys:** BWV 996: E minor; BWV 997: C minor; BWV 997: C minor; BWV 998: E-flat major; BWV 999: D minor; BWV 1006a: E major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4, 3/4, 6/8, 2/2, 6/4.
 
-## Sources and licences
+## Chord progressions
 
-- BWV 996 Bourrée in E Minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1743), typeset by Rudy Matela. Licence: CC0 1.0 (public domain dedication).
-- BWV 997 Preludio: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=44), typeset by Ian C. Williamson. Licence: CC0 1.0 (public domain dedication).
-- BWV 997 Suite in C Minor for Lute (trans. to A minor): [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=50), typeset by David Megginson. Licence: CC0 1.0 (public domain dedication).
-- BWV 997 Suite in C Minor for Lute (trans. to A minor): [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=51), typeset by David Megginson. Licence: CC0 1.0 (public domain dedication).
-- BWV 997 Suite in C Minor for Lute (trans. to A minor): [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=52), typeset by David Megginson. Licence: CC0 1.0 (public domain dedication).
-- BWV 997 Suite in C Minor for Lute (trans. to A minor): [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=53), typeset by David Megginson. Licence: CC0 1.0 (public domain dedication).
-- BWV 997 Suite in C Minor for Lute (trans. to A minor): [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=54), typeset by David Megginson. Licence: CC0 1.0 (public domain dedication).
-- BWV 998 Fuge: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1627), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 999 Prelude: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=60), typeset by Jakob Bagterp. Licence: CC0 1.0 (public domain dedication).
-- BWV 1006a Lute Suite in E major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1476), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 1006a Lute Suite in E major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1477), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 1006a Lute Suite in E major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1480), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 1006a Lute Suite in E major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1481), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 1006a Lute Suite in E major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1482), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 1006a Lute Suite in E major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1483), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
-- BWV 1006a Lute Suite in E major: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1484), typeset by Hajo Dezelski. Licence: CC BY-SA 4.0.
+How these pieces begin:
+
+- **BWV 1006a - Lute Suite in E major - 7 Gigue** (E major): E – F#m7 – B7/D# – E – Amaj7 – D#m7(b5)/F# – Emaj7/B – C#m (I – ii7 – V7 – I – IVmaj7 – viiø7 – Imaj7 – vi)
+
+## Level for students
+
+Advanced (Grade 7 and above) on guitar. The C minor Prelude suits Grade 5–6.
+
+## Interesting
+
+Bach owned a lute-harpsichord, a keyboard that sounded like a lute.
+
+## Practice tip
+
+Let the bass notes ring as long as you can.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Rudy Matela, Ian C. Williamson, David Megginson, Hajo Dezelski, Jakob Bagterp. Licences: CC BY-SA 4.0, CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

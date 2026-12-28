@@ -1,34 +1,39 @@
-# Preludes, Toccatas and Fugues
+# Johann Sebastian Bach (1685–1750)
 
-**Johann Sebastian Bach** (1685–1750) · Organ
+Born in Eisenach into a large family of musicians and orphaned at ten. He worked as organist and court musician in Arnstadt, Mühlhausen, Weimar and Cöthen, and from 1723 as cantor of St Thomas in Leipzig. In his lifetime he was famous mainly as an organist. Today he stands at the centre of Western music.
 
-## What's in this album
+## This album
 
-- **BWV 533 – Prélude en mi mineur**: 1 track (Organ)
-- **BWV 536 – Prélude et fugue en la majeur**: 2 tracks (Organ)
-- **BWV 542 – Fantasia et Fuga**: 2 tracks (Organ)
-- **BWV 544 – Praeludium et Fuga**: 2 tracks (Organ)
-- **BWV 549 – Prélude de Prélude et Fugue en Ut mineur**: 1 track (Organ)
-- **BWV 565 – Toccata and Fugue in D minor**: 1 track (Organ)
-- **BWV 568 – Präludium XII**: 1 track (Organ)
-- **BWV 582 – Passacaglia and Fugue in C minor**: 2 tracks (Organ)
+Great preludes and fugues for organ, with the Passacaglia in C minor.
 
-## Completeness
+## How the music works
 
-A selection of 8 works. Only works with a checked open-licence score are included.
+Free openings, then fugues where one theme enters in each voice. The Passacaglia repeats an eight-bar bass twenty times and ends in a fugue.
 
-## About these MIDI files
+**Keys:** BWV 533: E minor; BWV 536: A major; BWV 542: G minor; BWV 544: B minor; BWV 549: C minor; BWV 565: D minor; BWV 568: G major; BWV 582: C minor.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4, 3/4, 6/8.
 
-## Sources and licences
+## Chord progressions
 
-- BWV 533 Prélude en mi mineur: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1843), typeset by Pierre Pouillon. Licence: CC0 1.0 (public domain dedication).
-- BWV 536 Prélude et fugue en la majeur: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=954), typeset by Gérard Gréco. Licence: CC BY-SA 4.0.
-- BWV 542 Fantasia et Fuga: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=984), typeset by Urs Metzger. Licence: CC0 1.0 (public domain dedication).
-- BWV 544 Praeludium et Fuga: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1624), typeset by Urs Metzger. Licence: CC BY-SA 4.0.
-- BWV 549 Prélude de Prélude et Fugue en Ut mineur: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1202), typeset by Pierre Pouillon. Licence: Public domain.
-- BWV 565 Toccata and Fugue in D minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1780), typeset by Anonymous. Licence: CC0 1.0 (public domain dedication).
-- BWV 568 Präludium XII: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2197), typeset by Alexander Brock. Licence: CC BY-SA 4.0.
-- BWV 582 Passacaglia and Fugue in C minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=741), typeset by Urs Metzger. Licence: CC0 1.0 (public domain dedication).
-- BWV 582 Passacaglia and Fugue in C minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=741), typeset by Carl M. Bolstad. Licence: CC BY 4.0.
+How these pieces begin:
+
+- **BWV 533 - Prelude and Fugue in E minor - Prelude** (E minor): Em/B – F#dim/A – Em – B – Em – Am – F#m7/E – Am7(b5) (i – ii° – i – V – i – iv – ii7 – ivø7)
+- **BWV 568 - Prelude in G major** (G major): G – Am – Gmaj7 – Am7/G – G – Em – A7/E – Dmaj7 (I – ii – Imaj7 – ii7 – I – vi – II7 – Vmaj7)
+- **BWV 536 - Prelude and Fugue in A major - 1 Prelude** (A major): A – D/A – G#dim/B – A – D/A – A7 – Bm7/A – A (I – IV – vii° – I – IV – I7 – ii7 – I)
+
+## Level for students
+
+Diploma level for most. The smaller ones start around Grade 6–7.
+
+## Interesting
+
+The first half of the Passacaglia's bass is very close to a theme by the French organist André Raison.
+
+## Practice tip
+
+Learn the bass of the Passacaglia by heart first.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Pierre Pouillon, Gérard Gréco, Urs Metzger, Anonymous, Alexander Brock, Carl M. Bolstad. Licences: CC BY 4.0, CC BY-SA 4.0, CC0, public domain. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

@@ -1,39 +1,39 @@
-# Préludes
+# Sergei Rachmaninoff (1873–1943)
 
-**Sergei Rachmaninoff** (1873–1943) · Piano
+One of the greatest pianists of his time, with very large hands. He left Russia after the revolution of 1917 and lived mainly in the United States, playing concerts and composing little.
 
-Préludes from Op. 3 and Op. 23.
+## This album
 
-## What's in this album
+The Prélude in C sharp minor and preludes from Op. 23. (10 of 24 préludes are here.)
 
-- **Op. 3 No. 2 – Prelude in C# minor**: 1 track (Piano)
-- **Op. 23 – Prelude I**: 1 track (Piano)
-- **Op. 23 – Prelude II**: 1 track (Piano)
-- **Op. 23 – Prelude III**: 1 track (Piano)
-- **Op. 23 – Prelude IV**: 1 track (Piano)
-- **Op. 23 – Prelude V**: 1 track (Piano)
-- **Op. 23 – Prelude VI**: 1 track (Piano)
-- **Op. 23 – Prelude VIII**: 1 track (Piano)
-- **Op. 23 – Prelude IX**: 1 track (Piano)
-- **Op. 23 – Prelude X**: 1 track (Piano)
+## How the music works
 
-## Completeness
+Heavy bell-like chords, wide left-hand figures and melodies that move by step.
 
-10 of 24 préludes are here. The rest have no open-licence score yet; they will be added when one is published.
+**Keys:** 10 works in 10 keys.
 
-## About these MIDI files
+**Time signatures:** 4/4, 3/4, 3/2.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+## Chord progressions
 
-## Sources and licences
+How these pieces begin:
 
-- Op. 3 No. 2 Prelude in C# minor: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2033), typeset by Petro Kostandy. Licence: CC BY-SA 4.0.
-- Op. 23 Prelude I: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1958), typeset by Abel Cheung. Licence: CC BY-SA 4.0.
-- Op. 23 Prelude II: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1960), typeset by Abel Cheung. Licence: CC BY-SA 4.0.
-- Op. 23 Prelude III: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1990), typeset by Abel Cheung. Licence: CC BY-SA 4.0.
-- Op. 23 Prelude IV: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1993), typeset by Abel Cheung. Licence: CC BY-SA 4.0.
-- Op. 23 Prelude V: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2001), typeset by Joram Berger. Licence: CC BY-SA 4.0.
-- Op. 23 Prelude VI: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1996), typeset by Abel Cheung. Licence: CC BY-SA 4.0.
-- Op. 23 Prelude VIII: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2057), typeset by Glen Larsen. Licence: CC BY-SA 4.0.
-- Op. 23 Prelude IX: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2052), typeset by Joram Berger. Licence: CC BY-SA 4.0.
-- Op. 23 Prelude X: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2058), typeset by Joshua Nichols. Licence: CC BY-SA 4.0.
+- **Op. 3 No. 2 - Prelude in C-sharp minor** (C-sharp minor): A – C#m/G# – D7/A – G#7 – C#m – D7/A – G#7 – C#m (VI – i – bII7 – V7 – i – bII7 – V7 – i)
+- **Op. 23 No. 2 - Prelude in B-flat major** (B-flat major): Bb – Dm7/F – F/C – Ddim – Em7(b5) – Ebdim – Bb/F – Dm/F (I – iii7 – V – iii° – #ivø7 – iv° – I – iii)
+- **Op. 23 No. 1 - Prelude in F-sharp minor** (F-sharp minor): F#m – F# – F#7/A# – Gmaj7 – D7/B# – F#m/C# – C#7 – Dmaj7/A (i – I – I7 – bIImaj7 – VI7 – i – V7 – VImaj7)
+
+## Level for students
+
+Grade 8 to diploma. The slow D major, Op. 23 No. 4, is a good beginning.
+
+## Interesting
+
+The C sharp minor Prélude, written at 19, became so popular that he grew tired of having to play it.
+
+## Practice tip
+
+Divide big chords calmly between the hands, and use the weight of your arm.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Petro Kostandy, Abel Cheung, Joram Berger, Glen Larsen, Joshua Nichols. Licences: CC BY-SA 4.0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

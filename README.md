@@ -3,7 +3,7 @@
 Free classical MIDI files for the Meghalaya Philharmonic Society Piano Player, and for anyone else who wants them.
 
 - 897 tracks in 103 albums: Bach, Vivaldi, Handel, Mozart, Haydn, Beethoven, Schubert, Chopin, Brahms, Tchaikovsky, Rachmaninoff and Debussy.
-- Folders go `library/<Composer>/<Genre>/<Album>/`. Each album has a `cover.jpg` and an `info.md` with notes about the work, the typesetter and a link to the source score.
+- Folders go `library/<Composer>/<Genre>/<Album>/`. Each album has a `cover.jpg`, an `info.md` with notes (the composer, how the music works, keys, chords, level, tips) and a `credits.md` with the typesetter and a link to each source score.
 - Every file was rendered from a [Mutopia Project](https://www.mutopiaproject.org/) LilyPond score, except the *Notebooks for Anna Magdalena Bach* album, sequenced by Lory Werths and shared with permission, and the *Cello Favourites* album (Arrangements), new ensemble arrangements by Marc Nongmaithem, shared with permission.
 - Each album also has a `playlist.m3u` (UTF-8, paths relative to the album folder, lengths in seconds), and `library/all.m3u` lists every piece.
 - `manifest.csv` lists every file with its licence, typesetter and source. `index.json` is the same catalogue in the shape the Piano Player reads: each composer has a full name, years and a portrait (`portraits/`) or an emblem, and each album a subtitle, a catalogue line and every track's length (`ms`). The Piano Player draws the album covers from these, in the colours of the look you pick; `cover.jpg` is the same cover in the dark Baroque look.
@@ -16,7 +16,7 @@ Free classical MIDI files for the Meghalaya Philharmonic Society Piano Player, a
 
 ## Licences
 
-Each file keeps the licence of the score it came from (see `manifest.csv` and each album's `info.md`):
+Each file keeps the licence of the score it came from (see `manifest.csv` and each album's `credits.md`):
 
 | Licence | Files |
 |---|---|

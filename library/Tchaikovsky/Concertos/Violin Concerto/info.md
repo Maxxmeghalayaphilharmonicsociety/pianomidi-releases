@@ -1,19 +1,37 @@
-# Violin Concerto
+# Pyotr Ilyich Tchaikovsky (1840–1893)
 
-**Pyotr Ilyich Tchaikovsky** (1840–1893) · Concertos
+He gave up a post in the civil service for music. His ballets, symphonies and concertos made Russian music loved all over the world.
 
-## What's in this album
+## This album
 
-- **Op. 35 – Untitled**: 3 tracks (scoring as in the score)
+The Violin Concerto in D major of 1878.
 
-## Completeness
+## How the music works
 
-A selection of 1 work. Only works with a checked open-licence score are included.
+A long lyrical first movement, a sad song in G minor and a wild Russian dance.
 
-## About these MIDI files
+**Keys:** D major.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+**Time signatures:** 4/4, 3/4, 2/4.
 
-## Sources and licences
+## Chord progressions
 
-- Op. 35 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/TchaikovskyPI/O35/tchai_op35/tchai_op35-lys). Licence: CC0 1.0 (public domain dedication).
+How these pieces begin:
+
+- **Op. 35 - Violin Concerto in D major - 2 Canzonetta. Andante** (G minor): D – Cm – Bb – Cm7/Eb – Ebdim7 – Bb – Am7(b5)/C – Gm/Bb (V – iv – III – iv7 – vi°7 – III – iiø7 – i)
+
+## Level for students
+
+Diploma level.
+
+## Interesting
+
+One famous player at first called it too difficult, and a critic wrote that the music "stinks". Today it is one of the most played.
+
+## Practice tip
+
+Listen for the small folk-like repeats in the finale.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org). Licences: CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._

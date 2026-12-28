@@ -1,65 +1,39 @@
-# Piano Sonatas
+# Ludwig van Beethoven (1770–1827)
 
-**Ludwig van Beethoven** (1770–1827) · Piano
+Born in Bonn, he made his name in Vienna as a pianist. He began to lose his hearing before he was thirty, and wrote some of his greatest music when he could no longer hear it. He opened the way from the Classical to the Romantic age.
 
-Movements from Beethoven's 32 piano sonatas, from Op. 2 to Op. 111.
+## This album
 
-## What's in this album
+Sonatas from Op. 2 No. 1 to Op. 90, with the Horn Sonata and the variations on "God Save the King". (14 of 32 sonatas are here.)
 
-- **Op. 2 No. 1 – Piano Sonata**: 3 tracks (Piano)
-- **Op. 2 No. 1 – Piano Sonata No.1**: 1 track (Piano)
-- **Op. 10 No. 1 – Sonate**: 2 tracks (Piano)
-- **Op. 10 No. 2 – Sonate**: 3 tracks (Piano)
-- **Op. 13 – Sonata No. 8 “Pathétique”**: 1 track (Piano)
-- **Op. 13 – Sonata No. 8 'Pathétique'**: 2 tracks (Piano)
-- **Op. 17 – Untitled**: 1 track (Piano)
-- **Op. 27 No. 2 – Sonata No. 14, 'Moonlight'**: 1 track (Piano)
-- **Op. 31 No. 2 – Piano Sonata**: 2 tracks (Piano)
-- **Op. 49 No. 1 – Piano Sonata**: 2 tracks (Piano)
-- **Op. 49 No. 2 – Sonate**: 2 tracks (Piano)
-- **Op. 57 – Sonata F minor (Appassionata)**: 1 track (Piano)
-- **Op. 57 – Piano Sonata**: 1 track (Piano)
-- **Op. 78 – Piano Sonata**: 2 tracks (Piano)
-- **Op. 79 – Piano Sonata**: 3 tracks (Piano)
-- **Op. 90 – Piano Sonate**: 1 track (Piano)
-- **WoO 78 – Seven Variations 78**: 1 track (Piano)
+## How the music works
 
-## Completeness
+Sonata form with strong contrasts, sudden loud notes and wide moves between keys.
 
-14 of 32 sonatas are here. The rest have no open-licence score yet; they will be added when one is published.
+**Keys:** 14 works in 10 keys. Most used: F minor (2), C minor (2), F major (2), G major (2).
 
-## About these MIDI files
+**Time signatures:** 2/4, 3/4, 4/4, 2/2, 6/8, 9/8.
 
-Each file was made from a typeset score of the Mutopia Project (LilyPond source), so the notes, dynamics and tempo markings follow the printed edition. Keyboard pieces get a light, score-based performance shaping (phrasing, and pedal where the score asks for it or the style needs it); ensemble pieces keep their own instruments.
+## Chord progressions
 
-## Sources and licences
+How these pieces begin:
 
-- Op. 2 No. 1 Piano Sonata: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1211), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 2 No. 1 Piano Sonata: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1276), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 2 No. 1 Piano Sonata: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1277), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 2 No. 1 Piano Sonata No.1: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2070), typeset by Javier Ruiz-Alma. Licence: CC BY-SA 4.0.
-- Op. 10 No. 1 Sonate: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=778), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 10 No. 1 Sonate: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=779), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 10 No. 2 Sonate: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=992), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 10 No. 2 Sonate: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=993), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 10 No. 2 Sonate: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=994), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 13 Sonata No. 8 “Pathétique”: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=299), typeset by Chris Sawer. Licence: CC0 1.0 (public domain dedication).
-- Op. 13 Sonata No. 8 'Pathétique': [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=295), typeset by Chris Sawer. Licence: CC0 1.0 (public domain dedication).
-- Op. 13 Sonata No. 8 'Pathétique': [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=296), typeset by Chris Sawer. Licence: CC0 1.0 (public domain dedication).
-- Op. 17 Untitled: [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/BeethovenLv/O17/BeethovenHornSonata-lys). Licence: CC0 1.0 (public domain dedication).
-- Op. 27 No. 2 Sonata No. 14, 'Moonlight': [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=276), typeset by Stewart Holmes. Licence: CC BY-SA 4.0.
-- Op. 31 No. 2 Piano Sonata: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1509), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 31 No. 2 Piano Sonata: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1510), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 49 No. 1 Piano Sonata: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=912), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 49 No. 1 Piano Sonata: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=913), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 49 No. 2 Sonate: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=776), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 49 No. 2 Sonate: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=777), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 57 Sonata F minor (Appassionata): [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=288), typeset by Andreas Scherer. Licence: CC0 1.0 (public domain dedication).
-- Op. 57 Piano Sonata: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=937), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 78 Piano Sonata: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1137), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 78 Piano Sonata: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1161), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 79 Piano Sonata: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=955), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 79 Piano Sonata: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=956), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 79 Piano Sonata: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=957), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- Op. 90 Piano Sonate: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=909), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
-- WoO 78 Seven Variations 78: [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1024), typeset by Stelios Samelis. Licence: CC0 1.0 (public domain dedication).
+- **Op. 27 No. 2 - Piano Sonata No. 14 in C-sharp minor 'Moonlight'** (C-sharp minor): C#m – C#m7/B – A – D/F# – G#7 – C#m/G# – G#7 – C#m (i – i7 – VI – bII – V7 – i – V7 – i)
+- **Op. 13 - Piano Sonata No. 8 in C minor 'Pathétique' - 2 Adagio cantabile** (A-flat major): Ab – Eb7/Db – Ab/C – Eb7/G – Abmaj7/G – Bb7/F – Eb – Gm7(b5)/Db (I – V7 – I – V7 – Imaj7 – II7 – V – viiø7)
+- **Op. 2 No. 1 - Piano Sonata No. 1 in F minor - 1 Allegro** (F minor): Fm/C – C7/E – Fm/Ab – Edim/Bb – Fm/C – Bb7/Ab – Gm7(b5)/Bb – C (i – V7 – i – vii° – i – IV7 – iiø7 – V)
+
+## Level for students
+
+Grade 5–7 for the easier ones (Op. 49, Op. 79) to diploma ("Appassionata").
+
+## Interesting
+
+The name "Moonlight" is not by Beethoven. A critic compared the first movement to moonlight on a lake.
+
+## Practice tip
+
+Start with the easier sonatas. Keep a steady pulse through every loud and soft change.
+
+---
+
+_Scores: Mutopia Project (mutopiaproject.org), typeset by Stelios Samelis, Javier Ruiz-Alma, Chris Sawer, Stewart Holmes, Andreas Scherer. Licences: CC BY-SA 4.0, CC0. Every piece's source: credits.md in this album's online folder. Notes and cover: CC BY-SA 4.0, Meghalaya Philharmonic Society. Keys and chords were read from the notes by computer._
