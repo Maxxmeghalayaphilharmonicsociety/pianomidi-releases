@@ -16,9 +16,7 @@ The G minor symphony opens with restless off-beat notes and wide leaps. The mino
 
 ## Chord progressions
 
-How these pieces begin:
-
-- **K. 183 - Symphony No. 25 in G minor - 2 Andante** (B-flat major): Gm7/D – Eb – Fm – Bb7 – Abmaj7/Eb – Bb7 – Cm7/G – Ab (vi7 – IV – v – I7 – bVIImaj7 – I7 – ii7 – bVII)
+The openings here are woven from separate lines, and the notes alone do not prove one clear progression. So none is printed.
 
 ## Level for students
 

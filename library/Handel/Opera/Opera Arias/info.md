@@ -19,8 +19,8 @@ Main part, contrasting part, and the main part again with free decoration. One m
 How these pieces begin:
 
 - **HWV 41 - Se potessero i sospir' miei** (F major): F – Edim/G – F – Bb – Ebmaj7/G – F7 – Bb – C7 (I – vii° – I – IV – bVIImaj7 – I7 – IV – V7)
+- **HWV 10 - Silla - La vendetta è un cibo** (G minor): Gm – Eb – Cm – Gm – D7/F# – Am7(b5)/G – Bb – F/A (i – VI – iv – i – V7 – iiø7 – III – VII)
 - **HWV 23 - Riccardo primo - Agitato da fiere tempeste** (B-flat major): Bb – F/A – Gm7 – Cm7/Eb – F7 – Gm7 – Cm7/Eb – F7 (I – V – vi7 – ii7 – V7 – vi7 – ii7 – V7)
-- **HWV 39 - Sol la brama di vendetta** (G minor): Gm – Cm/Eb – D – Gm/Bb – D/F# – Gm – Cm7 – F/A (i – iv – V – i – V – i – iv7 – VII)
 
 ## Level for students
 

@@ -19,8 +19,8 @@ Four equal voices. Sonata form first, then a slow movement, a minuet and a livel
 How these pieces begin:
 
 - **K. 158 - String Quartet No. 5 in F major - 1** (F major): F – D7/F# – Gm – Edim – F – Dm/A – Bb – F/C (I – VI7 – ii – vii° – I – vi – IV – I)
-- **K. 421 - String Quartet No. 15 in D minor - 1 Allegro moderato** (D minor): Dm – Dm7/C – Bb – Dm/A – Gm7 – Gdim7 – A7 – Gm7/D (i – i7 – VI – i – iv7 – iv°7 – V7 – iv7)
-- **K. 428 - String Quartet No. 16 in E-flat major - 4 Allegro vivace** (E-flat major): Eb – Ab – Bb7 – Eb/G – Ab – Bb7 – Eb – Bb7 (I – IV – V7 – I – IV – V7 – I – V7)
+- **K. 387 - String Quartet No. 14 in G major - 3 Andante cantabile** (C major): C/G – Cmaj7/G – Fmaj7/E – C – D7/F# – G7 – Am7/C – Gm7/F (I – Imaj7 – IVmaj7 – I – II7 – V7 – vi7 – v7)
+- **K. 458 - String Quartet No. 17 in B-flat major 'Hunt' - 3 Adagio** (B-flat major): Eb – Bb7/D – Eb – Cm – Bb/D – Eb – C7/Bb – Fm/Ab (IV – I7 – IV – ii – I – IV – II7 – v)
 
 ## Level for students
 

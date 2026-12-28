@@ -19,8 +19,8 @@ The preludes explore one figure each. The fugues have two to five voices. The C 
 How these pieces begin:
 
 - **BWV 846 - Prelude and Fugue No. 1 in C major - Prelude** (C major): C – Dm7/C – G7/B – C – Am/C – D7/C – G/B – Cmaj7/B (I – ii7 – V7 – I – vi – II7 – V – Imaj7)
-- **BWV 855 - Prelude and Fugue No. 10 in E minor - Prelude** (E minor): Em – F#m7(b5)/E – B7/D# – Em – Am7/G – F#m7(b5)/E – Gmaj7/F# – Em7/D (i – iiø7 – V7 – i – iv7 – iiø7 – IIImaj7 – i7)
 - **BWV 847 - Prelude and Fugue No. 2 in C minor - Prelude** (C minor): Cm – Fm/C – Fm7/C – Cm – Abmaj7/C – D7/C – Gm/Bb – C7/Bb (i – iv – iv7 – i – VImaj7 – II7 – v – I7)
+- **BWV 851 - Prelude and Fugue No. 6 in D minor - Prelude** (D minor): Dm – Em7(b5)/D – Dm – Gm – C – F – Gm – Am (i – iiø7 – i – iv – VII – III – iv – v)
 
 ## Level for students
 

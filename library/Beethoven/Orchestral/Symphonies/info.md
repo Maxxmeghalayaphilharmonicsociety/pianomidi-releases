@@ -18,7 +18,6 @@ The Fifth builds a whole movement from four notes. The slow movement of the Seve
 
 How these pieces begin:
 
-- **Op. 67 - Symphony No. 5 in C minor - 2** (C minor): Ab – Dbmaj7/Ab – Bbm – C7/G – F/C – Eb7/Bb – Ab/Eb – Abmaj7/Eb (VI – bIImaj7 – vii – I7 – IV – III7 – VI – VImaj7)
 - **Op. 92 - Symphony No. 7 in A major - 1** (A major): A – F#m/A – E/G# – E7/G# – A7/G – D/F# – G7/F – C/E (I – vi – V – V7 – I7 – IV – bVII7 – bIII)
 - **Op. 92 - Symphony No. 7 in A major - 2 Allegretto** (A minor): Am – E/G# – Am – Am7 – G – C – B – Bm (i – V – i – i7 – VII – III – II – ii)
 

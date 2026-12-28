@@ -18,7 +18,6 @@ Pairs of settings on the main Lutheran hymns, one large and one small, in styles
 
 How these pieces begin:
 
-- **BWV 673 - Christe, aller Welt Trost** (E minor): C/G – D7/A – Cmaj7/E – Dm7/F – G7/F – Fmaj7/E – G7/D – C/E (VI – VII7 – VImaj7 – vii7 – III7 – bIImaj7 – III7 – VI)
 - **BWV 683 - Vater unser im Himmelreich** (D minor): Dm/A – Em7 – A – Dm – Em7(b5) – Dm/F – G7/B – C/E (i – ii7 – V – i – iiø7 – i – IV7 – VII)
 
 ## Level for students

@@ -20,7 +20,7 @@ How these pieces begin:
 
 - **BWV Anh. 116 - Minuet in G major (arranged in C)** (C major): F – C – G7/F – C – G7 – C – G7 – C (IV – I – V7 – I – V7 – I – V7 – I)
 - **Bréval - Cello Sonata in C major, Op. 40 No. 1** (C major): C/G – G – C – Dm/F – C/G – G – C/E – F (I – V – I – ii – I – V – I – IV)
-- **Beethoven - Piano Sonata No. 14 in C-sharp minor, Op. 27 No. 2 (Moonlight) - Adagio sostenuto** (C-sharp minor): Dm – Dm7/B# – A# – D#/F## – A7 – Dm/A – A7 – Dm (bii – bii7 – VI – II – VI7 – bii – VI7 – bii)
+- **Beethoven - Piano Sonata No. 14 in C-sharp minor, Op. 27 No. 2 (Moonlight) - Adagio sostenuto** (D minor): Dm – Dm7/C – Bb – Eb/G – A7 – Dm/A – A7 – Dm (i – i7 – VI – bII – V7 – i – V7 – i)
 
 ## Level for students
 

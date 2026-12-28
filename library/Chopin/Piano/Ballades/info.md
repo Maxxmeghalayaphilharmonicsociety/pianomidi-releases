@@ -16,9 +16,7 @@ Long stories in 6/4 or 6/8. Themes return in new light and grow to a stormy endi
 
 ## Chord progressions
 
-How these pieces begin:
-
-- **Op. 52 - Ballade No. 4 in F minor** (F minor): C/G – Dbmaj7 – Bbdim7 – Dbmaj7/Ab – Bbdim7 – Dbmaj7/Ab – Ab/C – Eb7/G (V – VImaj7 – iv°7 – VImaj7 – iv°7 – VImaj7 – III – VII7)
+The openings here are woven from separate lines, and the notes alone do not prove one clear progression. So none is printed.
 
 ## Level for students
 

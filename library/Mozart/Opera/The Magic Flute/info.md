@@ -19,7 +19,7 @@ Simple song forms for the bird-catcher, brilliant runs for the Queen of the Nigh
 How these pieces begin:
 
 - **K. 620 - The Magic Flute - No. 7 Duet: Bei Männern, welche Liebe fühlen** (E-flat major): Eb – Bb – Eb/Bb – Bb7/D – Ebmaj7/G – Bb – Eb/G – Bb7/D (I – V – I – V7 – Imaj7 – V – I – V7)
-- **K. 620 - The Magic Flute - No. 14 Aria: Der Hölle Rache** (D minor): Dm/F – Em7/D – Dm – Edim7 – Dm/F – Eb/G – F#dim/A – Gm/Bb (i – ii7 – i – ii°7 – i – bII – iii° – iv)
+- **K. 620 - The Magic Flute - No. 13 Aria: Alles fühlt der Liebe Freuden** (C major): Cmaj7 – F/C – C – G7 – C – G7 – C – Dm7/C (Imaj7 – IV – I – V7 – I – V7 – I – ii7)
 - **K. 620 - The Magic Flute - Overture 1 Adagio** (E-flat major): Eb – Cm – Eb/G – Fm7/Ab – Eb7/Bb – Ab/C – Eb/Bb – Fm7/Ab (I – vi – I – ii7 – I7 – IV – I – ii7)
 
 ## Level for students

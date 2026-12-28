@@ -18,9 +18,9 @@ Usually slow, fast, slow, fast. A singing line over a walking bass.
 
 How these pieces begin:
 
-- **HWV 370 - Violin Sonata in F major (Op. 1 No. 12) - 4** (F major): Fmaj7 – C/E – Fmaj7 – F7/A – Bbmaj7/F – Am7/G – F/C – Dm/F (Imaj7 – V – Imaj7 – I7 – IVmaj7 – iii7 – I – vi)
-- **HWV 361 - Violin Sonata in A major (Op. 1 No. 3) - 3** (C-sharp major): F#m – C#7/G# – F#m – C#7/B – F#/A# – Bm – C#7 – C##maj7 (iv – I7 – iv – I7 – IV – bvii – I7 – bIImaj7)
-- **HWV 365 - Recorder Sonata in C major (Op. 1 No. 7) - 1 Larghetto** (C major): Cmaj7/B – Am7/G – Fmaj7/E – G – Cmaj7/B – Am7/G – Fmaj7/E – G (Imaj7 – vi7 – IVmaj7 – V – Imaj7 – vi7 – IVmaj7 – V)
+- **HWV 361 - Violin Sonata in A major (Op. 1 No. 3) - 1** (A major): Amaj7 – Dmaj7/C# – Bm7 – E7 – A – C#m7/E – F#m – B7 (Imaj7 – IVmaj7 – ii7 – V7 – I – iii7 – vi – II7)
+- **HWV 369 - Recorder Sonata in F major (Op. 1 No. 11) - 2 Allegro** (F major): F/C – C/E – F/C – C – Fmaj7/C – C7/Bb – Am7/G – Fmaj7/C (I – V – I – V – Imaj7 – V7 – iii7 – Imaj7)
+- **HWV 370 - Violin Sonata in F major (Op. 1 No. 12) - 2** (F major): F/A – Am7/E – Bbmaj7/F – Fmaj7/A – C7/G – Fmaj7/E – Dm7 – Cmaj7 (I – iii7 – IVmaj7 – Imaj7 – V7 – Imaj7 – vi7 – Vmaj7)
 
 ## Level for students
 

@@ -18,9 +18,9 @@ The hymn tune appears in long notes, richly decorated or split into imitating ph
 
 How these pieces begin:
 
-- **BWV 667 - Komm Gott Schöpfer, Heiliger Geist** (G major): G – Fmaj7 – Em7 – Dm7 – Cmaj7/E – Fmaj7 – G7 – C (I – bVIImaj7 – vi7 – v7 – IVmaj7 – bVIImaj7 – I7 – IV)
-- **BWV 653b - An Wasserflüssen Babylon** (G major): G – Am7/C – D7 – Em7 – D7/A – Gmaj7/F# – F#m7/A – D (I – ii7 – V7 – vi7 – V7 – Imaj7 – vii7 – V)
 - **BWV 657 - Nun danket alle Gott** (G major): G/D – Em7/G – Am7/E – D7 – G – C/G – D7/F# – Am7/G (I – vi7 – ii7 – V7 – I – IV – V7 – ii7)
+- **BWV 653b - An Wasserflüssen Babylon** (G major): G – Am7/C – D7 – Em7 – D7/A – Gmaj7/F# – F#m7/A – D (I – ii7 – V7 – vi7 – V7 – Imaj7 – vii7 – V)
+- **BWV 667 - Komm Gott Schöpfer, Heiliger Geist** (G major): G – Fmaj7 – Em7 – Dm7 – Cmaj7/E – Fmaj7 – G7 – C (I – bVIImaj7 – vi7 – v7 – IVmaj7 – bVIImaj7 – I7 – IV)
 
 ## Level for students
 

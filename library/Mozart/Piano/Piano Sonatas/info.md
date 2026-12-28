@@ -19,8 +19,8 @@ Sonata form: two themes in two keys, a development, and both themes in the home 
 How these pieces begin:
 
 - **K. 545 - Piano Sonata No. 16 in C major - 1 Allegro** (C major): C – G7/D – C – F/C – C – G7/B – C – F (I – V7 – I – IV – I – V7 – I – IV)
-- **K. 331 - Piano Sonata No. 11 in A major - 1 Theme** (A major): A – E7/G# – F#m7 – E/G# – A – E7/G# – F#m7 – A/E (I – V7 – vi7 – V – I – V7 – vi7 – I)
 - **K. 457 - Piano Sonata No. 14 in C minor - 2 Adagio** (E-flat major): Eb – Bb – Eb – Bb – Ebmaj7 – Fm7 – Eb – Bb7 (I – V – I – V – Imaj7 – ii7 – I – V7)
+- **K. 331 - Piano Sonata No. 11 in A major - 1 Theme** (A major): A – E7/G# – F#m7 – E/G# – A – E7/G# – F#m7 – A/E (I – V7 – vi7 – V – I – V7 – vi7 – I)
 
 ## Level for students
 

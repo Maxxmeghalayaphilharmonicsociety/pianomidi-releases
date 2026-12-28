@@ -19,8 +19,8 @@ The tune is usually in the top voice, unbroken. Each piece uses one small motif 
 How these pieces begin:
 
 - **BWV 599 - Nun komm' der Heiden Heiland** (A minor): Am – Em – F#m7(b5) – E7/G# – Am – G7/F – Fmaj7/E – Bm7(b5)/D (i – v – viø7 – V7 – i – VII7 – VImaj7 – iiø7)
-- **BWV 610 - Jesu, meine Freude** (C minor): Cm – Dm7(b5)/F – G7/F – Cm – F7/C – Ddim7 – Fm/C – Gmaj7/D (i – iiø7 – V7 – i – IV7 – ii°7 – iv – Vmaj7)
-- **BWV 622 - O Mensch, bewein dein' Sünde gross** (E-flat major): Eb7 – Abmaj7/G – Fm – G/Cb – Am7(b5)/C – Bb – Eb7 – Fm7 (I7 – IVmaj7 – ii – III – #ivø7 – V – I7 – ii7)
+- **BWV 609 - Lobt Gott, ihr Christen allzugleich - 2** (G major): G – Bm7 – G7/F – Cmaj7/E – D7 – Gmaj7/F# – A7/E – D (I – iii7 – I7 – IVmaj7 – V7 – Imaj7 – II7 – V)
+- **BWV 621 - Da Jesus an dem Kreuze stund** (E minor): Em7 – Am7 – G7 – Fmaj7 – G7 – Am7 – G7 – Am7/E (i7 – iv7 – III7 – bIImaj7 – III7 – iv7 – III7 – iv7)
 
 ## Level for students
 

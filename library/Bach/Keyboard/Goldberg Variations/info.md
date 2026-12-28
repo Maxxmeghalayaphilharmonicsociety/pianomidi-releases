@@ -19,8 +19,8 @@ All variations follow the bass and harmony of the aria, not its melody. Every th
 How these pieces begin:
 
 - **BWV 988 - Goldberg Variations (arr. guitar) - Aria** (G major): G – D/F# – C#dim/E – D – Bm – Em7/B – Am/C – F#m7(b5)/C (I – V – #iv° – V – iii – vi7 – ii – viiø7)
-- **BWV 988 - Goldberg Variations (arr. guitar) - Variation 8** (G major): G/D – Em7 – D – Em/B – C#dim – D/A – G/B – G7/F (I – vi7 – V – vi – #iv° – V – I – I7)
-- **BWV 988 - Goldberg Variations (arr. guitar) - Variation 24** (G major): Gmaj7 – Em7 – D/F# – Em – D – Gmaj7 – Cmaj7/E – Bm7/A (Imaj7 – vi7 – V – vi – V – Imaj7 – IVmaj7 – iii7)
+- **BWV 988 - Goldberg Variations (arr. guitar) - Variation 14** (G major): G/D – D/F# – Em7 – D7/F# – G – C – D/F# – F#dim/A (I – V – vi7 – V7 – I – IV – V – vii°)
+- **BWV 988 - Goldberg Variations (arr. guitar) - Aria da capo** (G major): G – D/F# – C#dim/E – D – G/B – Am/C – C – D7 (I – V – #iv° – V – I – ii – IV – V7)
 
 ## Level for students
 

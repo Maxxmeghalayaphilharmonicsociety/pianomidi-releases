@@ -1,6 +1,6 @@
 # Johannes Brahms (1833–1897)
 
-Born in Hamburg, he played in taverns as a boy. Robert Schumann announced him to the world at 20. He settled in Vienna and joined Romantic feeling with strict Classical form.
+The son of a Hamburg musician. Robert Schumann announced him to the world at 20. He settled in Vienna and joined Romantic feeling with strict Classical form.
 
 ## This album
 

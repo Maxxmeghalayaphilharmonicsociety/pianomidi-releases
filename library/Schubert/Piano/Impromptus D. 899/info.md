@@ -19,7 +19,6 @@ No. 2 whirls in triplets, and No. 3 sings a long melody over rolling chords in G
 How these pieces begin:
 
 - **D. 899 No. 3 - Impromptu in G-flat major** (F-sharp major): F# – D#m – G#m/B – C#7 – F#/A# – B#m7(b5)/F# – C# – F# (I – vi – ii – V7 – I – #ivø7 – V – I)
-- **D. 899 No. 4 - Impromptu in A-flat major** (A-flat major): Abm – Eb – Abm – Eb – Abm – Fbdim – Eb7 – Abm (i – V – i – V – i – bvi° – V7 – i)
 
 ## Level for students
 

@@ -19,7 +19,7 @@ Fast, slow, fast. The slow movements often sit on a repeating bass pattern, whil
 How these pieces begin:
 
 - **BWV 1042 - Violin Concerto in E major - 1** (E major): E – B – F#m7/E – G#m – C#7 – F#m – B7 – E (I – V – ii7 – iii – VI7 – ii – V7 – I)
-- **BWV 1043 - Concerto for Two Violins in D minor - 1 Vivace** (D minor): Bbmaj7/D – A7/G – D7/C – Am7/G – Em7/G – Gm – A7/E – Gm7/F (VImaj7 – V7 – I7 – v7 – ii7 – iv – V7 – iv7)
+- **BWV 1043 - Concerto for Two Violins in D minor - 2 Largo ma non tanto** (F major): F – Gm7 – F/A – Bbmaj7 – C7 – Dm7/F – C – Dm7 (I – ii7 – I – IVmaj7 – V7 – vi7 – V – vi7)
 - **BWV 1042 - Violin Concerto in E major - 2** (C-sharp minor): C#m – G#7/B# – C#m – F#m7 – D#m7/F# – G#7/F# – Amaj7/E – D#m7(b5) (i – V7 – i – iv7 – ii7 – V7 – VImaj7 – iiø7)
 
 ## Level for students

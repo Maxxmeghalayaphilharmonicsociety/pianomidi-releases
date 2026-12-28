@@ -18,8 +18,8 @@ Hymn lines are harmonised, decorated or worked out in canon. Some have quick run
 
 How these pieces begin:
 
-- **BWV 769 - Vom Himmel hoch, da komm ich her - 1** (C major): Am7 – Cmaj7 – D7/A – Gmaj7/B – Fmaj7/A – Em7/B – Cmaj7 – Em7/G (vi7 – Imaj7 – II7 – Vmaj7 – IVmaj7 – iii7 – Imaj7 – iii7)
 - **BWV 721 - Erbarm dich mein, o Herre Gott** (F-sharp minor): F#m – Bm7 – G/B – A7/C# – D – Bm – F#m – A7/E (i – iv7 – bII – III7 – VI – iv – i – III7)
+- **BWV 769 - Vom Himmel hoch, da komm ich her - 1** (C major): Am7 – Cmaj7 – D7/A – Gmaj7/B – Fmaj7/A – Em7/B – Cmaj7 – Em7/G (vi7 – Imaj7 – II7 – Vmaj7 – IVmaj7 – iii7 – Imaj7 – iii7)
 - **BWV 769 - Vom Himmel hoch, da komm ich her - 4** (C major): Am/C – Am7/E – D7/A – G – F#m7(b5)/E – Bm7/F# – C – Em7 (vi – vi7 – II7 – V – #ivø7 – vii7 – I – iii7)
 
 ## Level for students

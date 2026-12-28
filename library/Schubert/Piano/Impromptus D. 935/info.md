@@ -18,7 +18,6 @@ No. 2 is a calm dance in A flat. No. 3 is a theme with variations.
 
 How these pieces begin:
 
-- **D. 935 No. 1 - Impromptu in F minor (second edition)** (F minor): Dbmaj7 – Ddim7 – C/G – Gm7(b5)/F – C7/Bb – Dbmaj7/F – Ddim7 – C (VImaj7 – vi°7 – V – iiø7 – V7 – VImaj7 – vi°7 – V)
 - **D. 935 No. 3 - Impromptu in B-flat major (Rosamunde variations)** (B-flat major): Bb – F7/C – Bb – Cm7/Eb – Cmaj7/E – F – Bb/F – F7/C (I – V7 – I – ii7 – IImaj7 – V – I – V7)
 
 ## Level for students

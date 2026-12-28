@@ -20,7 +20,7 @@ How these pieces begin:
 
 - **Op. 8 No. 1 - Spring (La primavera) - 1 Allegro** (E major): E – F#m7/A – G#m7 – E – F#m7/A – G#m7 – E – Amaj7/E (I – ii7 – iii7 – I – ii7 – iii7 – I – IVmaj7)
 - **Op. 8 No. 4 - Winter (L'inverno) - 1 Allegro non Molto** (F minor): F – Gm7(b5)/F – Edim7 – Fm – Bbm/F – F7 – G7/F – Gbdim7 (I – iiø7 – vii°7 – i – iv – I7 – II7 – bii°7)
-- **Op. 8 No. 3 - Autumn (L'autunno) - 2 Adagio Molto** (A major): Gm/D – Em7(b5)/D – C#dim7 – A/C# – C#dim – D7/C – E7/D – D#dim7 (bvii – vø7 – iii°7 – I – iii° – IV7 – V7 – #iv°7)
+- **Op. 8 No. 3 - Autumn (L'autunno) - 1 Allegro** (F major): F – Bbmaj7/F – C – F – Bbmaj7 – C – F – Gm (I – IVmaj7 – V – I – IVmaj7 – V – I – ii)
 
 ## Level for students
 
