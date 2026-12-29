@@ -4,7 +4,9 @@
 import { Midi } from 'https://cdn.jsdelivr.net/npm/@tonejs/midi@2.0.28/+esm';
 
 const REPO = 'Maxxmeghalayaphilharmonicsociety/pianomidi-releases';
-const BASE = `https://raw.githubusercontent.com/${REPO}/library/`;
+// For testing only: ?lib=<branch> reads another library branch (letters, digits, - and _ only).
+const LIBBR = (() => { const b = new URLSearchParams(location.search).get('lib'); return b && /^[\w-]{1,60}$/.test(b) ? b : 'library' })();
+const BASE = `https://raw.githubusercontent.com/${REPO}/${LIBBR}/`;
 // Pieces whose licence is "Permission" (shared by their maker for the box) are listed on
 // this page but not offered to play or download here. Set to true only if that permission
 // also covers sharing them with the public.
@@ -16,7 +18,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const url = p => BASE + String(p).split('/').map(encodeURIComponent).join('/');
 const fmt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}` };
-const LIC = { 'CC0-1.0': 'CC0', 'CC-BY-4.0': 'CC BY 4.0', 'CC-BY-SA-4.0': 'CC BY-SA 4.0', 'CC-BY-SA-3.0': 'CC BY-SA 3.0', 'Public Domain': 'Public domain', 'Permission': 'With permission' };
+const LIC = { 'CC0-1.0': 'CC0', 'CC-BY-4.0': 'CC BY 4.0', 'CC-BY-SA-4.0': 'CC BY-SA 4.0', 'CC-BY-SA-3.0': 'CC BY-SA 3.0', 'Public Domain': 'Public domain', 'Permission': 'With permission', 'No licence stated': 'No licence stated' };
 const LICURL = { 'CC0-1.0': 'https://creativecommons.org/publicdomain/zero/1.0/', 'CC-BY-4.0': 'https://creativecommons.org/licenses/by/4.0/', 'CC-BY-SA-4.0': 'https://creativecommons.org/licenses/by-sa/4.0/', 'CC-BY-SA-3.0': 'https://creativecommons.org/licenses/by-sa/3.0/' };
 const open = t => SHARE_PERMISSION_FILES || t.lic !== 'Permission';
 
@@ -115,6 +117,7 @@ async function loadCredits() {
 function creditLine(a) {
   const lic = [...new Set(a.tracks.map(t => t.lic))];
   const c = credits[a.path];
+  if (lic.length === 1 && lic[0] === 'No licence stated') return `MIDI files from <a href="https://www.bachcentral.com/midiindex.html" rel="noopener">Bach Central</a>, kept by Bryen Travis${c && c.by.size && ![...c.by].every(b => /Bach Central/.test(b)) ? `, sequenced by ${esc([...c.by].join(', '))}` : ''}. The site names no licence; they are shared here until their maker asks otherwise (see the contact line at the bottom).`;
   if (lic.length === 1 && lic[0] === 'Permission') return `Sequenced by ${c && c.by.size ? [...c.by].join(', ') : 'its maker'}, shared here with permission.`;
   const by = c && c.by.size ? `, typeset by ${[...c.by].join(', ')}` : '';
   const lics = lic.map(l => LICURL[l] ? `<a href="${LICURL[l]}" rel="noopener">${esc(LIC[l] || l)}</a>` : esc(LIC[l] || l)).join(', ');
